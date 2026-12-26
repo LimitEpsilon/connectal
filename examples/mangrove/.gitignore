@@ -1,0 +1,9 @@
+verilator/
+vcu108/
+bluesim/
+xsim/
+vx_socket.*
+fpga-results-*/
+route-reports/
+gmon.out
+SWSOCK*
