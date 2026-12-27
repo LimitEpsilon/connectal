@@ -1,4 +1,4 @@
-// Printed by gen/Interface.lean from the netlist. Do not edit.
+// Printed from the netlist. Do not edit.
 package MangroveTop;
 
 typedef struct {
@@ -26,7 +26,7 @@ module mkMangroveTop(MangroveTop);
   default_clock clk(CLK);
   default_reset rst(RST_N);
 
-  // The request of each method is 1. The contract of the host allows this.
+  // The request of each method is 1. The specification of the design must allow this.
   port hostToProc_req = 1'b1;
   port procToHost_req = 1'b1;
   port nextStage_req = 1'b1;

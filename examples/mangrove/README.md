@@ -44,7 +44,6 @@ simulation are not for the same design.
 | `src/ConnectalWrapper.bsv` | connects the processor to the portals and to the DDR |
 | `main.cpp`, `protocol.h` | the driver: it relays between a benchmark program and the portals |
 | `benchmarks/main.c` | the host protocol of a benchmark program |
-| `gen/` | the two Lean scripts that print the three printed files |
 
 These files are unchanged copies from `examples/gpu`: the four kernels, `loadelf.h`, `mem_alloc.h`,
 the four benchmark sources, `run.sh` and the two scripts for the route reports.
@@ -84,10 +83,14 @@ The module has five methods. The wrapper only moves data between them and the ou
 
 In the directory of the Lean project, after its build:
 
-    OUT=<this directory>/src lake env lean <this directory>/gen/Verilog.lean
-    OUT=<this directory>/src lake env lean <this directory>/gen/Interface.lean
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog <this directory>/src/includes
 
-The files here are from the commit `eaeafae` of the Lean project:
+The command writes the three printed files. In the Lean project, the printers are
+`Grewtgi/Net/Verilog.lean` and `Grewtgi/Net/Verilog/Bluespec.lean`. The sizes of the processor and
+the names in the files are in `Grewtgi/Examples/Mangrove/Top/HardwareNet.lean`.
+
+The files here are those of the commit `e1c0230` of the Lean project. The Verilog files have
+these sums:
 
     e7424ae8493c7a91ce8684ed92e3af1533e7b0545dd912193f0d482bac0d0702  src/verilog/mangrove.v
-    96f682622b71bd93b1b13b579d7fe764eff31f39a09193d8da998a2d1a029c8a  src/verilog/mangrove_leaves.v
+    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/mangrove_leaves.v
