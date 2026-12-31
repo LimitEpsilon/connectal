@@ -7,3 +7,5 @@ fpga-results-*/
 route-reports/
 gmon.out
 SWSOCK*
+verilator-w*/
+vcu108-w*/

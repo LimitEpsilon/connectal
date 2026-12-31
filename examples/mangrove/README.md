@@ -1,17 +1,26 @@
 # The GPU of `examples/gpu`, as generated Verilog
 
 The processor of this example is the Verilog module `mangrove` in `src/verilog`. The Lean project
-grewtgi printed it from a design that is proved against an ISA specification. Its sizes are those
-of the 8-warp build of `examples/gpu`: 4 lanes, 8 warps, 4 banks. The data memory is outside the
-module, as it is outside the proof.
+grewtgi printed it from a design that is proved against an ISA specification. The example has the
+two configurations of `examples/gpu`, each with 4 lanes and 4 banks: `src/verilog/w8` has 8 warps
+and `src/verilog/w16` has 16 warps. The data memory is outside the module, as it is outside the
+proof.
 
 ## Build and run
 
     make build.verilator          # simulation, needs Verilator 5
     make build.vcu108             # the board
-    make -C benchmarks            # the benchmark programs (8 warps)
+    make -C benchmarks            # the benchmark programs
     ./run.sh verilator vecadd     # or: ./run.sh vcu108 vecadd
     ./benchmark.sh                # repeated runs on the board; -b verilator for the simulation
+
+A build has 8 warps. `WARP_NUM=16` on the command line of `make` gives 16 warps, for example
+`make build.vcu108 WARP_NUM=16`. The build directory has the name of the board in both cases.
+`benchmark.sh` runs both configurations: it needs the two build directories with the names
+`vcu108-w8` and `vcu108-w16` (or `verilator-w8` and `verilator-w16` with `-b verilator`). So build
+one configuration, rename its directory, and build the other. `benchmarks/mstress` is for 8 warps
+(`MSTRESS_NUM_WARPS`), and `benchmarks/mstress-w8` and `benchmarks/mstress-w16` are for the two
+configurations.
 
 `make build.bluesim` stops with a message. Bluesim does not support an imported Verilog module
 (error G0084 of the compiler). The board `verilator` simulates the Verilog that the board gets.
@@ -23,12 +32,12 @@ memory. Stop it before the next run.
 
 In the simulation the four benchmarks give these counts:
 
-| Benchmark | Cycles | Instructions |
-|---|---|---|
-| vecadd | 8,933 | 9,047 |
-| sgemm | 207,897 | 275,419 |
-| mstress | 143,570 | 100,244 |
-| madmax | 313,439 | 1,203,931 |
+| Benchmark | Cycles, 8 warps | Instructions, 8 warps | Cycles, 16 warps | Instructions, 16 warps |
+|---|---|---|---|---|
+| vecadd | 8,933 | 9,047 | 11,668 | 15,860 |
+| sgemm | 207,897 | 275,419 | 126,718 | 282,235 |
+| mstress | 143,570 | 100,244 | 283,622 | 200,180 |
+| madmax | 313,439 | 1,203,931 | 311,319 | 1,210,747 |
 
 The delay pipe of the data memory has 98 cycles here, in the simulation and on the board.
 `examples/gpu` has 120 cycles in a simulation build and 98 on the board, so its counts in a
@@ -38,7 +47,7 @@ simulation are not for the same design.
 
 | File | Contents |
 |---|---|
-| `src/verilog/mangrove.v`, `mangrove_leaves.v` | the processor, printed, not edited |
+| `src/verilog/w8`, `src/verilog/w16` | the processor with 8 and with 16 warps: `mangrove.v` and `mangrove_leaves.v`, printed, not edited |
 | `src/includes/MangroveTop.bsv` | the import of the module `mangrove`, printed, not edited |
 | `src/includes/Ifc.bsv` | the two portals of the host |
 | `src/ConnectalWrapper.bsv` | connects the processor to the portals and to the DDR |
@@ -77,20 +86,41 @@ The module has five methods. The wrapper only moves data between them and the ou
 * A kernel has no exit code and prints no character. An instruction that the processor does not
   support, or an access out of a memory, is undefined behaviour.
 * A download asks for up to 64 words before it reads their answers.
-* `benchmark.sh` and `benchmarks/Makefile` have the one configuration of 8 warps.
+* `benchmark.sh` has the option `-b` for the prefix of the two build directories.
 
 ## To print the files again
 
 In the directory of the Lean project, after its build:
 
-    lake env lean --run Main.lean mangrove <this directory>/src/verilog <this directory>/src/includes
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w8 <this directory>/src/includes
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w16 <this directory>/src/includes warps=16
 
-The command writes the three printed files. In the Lean project, the printers are
-`Grewtgi/Net/Verilog.lean` and `Grewtgi/Net/Verilog/Bluespec.lean`. The sizes of the processor and
-the names in the files are in `Grewtgi/Examples/Mangrove/Top/HardwareNet.lean`.
+A command writes the three printed files: the two Verilog files into the first directory, and
+`MangroveTop.bsv` into the second. The package `MangroveTop` is the same text for both
+configurations, and so is `mangrove_leaves.v`. An argument `key=number` after the directories sets
+a size. The command prints the sizes that it used. The keys and their values with no argument are
+these:
 
-The files here are those of the commit `e1c0230` of the Lean project. The Verilog files have
-these sums:
+| Key | With no argument | Meaning |
+|---|---|---|
+| `lanes` | 4 | the number of lanes (threads of a warp), a power of 2 |
+| `warps` | 8 | the number of warps, a power of 2 |
+| `banks` | 4 | the number of banks, a power of 2 and at most half of the warps |
+| `imem` | 16 | the instruction memory has `2 ^ imem` words |
+| `latency` | 98 | the number of cycles of the delay pipe of the data memory, not 0 |
+| `divstages` | 4 | the number of stages of a divider, not 0 |
 
-    e7424ae8493c7a91ce8684ed92e3af1533e7b0545dd912193f0d482bac0d0702  src/verilog/mangrove.v
-    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/mangrove_leaves.v
+`examples/gpu` has these sizes as `THREAD_NUM`, `WARP_NUM`, `LOG_BANK_NUM` (the logarithm of
+`banks`), `IMemAddrSz`, `Latency` and `DivStage`. The proof in the Lean project is for each choice
+of these sizes. For the comparison with the ISA specification it needs at most 32 lanes. A bank
+has at least 2 warps. In the Lean project, the printers are `Grewtgi/Net/Verilog.lean` and
+`Grewtgi/Net/Verilog/Bluespec.lean`. The sizes and the names in the files are in
+`Grewtgi/Examples/Mangrove/Top/HardwareNet.lean`.
+
+The files are those of the commit `b53cc38` of the Lean project. The files of `w8` are the same
+bytes as at the commit `e1c0230`. The Verilog files have these sums:
+
+    e7424ae8493c7a91ce8684ed92e3af1533e7b0545dd912193f0d482bac0d0702  src/verilog/w8/mangrove.v
+    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w8/mangrove_leaves.v
+    3748d370106dc4ecf7170d65c5f19de072c96f948417e172e1c534609239ac30  src/verilog/w16/mangrove.v
+    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w16/mangrove_leaves.v

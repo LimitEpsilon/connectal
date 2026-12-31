@@ -13,19 +13,25 @@ vecadd: vecadd.cpp $(DEPS)
 sgemm: sgemm.cpp $(DEPS)
 	$(CC) -o sgemm sgemm.cpp main.c $(CFLAGS)
 
-# The processor has 8 warps.
+# The number of warps of the processor: 8 or 16.
 MSTRESS_NUM_WARPS ?= 8
 
 mstress: mstress.cpp $(DEPS)
 	$(CC) -DMSTRESS_NUM_WARPS=$(MSTRESS_NUM_WARPS) -o mstress mstress.cpp main.c $(CFLAGS)
 
+mstress-w8: mstress.cpp $(DEPS)
+	$(CC) -DMSTRESS_NUM_WARPS=8 -o $@ mstress.cpp main.c $(CFLAGS)
+
+mstress-w16: mstress.cpp $(DEPS)
+	$(CC) -DMSTRESS_NUM_WARPS=16 -o $@ mstress.cpp main.c $(CFLAGS)
+
 madmax: madmax.cpp $(DEPS)
 	$(CC) -o madmax madmax.cpp main.c $(CFLAGS)
 
-all: vecadd sgemm mstress madmax
+all: vecadd sgemm mstress mstress-w8 mstress-w16 madmax
 
 clean:
-	rm -rf *.o vecadd sgemm mstress madmax
+	rm -rf *.o vecadd sgemm mstress mstress-w8 mstress-w16 madmax
 
 .PHONY: clean all
 .DEFAULT_GOAL := all

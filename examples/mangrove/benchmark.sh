@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Repeated measurements of the T=4, W=8 build.
+# Repeated measurements of the T=4, W=8 and T=4, W=16 builds.
 # Run this script from any directory; paths are resolved relative to the script.
 
 set -euo pipefail
@@ -9,7 +9,7 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$script_dir"
 
 repetitions=5
-build_dir="vcu108"
+build_prefix="vcu108"
 output_dir=""
 skip_build=0
 timeout_seconds=300
@@ -19,13 +19,14 @@ usage() {
   cat <<'EOF'
 Usage: ./benchmark.sh [OPTIONS]
 
-Runs vecadd, sgemm, mstress, and madmax on the build in BUILD_DIR. Each
-invocation is retained as a separate raw log. Results are written to
-results.csv and summary.txt under OUTPUT_DIR.
+Runs vecadd, sgemm, mstress, and madmax on both PREFIX-w8 and
+PREFIX-w16. Each invocation is retained as a separate raw log. Results are
+written to results.csv and summary.txt under OUTPUT_DIR.
 
 Options:
-  -n, --repetitions N  repetitions per benchmark (default: 5)
-  -b, --build DIR      build directory (default: vcu108; verilator for the simulation)
+  -n, --repetitions N  repetitions per benchmark/configuration (default: 5)
+  -b, --build PREFIX   prefix of the two build directories (default: vcu108;
+                       verilator for the simulation)
   -o, --output DIR     result directory (default: fpga-results-<timestamp>)
       --timeout SEC    timeout for one FPGA invocation (default: 300)
       --max-attempts N maximum attempts for one measured run (default: 3)
@@ -41,14 +42,14 @@ while [[ $# -gt 0 ]]; do
       repetitions="$2"
       shift 2
       ;;
+    -b|--build)
+      [[ $# -ge 2 ]] || { echo "missing value for $1" >&2; exit 2; }
+      build_prefix="$2"
+      shift 2
+      ;;
     -o|--output)
       [[ $# -ge 2 ]] || { echo "missing value for $1" >&2; exit 2; }
       output_dir="$2"
-      shift 2
-      ;;
-    -b|--build)
-      [[ $# -ge 2 ]] || { echo "missing value for $1" >&2; exit 2; }
-      build_dir="$2"
       shift 2
       ;;
     --skip-build)
@@ -103,7 +104,6 @@ fi
 mkdir -p "$output_dir/raw"
 
 readonly threads=4
-readonly warps=8
 readonly -a benchmarks=(vecadd sgemm mstress madmax)
 
 command -v python3 >/dev/null 2>&1 || {
@@ -133,10 +133,13 @@ cleanup_vx_sockets() {
 
 trap 'cleanup_vx_sockets || true; exit 130' INT TERM
 
-[[ -x "$build_dir/bin/ubuntu.exe" ]] || {
-  echo "missing executable: $script_dir/$build_dir/bin/ubuntu.exe" >&2
-  exit 2
-}
+for warps in 8 16; do
+  build="${build_prefix}-w${warps}/bin/ubuntu.exe"
+  [[ -x "$build" ]] || {
+    echo "missing executable: $script_dir/$build" >&2
+    exit 2
+  }
+done
 
 for benchmark in "${benchmarks[@]}"; do
   [[ -f "kernels/${benchmark}.elf" ]] || {
@@ -146,11 +149,11 @@ for benchmark in "${benchmarks[@]}"; do
 done
 
 if (( ! skip_build )); then
-  make -C benchmarks vecadd sgemm madmax mstress
+  make -C benchmarks vecadd sgemm madmax mstress-w8 mstress-w16
 fi
 
 for host in benchmarks/vecadd benchmarks/sgemm benchmarks/madmax \
-            benchmarks/mstress; do
+            benchmarks/mstress-w8 benchmarks/mstress-w16; do
   [[ -x "$host" ]] || {
     echo "missing host benchmark: $script_dir/$host" >&2
     exit 2
@@ -165,11 +168,10 @@ metadata="$output_dir/metadata.txt"
   echo "repetitions=$repetitions"
   echo "timeout_seconds=$timeout_seconds"
   echo "max_attempts=$max_attempts"
-  echo "build_dir=$build_dir"
   echo "threads=$threads"
-  echo "warps=$warps"
   echo "mstress_count_per_thread=64"
-  echo "mstress_points=2048"
+  echo "mstress_w8_points=2048"
+  echo "mstress_w16_points=4096"
   if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
     echo "git_commit=$(git rev-parse HEAD)"
     if git diff --quiet -- . && git diff --cached --quiet -- .; then
@@ -185,12 +187,14 @@ metadata="$output_dir/metadata.txt"
   fi
   echo "sha256_begin"
   sha256sum \
-    "$build_dir/bin/ubuntu.exe" \
+    "${build_prefix}-w8/bin/ubuntu.exe" \
+    "${build_prefix}-w16/bin/ubuntu.exe" \
     benchmarks/vecadd benchmarks/sgemm benchmarks/madmax \
-    benchmarks/mstress \
+    benchmarks/mstress-w8 benchmarks/mstress-w16 \
     kernels/vecadd.elf kernels/sgemm.elf \
     kernels/mstress.elf kernels/madmax.elf \
-    src/verilog/mangrove.v src/verilog/mangrove_leaves.v \
+    src/verilog/w8/mangrove.v src/verilog/w8/mangrove_leaves.v \
+    src/verilog/w16/mangrove.v src/verilog/w16/mangrove_leaves.v \
     benchmarks/mstress.cpp benchmarks/Makefile benchmark.sh
   echo "sha256_end"
 } > "$metadata"
@@ -206,15 +210,19 @@ printf '%s\n' \
   > "$attempts_csv"
 
 run_one() {
-  local benchmark="$1"
-  local repetition="$2"
-  local build="$build_dir"
+  local warps="$1"
+  local benchmark="$2"
+  local repetition="$3"
+  local build="${build_prefix}-w${warps}"
   local host="benchmarks/${benchmark}"
   local raw_prefix="raw/w${warps}-${benchmark}-r$(printf '%02d' "$repetition")"
   local raw_rel raw timestamp cycles instructions ipc expected_points
   local command_status result_line outcome attempt
   local -a command
 
+  if [[ "$benchmark" == mstress ]]; then
+    host="benchmarks/mstress-w${warps}"
+  fi
   command=("./${build}/bin/ubuntu.exe" "$host" "kernels/${benchmark}.elf")
 
   for ((attempt = 1; attempt <= max_attempts; ++attempt)); do
@@ -311,11 +319,20 @@ run_one() {
   done
 }
 
-# Each invocation reloads its executable, and every measured run is retained;
-# no warm-up run is discarded.
+# Pair the two configurations for each benchmark. Alternate their order between
+# repetitions to avoid confounding W with slow drift in board or host state.
+# Each invocation reloads its FPGA executable, and every measured run is
+# retained; no warm-up run is discarded.
 for ((repetition = 1; repetition <= repetitions; ++repetition)); do
+  if (( repetition % 2 == 1 )); then
+    warp_order=(8 16)
+  else
+    warp_order=(16 8)
+  fi
   for benchmark in "${benchmarks[@]}"; do
-    run_one "$benchmark" "$repetition"
+    for warps in "${warp_order[@]}"; do
+      run_one "$warps" "$benchmark" "$repetition"
+    done
   done
 done
 
