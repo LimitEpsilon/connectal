@@ -7,11 +7,12 @@ import DRAMController::*;
 import DRAMControllerTypes::*;
 import DDR4Controller::*;
 import DDR4Common::*;
+import Clocks          :: *;
 `ifdef SIMULATION
 import DDR4Sim::*;
 `else
-import Clocks          :: *;
 import DefaultValue    :: *;
+import XilinxCells     :: *;
 `endif
 import HostInterface::*;
 
@@ -40,15 +41,28 @@ endinterface
 // stages, the loaders and the instruction memory are inside it. This module connects its methods
 // to the portals of the host and to the data memory. Each rule only moves data.
 module mkConnectalWrapper#(HostInterface host, ConnectalProcIndication ind) (ConnectalWrapper);
-  MangroveTop proc         <- mkMangroveTop;
-  FIFOF#(HostCall) callQ   <- mkFIFOF;
-
-`ifdef SIMULATION
-  DDR4_User_VCU108 ddrServer <- mkDDR4Simulator;
-`else
   Clock curr_clk <- exposeCurrentClock();
   Reset curr_rst_n <- exposeCurrentReset();
 
+  // The reset of the processor and of the queues of this module. The reset of the platform comes
+  // from one register near the host logic. The processor has thousands of registers with a reset,
+  // and the placement can put them far from that register. So the reset goes through 2 registers
+  // here, and on the device it then goes through a global buffer. The delay from the buffer to a
+  // register does not depend on the place of the register. The processor and the queues leave
+  // the reset 2 cycles after the portals. The host sends no call in that time.
+  Reset local_rst_n <- mkSyncReset(2, curr_rst_n, curr_clk);
+`ifdef SIMULATION
+  Reset proc_rst_n = local_rst_n;
+`else
+  Reset proc_rst_n <- mkResetBUFG(reset_by local_rst_n);
+`endif
+
+  MangroveTop proc         <- mkMangroveTop(reset_by proc_rst_n);
+  FIFOF#(HostCall) callQ   <- mkFIFOF(reset_by proc_rst_n);
+
+`ifdef SIMULATION
+  DDR4_User_VCU108 ddrServer <- mkDDR4Simulator(reset_by proc_rst_n);
+`else
   // DDR4 C1
   let sys_clk1 = host.tsys_clk1_300mhz;
   let sys_rst1 <- mkAsyncResetFromCR(20, sys_clk1);
@@ -58,7 +72,7 @@ module mkConnectalWrapper#(HostInterface host, ConnectalProcIndication ind) (Con
   Clock ddr4clk0 = ddr4_ctrl_0.user.clock;
   Reset ddr4rstn0 = ddr4_ctrl_0.user.reset_n;
 
-  let ddrServer <- mkDDR4ServerSync(ddr4_ctrl_0.user, ddr4clk0, ddr4rstn0, curr_clk, curr_rst_n);
+  let ddrServer <- mkDDR4ServerSync(ddr4_ctrl_0.user, ddr4clk0, ddr4rstn0, curr_clk, proc_rst_n);
 `endif // SIMULATION
 
   // The data memory answers the reads in the order of the requests.

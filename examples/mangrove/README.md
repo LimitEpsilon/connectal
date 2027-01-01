@@ -76,10 +76,23 @@ The module has five methods. The wrapper only moves data between them and the ou
   a request with no enabled byte as a read. The processor sends no write with no enabled byte,
   by a proof in the Lean project, so the wrapper has no test for it.
 
+The wrapper also makes the reset of the processor. The reset of the platform comes from one
+register near the host logic, and the processor has thousands of registers with a reset. So the
+reset goes through 2 registers in the wrapper, and on the device it then goes through a global
+buffer (`mkResetBUFG`). The processor and the queues of the wrapper thus leave the reset 2 cycles
+after the portals, and the host must send no call in these 2 cycles. The compiler gives the
+warning G0043 for the 2 rules that call both the processor and an indication, because they use 2
+resets.
+
+In the processor, the registers that hold only data have no reset. 2,613 register bits at 8 warps
+and 3,871 bits at 16 warps have one. Each other register starts with any bits, and the proof in
+the Lean project holds for all of them.
+
 ## Differences from `examples/gpu`
 
 * The stages, the loaders and the instruction memory are inside the processor. The wrapper has no
   state machine.
+* The processor has a reset of its own, through a global buffer.
 * The host portal has one request, `hostCall`, for both calls of the host. So the processor gets
   the calls in the order of the host.
 * The processor sends no state message and no answer to a loaded word. The host ends each stage.
@@ -119,10 +132,10 @@ has at least 2 warps. In the Lean project, the printers are `Grewtgi/Net/Verilog
 `Grewtgi/Net/Verilog/Bluespec.lean`. The sizes and the names in the files are in
 `Grewtgi/Examples/Mangrove/Top/HardwareNet.lean`.
 
-The two files `mangrove.v` are those of the commit `74bb77c` of the Lean project. The other
+The two files `mangrove.v` are those of the commit `f30d964` of the Lean project. The other
 files are the same bytes as at the commit `b53cc38`. The Verilog files have these sums:
 
-    82e767e4d979a2f9c3210f39cbe01067800a7a77bff79cd13bc3b10f7d4f2e27  src/verilog/w8/mangrove.v
+    6708da9c076ba41edeef9ab0b0dc7406caf0d2ef4f5ea524046ffb636b48ca8b  src/verilog/w8/mangrove.v
     146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w8/mangrove_leaves.v
-    876c89de7ebf66ed04cbd8e70cf3bd118a075316bc49168693fb7bd6034d6b2c  src/verilog/w16/mangrove.v
+    f082e393f48ded1d514bb24655a7eef0a9deb47f5e486abb8faa911da41e1a92  src/verilog/w16/mangrove.v
     146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w16/mangrove_leaves.v
