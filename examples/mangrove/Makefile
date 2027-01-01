@@ -39,6 +39,9 @@ SYNCFIFO_640_32 = $(CONNECTALDIR)/out/$(BOARD)/sync_bram_fifo_w640_d32/sync_bram
 CONNECTALFLAGS += --xci $(SYNCFIFO_784_32) --xci $(SYNCFIFO_640_32)
 CONNECTALFLAGS += --implconstraint $(PLATFORMDIR)/xilinx/constraints/pcieclock-vcu108.xdc
 
+# The processor stays in the clock regions below the controller of the memory.
+CONNECTALFLAGS += --implconstraint $(CURDIR)/floorplan-vcu108.xdc
+
 # compiler flags
 ifeq ($(OS),Darwin)
 CONNECTALFLAGS += --cxxflags="-Wall -I/opt/homebrew/include/libelf -I/opt/homebrew/include -L/opt/homebrew/lib"

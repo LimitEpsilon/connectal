@@ -51,6 +51,7 @@ simulation are not for the same design.
 | `src/includes/MangroveTop.bsv` | the import of the module `mangrove`, printed, not edited |
 | `src/includes/Ifc.bsv` | the two portals of the host |
 | `src/ConnectalWrapper.bsv` | connects the processor to the portals and to the DDR |
+| `floorplan-vcu108.xdc` | the clock regions of the processor on the board |
 | `main.cpp`, `protocol.h` | the driver: it relays between a benchmark program and the portals |
 | `benchmarks/main.c` | the host protocol of a benchmark program |
 
@@ -84,6 +85,12 @@ after the portals, and the host must send no call in these 2 cycles. The compile
 warning G0043 for the 2 rules that call both the processor and an indication, because they use 2
 resets.
 
+On the board, the processor stays in the clock regions X0Y0 to X3Y4 (`floorplan-vcu108.xdc`).
+These regions are below the controller of the memory and beside the PCIe block. The builds of
+`examples/gpu` have their processor there, around the root of its clock. With no floorplan, two
+builds of this example at 16 warps had the processor in the rows of the controller of the memory,
+far from the root of the clock, and the processor missed 5 ns.
+
 In the processor, the registers that hold only data have no reset. 2,613 register bits at 8 warps
 and 3,871 bits at 16 warps have one. Each other register starts with any bits, and the proof in
 the Lean project holds for all of them.
@@ -93,6 +100,7 @@ the Lean project holds for all of them.
 * The stages, the loaders and the instruction memory are inside the processor. The wrapper has no
   state machine.
 * The processor has a reset of its own, through a global buffer.
+* The processor has a floorplan on the board.
 * The host portal has one request, `hostCall`, for both calls of the host. So the processor gets
   the calls in the order of the host.
 * The processor sends no state message and no answer to a loaded word. The host ends each stage.
