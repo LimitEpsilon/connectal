@@ -193,8 +193,7 @@ metadata="$output_dir/metadata.txt"
     benchmarks/mstress-w8 benchmarks/mstress-w16 \
     kernels/vecadd.elf kernels/sgemm.elf \
     kernels/mstress.elf kernels/madmax.elf \
-    src/verilog/w8/mangrove.v src/verilog/w8/mangrove_leaves.v \
-    src/verilog/w16/mangrove.v src/verilog/w16/mangrove_leaves.v \
+    src/verilog/*/mangrove.v src/verilog/*/mangrove_leaves.v \
     benchmarks/mstress.cpp benchmarks/Makefile benchmark.sh
   echo "sha256_end"
 } > "$metadata"

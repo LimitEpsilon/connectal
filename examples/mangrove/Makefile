@@ -50,12 +50,19 @@ CONNECTALFLAGS += --clib="elf"
 CONNECTALFLAGS += --bscflags " -steps-max-intervals 50 +RTS -K256M -RTS"
 CONNECTALFLAGS += --bscflags " -show-schedule"
 
-# The processor is the Verilog module `mangrove`: 4 lanes, and WARP_NUM warps in 4 banks. Its size
-# is fixed in the files of src/verilog/w$(WARP_NUM), for WARP_NUM 8 and 16. Each file has several
-# modules, so a search by the name of a module does not find them all. The first flag gives a file
-# to synthesis, and the second flag gives it to Verilator.
+# The processor is the Verilog module `mangrove`: 4 lanes, and WARP_NUM warps in 4 banks. The delay
+# pipe of its data memory has LATENCY cycles: 120 in the simulation and 98 on the board, as in
+# examples/gpu. The sizes are fixed in the files of src/verilog/w$(WARP_NUM)-l$(LATENCY), for
+# WARP_NUM 8 and 16 and for LATENCY 98 and 120. Each file has several modules, so a search by the
+# name of a module does not find them all. The first flag gives a file to synthesis, and the second
+# flag gives it to Verilator.
 WARP_NUM ?= 8
-MANGROVE_DIR = $(CURDIR)/src/verilog/w$(WARP_NUM)
+ifeq ($(BOARD),verilator)
+LATENCY ?= 120
+else
+LATENCY ?= 98
+endif
+MANGROVE_DIR = $(CURDIR)/src/verilog/w$(WARP_NUM)-l$(LATENCY)
 MANGROVE_V = $(MANGROVE_DIR)/mangrove.v $(MANGROVE_DIR)/mangrove_leaves.v
 CONNECTALFLAGS += $(foreach f, $(MANGROVE_V), --verilog $(f) --verilatorflags=$(f))
 

@@ -2,9 +2,10 @@
 
 The processor of this example is the Verilog module `mangrove` in `src/verilog`. The Lean project
 grewtgi printed it from a design that is proved against an ISA specification. The example has the
-two configurations of `examples/gpu`, each with 4 lanes and 4 banks: `src/verilog/w8` has 8 warps
-and `src/verilog/w16` has 16 warps. The data memory is outside the module, as it is outside the
-proof.
+two configurations of `examples/gpu`, each with 4 lanes and 4 banks: 8 warps and 16 warps. The
+delay pipe of the data memory has 120 cycles in the simulation and 98 cycles on the board, as in
+`examples/gpu`. A directory `src/verilog/wW-lL` has the processor with `W` warps and a delay pipe
+of `L` cycles. The data memory is outside the module, as it is outside the proof.
 
 ## Build and run
 
@@ -22,8 +23,12 @@ one configuration, rename its directory, and build the other. `benchmarks/mstres
 (`MSTRESS_NUM_WARPS`), and `benchmarks/mstress-w8` and `benchmarks/mstress-w16` are for the two
 configurations.
 
+The board `verilator` gets the files with a delay pipe of 120 cycles, and each other board gets
+the files with 98 cycles. `LATENCY=98` or `LATENCY=120` on the command line of `make` selects the
+files. For example, `make build.verilator LATENCY=98` simulates the Verilog that the board gets.
+
 `make build.bluesim` stops with a message. Bluesim does not support an imported Verilog module
-(error G0084 of the compiler). The board `verilator` simulates the Verilog that the board gets.
+(error G0084 of the compiler). The board `verilator` is the simulation of this example.
 
 `CONNECTALDIR` is two directories above this one, unless the environment gives it.
 
@@ -34,20 +39,29 @@ In the simulation the four benchmarks give these counts:
 
 | Benchmark | Cycles, 8 warps | Instructions, 8 warps | Cycles, 16 warps | Instructions, 16 warps |
 |---|---|---|---|---|
-| vecadd | 8,857 | 9,047 | 11,397 | 15,860 |
-| sgemm | 208,632 | 275,419 | 122,064 | 282,235 |
-| mstress | 143,852 | 100,244 | 283,427 | 200,180 |
-| madmax | 313,599 | 1,203,931 | 311,238 | 1,210,747 |
+| vecadd | 9,588 | 9,047 | 12,740 | 15,860 |
+| sgemm | 237,514 | 275,419 | 143,234 | 282,235 |
+| mstress | 174,364 | 100,244 | 344,582 | 200,180 |
+| madmax | 315,109 | 1,203,931 | 313,340 | 1,210,747 |
 
-The delay pipe of the data memory has 98 cycles here, in the simulation and on the board.
-`examples/gpu` has 120 cycles in a simulation build and 98 on the board, so its counts in a
-simulation are not for the same design.
+A simulation build of `examples/gpu` has the same delay pipe of 120 cycles. So the counts of the
+two examples in the simulation are for the same sizes.
+
+With `LATENCY=98` the simulation gives the same instructions and these cycles:
+
+| Benchmark | Cycles, 8 warps | Cycles, 16 warps |
+|---|---|---|
+| vecadd | 8,857 | 11,397 |
+| sgemm | 208,632 | 122,064 |
+| mstress | 143,852 | 283,427 |
+| madmax | 313,599 | 311,238 |
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `src/verilog/w8`, `src/verilog/w16` | the processor with 8 and with 16 warps: `mangrove.v` and `mangrove_leaves.v`, printed, not edited |
+| `src/verilog/w8-l98`, `src/verilog/w16-l98` | the processor for the board, with 8 and with 16 warps: `mangrove.v` and `mangrove_leaves.v`, printed, not edited |
+| `src/verilog/w8-l120`, `src/verilog/w16-l120` | the same two files for the simulation, printed, not edited |
 | `src/includes/MangroveTop.bsv` | the import of the module `mangrove`, printed, not edited |
 | `src/includes/Ifc.bsv` | the two portals of the host |
 | `src/ConnectalWrapper.bsv` | connects the processor to the portals and to the DDR |
@@ -115,14 +129,17 @@ the Lean project holds for all of them.
 
 In the directory of the Lean project, after its build:
 
-    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w8 <this directory>/src/includes
-    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w16 <this directory>/src/includes warps=16
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w8-l98 <this directory>/src/includes
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w16-l98 <this directory>/src/includes warps=16
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w8-l120 <this directory>/src/includes latency=120
+    lake env lean --run Main.lean mangrove <this directory>/src/verilog/w16-l120 <this directory>/src/includes warps=16 latency=120
 
 A command writes the three printed files: the two Verilog files into the first directory, and
-`MangroveTop.bsv` into the second. The package `MangroveTop` is the same text for both
-configurations, and so is `mangrove_leaves.v`. An argument `key=number` after the directories sets
-a size. The command prints the sizes that it used. The keys and their values with no argument are
-these:
+`MangroveTop.bsv` into the second. The package `MangroveTop` is the same text for the four
+commands, and so is `mangrove_leaves.v`. The two files `mangrove.v` of one number of warps are
+different only in the 18 lines of the register of the delay pipe. An argument `key=number` after
+the directories sets a size. The command prints the sizes that it used. The keys and their values
+with no argument are these:
 
 | Key | With no argument | Meaning |
 |---|---|---|
@@ -140,10 +157,11 @@ has at least 2 warps. In the Lean project, the printers are `Grewtgi/Net/Verilog
 `Grewtgi/Net/Verilog/Bluespec.lean`. The sizes and the names in the files are in
 `Grewtgi/Examples/Mangrove/Top/HardwareNet.lean`.
 
-The two files `mangrove.v` are those of the commit `f30d964` of the Lean project. The other
+The four files `mangrove.v` are those of the commit `f30d964` of the Lean project. The other
 files are the same bytes as at the commit `b53cc38`. The Verilog files have these sums:
 
-    6708da9c076ba41edeef9ab0b0dc7406caf0d2ef4f5ea524046ffb636b48ca8b  src/verilog/w8/mangrove.v
-    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w8/mangrove_leaves.v
-    f082e393f48ded1d514bb24655a7eef0a9deb47f5e486abb8faa911da41e1a92  src/verilog/w16/mangrove.v
-    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w16/mangrove_leaves.v
+    6708da9c076ba41edeef9ab0b0dc7406caf0d2ef4f5ea524046ffb636b48ca8b  src/verilog/w8-l98/mangrove.v
+    f082e393f48ded1d514bb24655a7eef0a9deb47f5e486abb8faa911da41e1a92  src/verilog/w16-l98/mangrove.v
+    10a64ce244d9633d127aba033545664f774e5f54393b419c8fe90e6174221a4a  src/verilog/w8-l120/mangrove.v
+    0bcb3be94a97280ce33d708472ceda08c7b7a6ad3a0b579dc70f7eff79c9a8e6  src/verilog/w16-l120/mangrove.v
+    146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  mangrove_leaves.v, in each directory
