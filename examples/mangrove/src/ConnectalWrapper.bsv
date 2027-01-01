@@ -68,15 +68,15 @@ module mkConnectalWrapper#(HostInterface host, ConnectalProcIndication ind) (Con
     proc.ddrResponse(truncate(line));
   endrule
 
-  // The memory takes a request with no enabled byte as a read. So a write with no enabled byte,
-  // which changes nothing, stops here. The processor waits for no line after a write.
+  // The memory takes a request with no enabled byte as a read. The processor sends no write with
+  // no enabled byte: the proof of the system in the Lean project shows it, and the model of the
+  // memory there does not define such a request. The processor waits for no line after a write.
   (* fire_when_enabled *)
   rule request_ddr;
     let r <- proc.ddrRequest;
     LineRequest req = unpack(r);
     Bool write = req.write == 1;
-    if (!(write && req.byteen == 0))
-      ddrServer.request({req.addr, 3'b0}, write ? extend(req.byteen) : 0, extend(req.data));
+    ddrServer.request({req.addr, 3'b0}, write ? extend(req.byteen) : 0, extend(req.data));
   endrule
 
   (* fire_when_enabled *)

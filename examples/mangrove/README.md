@@ -34,10 +34,10 @@ In the simulation the four benchmarks give these counts:
 
 | Benchmark | Cycles, 8 warps | Instructions, 8 warps | Cycles, 16 warps | Instructions, 16 warps |
 |---|---|---|---|---|
-| vecadd | 8,933 | 9,047 | 11,668 | 15,860 |
-| sgemm | 207,897 | 275,419 | 126,718 | 282,235 |
-| mstress | 143,570 | 100,244 | 283,622 | 200,180 |
-| madmax | 313,439 | 1,203,931 | 311,319 | 1,210,747 |
+| vecadd | 8,857 | 9,047 | 11,397 | 15,860 |
+| sgemm | 208,632 | 275,419 | 122,064 | 282,235 |
+| mstress | 143,852 | 100,244 | 283,427 | 200,180 |
+| madmax | 313,599 | 1,203,931 | 311,238 | 1,210,747 |
 
 The delay pipe of the data memory has 98 cycles here, in the simulation and on the board.
 `examples/gpu` has 120 cycles in a simulation build and 98 on the board, so its counts in a
@@ -72,7 +72,9 @@ The module has five methods. The wrapper only moves data between them and the ou
   complete. The result is 1 then, and 0 otherwise. The order of the stages is `DOWNLOAD_DATA` (0,
   after reset), `LOAD_DATA` (1), `LOAD_KERNEL` (2), `EXEC` (3), and then `DOWNLOAD_DATA` again.
 * `ddrRequest`, `ddrResponse`. A request of a line of 64 bytes to the data memory, and a line
-  that was read. The memory must answer the reads in the order of the requests.
+  that was read. The memory must answer the reads in the order of the requests. The memory takes
+  a request with no enabled byte as a read. The processor sends no write with no enabled byte,
+  by a proof in the Lean project, so the wrapper has no test for it.
 
 ## Differences from `examples/gpu`
 
@@ -117,10 +119,10 @@ has at least 2 warps. In the Lean project, the printers are `Grewtgi/Net/Verilog
 `Grewtgi/Net/Verilog/Bluespec.lean`. The sizes and the names in the files are in
 `Grewtgi/Examples/Mangrove/Top/HardwareNet.lean`.
 
-The files are those of the commit `b53cc38` of the Lean project. The files of `w8` are the same
-bytes as at the commit `e1c0230`. The Verilog files have these sums:
+The two files `mangrove.v` are those of the commit `74bb77c` of the Lean project. The other
+files are the same bytes as at the commit `b53cc38`. The Verilog files have these sums:
 
-    e7424ae8493c7a91ce8684ed92e3af1533e7b0545dd912193f0d482bac0d0702  src/verilog/w8/mangrove.v
+    82e767e4d979a2f9c3210f39cbe01067800a7a77bff79cd13bc3b10f7d4f2e27  src/verilog/w8/mangrove.v
     146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w8/mangrove_leaves.v
-    3748d370106dc4ecf7170d65c5f19de072c96f948417e172e1c534609239ac30  src/verilog/w16/mangrove.v
+    876c89de7ebf66ed04cbd8e70cf3bd118a075316bc49168693fb7bd6034d6b2c  src/verilog/w16/mangrove.v
     146352a30ea2837b44d33ebec26d9e4c9c59efeeedee5f23c8d0205dae2adb0f  src/verilog/w16/mangrove_leaves.v

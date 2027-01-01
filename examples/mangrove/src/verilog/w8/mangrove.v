@@ -57767,129 +57767,133 @@ module mangrove__sched__stacks__ram (
   wire n120 = c_reqA_wget_rdy;  // unit
   wire [82:0] n122 = c_reqB_wget_ret;  // unit rb
   wire n123 = c_reqB_wget_rdy;  // unit
-  wire n124 = n119[0];  // unit isReqA
-  wire n125 = n122[0];  // unit isReqB
-  wire [81:0] n126 = n119[82:1];  // unit qa
-  wire [81:0] n127 = n122[82:1];  // unit qb
-  wire n128 = ~n124;  // unit
-  wire [4:0] n129 = n126[6:2];  // unit
-  wire [4:0] n131 = c_addressA_read_ret;  // unit
-  wire n132 = c_addressA_read_rdy;  // unit
-  wire [4:0] n133 = n124 ? n129 : n131;  // unit addrA
-  wire n134 = n124 ? n117 : n132;  // unit
-  wire n135 = ~n125;  // unit
-  wire [4:0] n136 = n127[6:2];  // unit
-  wire [4:0] n138 = c_addressB_read_ret;  // unit
-  wire n139 = c_addressB_read_rdy;  // unit
-  wire [4:0] n140 = n125 ? n136 : n138;  // unit addrB
-  wire n141 = n125 ? n117 : n139;  // unit
-  wire n142 = n133 == n140;  // unit addrEq
-  wire n143 = n127[0];  // unit
-  wire n144 = n125 & n143;  // unit writeB
-  wire n145 = n126[0];  // unit
-  wire n146 = n124 & n145;  // unit
-  wire n147 = ~n144;  // unit
-  wire n148 = ~n142;  // unit
-  wire n149 = n147 | n148;  // unit
-  wire n150 = n146 & n149;  // unit writeA
-  wire [74:0] n151 = n126[81:7];  // unit
-  wire [79:0] n152 = {n151, n133};  // unit
-  wire [80:0] n153 = {n152, n150};  // unit fields
-  wire [80:0] n155 = n153;  // unit
-  wire [80:0] n156 = n155;  // unit
-  wire [80:0] n158 = n156;  // unit
-  wire n160 = c_memory_putA_rdy;  // unit
-  wire [74:0] n161 = n127[81:7];  // unit
-  wire [79:0] n162 = {n161, n140};  // unit
-  wire [80:0] n163 = {n162, n144};  // unit fields
-  wire [80:0] n165 = n163;  // unit
-  wire [80:0] n166 = n165;  // unit
-  wire [80:0] n168 = n166;  // unit
-  wire n170 = c_memory_putB_rdy;  // unit
-  wire n171 = n126[0];  // unit
-  wire n172 = n124 & n171;  // unit
-  wire n173 = n127[0];  // unit
-  wire n174 = n125 & n173;  // unit
-  wire n175 = n172 | n174;  // unit
-  wire n176 = n175 & n142;  // unit
-  wire n178 = c_bypassValid_write_rdy;  // unit
-  wire n179 = n127[0];  // unit
-  wire n180 = n125 & n179;  // unit
-  wire n181 = ~n180;  // unit
-  wire [74:0] n182 = n127[81:7];  // unit
-  wire [74:0] n183 = n126[81:7];  // unit
-  wire [74:0] n184 = n180 ? n182 : n183;  // unit
-  wire n186 = c_bypass_write_rdy;  // unit
-  wire n188 = c_addressA_write_rdy;  // unit
-  wire n190 = c_addressB_write_rdy;  // unit
-  wire n191 = ~n124;  // unit
-  wire n192 = n126[0];  // unit
-  wire n193 = ~n192;  // unit
-  wire n195 = c_validA_a_1_rdy;  // unit
-  wire n198 = n124 ? n195 : n117;  // unit
-  wire n199 = ~n125;  // unit
-  wire n200 = n127[0];  // unit
-  wire n201 = ~n200;  // unit
-  wire n203 = c_validB_a_1_rdy;  // unit
-  wire n206 = n125 ? n203 : n117;  // unit
-  wire n207 = n123 ? n134 : n116;  // unit
-  wire n208 = n120 ? n207 : n116;  // unit
-  wire n209 = n160 ? n170 : n116;  // unit
-  wire n210 = n141 ? n209 : n116;  // unit
-  wire n211 = n208 ? n210 : n116;  // unit
-  wire n212 = n186 ? n188 : n116;  // unit
-  wire n213 = n178 ? n212 : n116;  // unit
-  wire n214 = n198 ? n206 : n116;  // unit
-  wire n215 = n190 ? n214 : n116;  // unit
-  wire n216 = n213 ? n215 : n116;  // unit
-  wire n217 = n211 ? n216 : n116;  // unit
-  wire n218 = n217 ? n124 : n116;  // unit
-  wire n219 = n217 ? n125 : n116;  // unit
-  wire n220 = 1'h1;  // getA
-  wire n221 = n3 ? n220 : n40;  // getA
-  wire n223 = 1'h1;  // getA
-  wire n224 = n20 ? n223 : n57;  // getA
+  wire [81:0] n124 = n119[82:1];  // unit qa
+  wire [81:0] n125 = n122[82:1];  // unit qb
+  wire n126 = n119[0];  // unit
+  wire n127 = n124[1];  // unit
+  wire n128 = n126 & n127;  // unit isReqA
+  wire n129 = n122[0];  // unit
+  wire n130 = n125[1];  // unit
+  wire n131 = n129 & n130;  // unit isReqB
+  wire n132 = ~n128;  // unit
+  wire [4:0] n133 = n124[6:2];  // unit
+  wire [4:0] n135 = c_addressA_read_ret;  // unit
+  wire n136 = c_addressA_read_rdy;  // unit
+  wire [4:0] n137 = n128 ? n133 : n135;  // unit addrA
+  wire n138 = n128 ? n117 : n136;  // unit
+  wire n139 = ~n131;  // unit
+  wire [4:0] n140 = n125[6:2];  // unit
+  wire [4:0] n142 = c_addressB_read_ret;  // unit
+  wire n143 = c_addressB_read_rdy;  // unit
+  wire [4:0] n144 = n131 ? n140 : n142;  // unit addrB
+  wire n145 = n131 ? n117 : n143;  // unit
+  wire n146 = n137 == n144;  // unit addrEq
+  wire n147 = n125[0];  // unit
+  wire n148 = n131 & n147;  // unit writeB
+  wire n149 = n124[0];  // unit
+  wire n150 = n128 & n149;  // unit
+  wire n151 = ~n148;  // unit
+  wire n152 = ~n146;  // unit
+  wire n153 = n151 | n152;  // unit
+  wire n154 = n150 & n153;  // unit writeA
+  wire [74:0] n155 = n124[81:7];  // unit
+  wire [79:0] n156 = {n155, n137};  // unit
+  wire [80:0] n157 = {n156, n154};  // unit fields
+  wire [80:0] n159 = n157;  // unit
+  wire [80:0] n160 = n159;  // unit
+  wire [80:0] n162 = n160;  // unit
+  wire n164 = c_memory_putA_rdy;  // unit
+  wire [74:0] n165 = n125[81:7];  // unit
+  wire [79:0] n166 = {n165, n144};  // unit
+  wire [80:0] n167 = {n166, n148};  // unit fields
+  wire [80:0] n169 = n167;  // unit
+  wire [80:0] n170 = n169;  // unit
+  wire [80:0] n172 = n170;  // unit
+  wire n174 = c_memory_putB_rdy;  // unit
+  wire n175 = n124[0];  // unit
+  wire n176 = n128 & n175;  // unit
+  wire n177 = n125[0];  // unit
+  wire n178 = n131 & n177;  // unit
+  wire n179 = n176 | n178;  // unit
+  wire n180 = n179 & n146;  // unit
+  wire n182 = c_bypassValid_write_rdy;  // unit
+  wire n183 = n125[0];  // unit
+  wire n184 = n131 & n183;  // unit
+  wire n185 = ~n184;  // unit
+  wire [74:0] n186 = n125[81:7];  // unit
+  wire [74:0] n187 = n124[81:7];  // unit
+  wire [74:0] n188 = n184 ? n186 : n187;  // unit
+  wire n190 = c_bypass_write_rdy;  // unit
+  wire n192 = c_addressA_write_rdy;  // unit
+  wire n194 = c_addressB_write_rdy;  // unit
+  wire n195 = ~n128;  // unit
+  wire n196 = n124[0];  // unit
+  wire n197 = ~n196;  // unit
+  wire n199 = c_validA_a_1_rdy;  // unit
+  wire n202 = n128 ? n199 : n117;  // unit
+  wire n203 = ~n131;  // unit
+  wire n204 = n125[0];  // unit
+  wire n205 = ~n204;  // unit
+  wire n207 = c_validB_a_1_rdy;  // unit
+  wire n210 = n131 ? n207 : n117;  // unit
+  wire n211 = n123 ? n138 : n116;  // unit
+  wire n212 = n120 ? n211 : n116;  // unit
+  wire n213 = n164 ? n174 : n116;  // unit
+  wire n214 = n145 ? n213 : n116;  // unit
+  wire n215 = n212 ? n214 : n116;  // unit
+  wire n216 = n190 ? n192 : n116;  // unit
+  wire n217 = n182 ? n216 : n116;  // unit
+  wire n218 = n202 ? n210 : n116;  // unit
+  wire n219 = n194 ? n218 : n116;  // unit
+  wire n220 = n217 ? n219 : n116;  // unit
+  wire n221 = n215 ? n220 : n116;  // unit
+  wire n222 = n221 ? n128 : n116;  // unit
+  wire n223 = n221 ? n131 : n116;  // unit
+  wire n224 = 1'h1;  // getA
+  wire n225 = n3 ? n224 : n40;  // getA
+  wire n227 = 1'h1;  // getA
+  wire n228 = n20 ? n227 : n57;  // getA
   // The inputs of the children.
   wire c_memory_readA_req = n22;
   wire c_memory_readB_req = n59;
-  wire c_memory_putA_req = n217;
-  wire [80:0] c_memory_putA_arg = n158;
-  wire c_memory_putA_en = n217;
-  wire c_memory_putB_req = n217;
-  wire [80:0] c_memory_putB_arg = n168;
-  wire c_memory_putB_en = n217;
+  wire c_memory_putA_req = n221;
+  wire [80:0] c_memory_putA_arg = n162;
+  wire c_memory_putA_en = n221;
+  wire c_memory_putB_req = n221;
+  wire [80:0] c_memory_putB_arg = n172;
+  wire c_memory_putB_en = n221;
   wire c_validA_v_0_req = n3;
   wire c_validA_v_1_req = n98;
   wire c_validA_a_0_req = n3;
   wire c_validA_a_0_arg = n14;
   wire c_validA_a_0_en = n36;
-  wire c_validA_a_1_req = n124;
-  wire c_validA_a_1_arg = n193;
-  wire c_validA_a_1_en = n218;
-  wire c_addressA_read_req = n128;
-  wire c_addressA_write_req = n217;
-  wire [4:0] c_addressA_write_arg = n133;
-  wire c_addressA_write_en = n217;
+  wire c_validA_a_1_req = n128;
+  wire c_validA_a_1_arg = n197;
+  wire c_validA_a_1_en = n222;
+  wire c_addressA_read_req = n132;
+  wire c_addressA_write_req = n221;
+  wire [4:0] c_addressA_write_arg = n137;
+  wire c_addressA_write_en = n221;
   wire c_validB_v_0_req = n40;
   wire c_validB_v_1_req = n77;
   wire c_validB_a_0_req = n40;
   wire c_validB_a_0_arg = n51;
   wire c_validB_a_0_en = n73;
-  wire c_validB_a_1_req = n125;
-  wire c_validB_a_1_arg = n201;
-  wire c_validB_a_1_en = n219;
-  wire c_addressB_read_req = n135;
-  wire c_addressB_write_req = n217;
-  wire [4:0] c_addressB_write_arg = n140;
-  wire c_addressB_write_en = n217;
-  wire c_bypassValid_read_req = n221;
-  wire c_bypassValid_write_req = n217;
-  wire c_bypassValid_write_arg = n176;
-  wire c_bypassValid_write_en = n217;
-  wire c_bypass_read_req = n224;
-  wire c_bypass_write_req = n217;
-  wire [74:0] c_bypass_write_arg = n184;
-  wire c_bypass_write_en = n217;
+  wire c_validB_a_1_req = n131;
+  wire c_validB_a_1_arg = n205;
+  wire c_validB_a_1_en = n223;
+  wire c_addressB_read_req = n139;
+  wire c_addressB_write_req = n221;
+  wire [4:0] c_addressB_write_arg = n144;
+  wire c_addressB_write_en = n221;
+  wire c_bypassValid_read_req = n225;
+  wire c_bypassValid_write_req = n221;
+  wire c_bypassValid_write_arg = n180;
+  wire c_bypassValid_write_en = n221;
+  wire c_bypass_read_req = n228;
+  wire c_bypass_write_req = n221;
+  wire [74:0] c_bypass_write_arg = n188;
+  wire c_bypass_write_en = n221;
   wire c_reqA_wget_req = n117;
   wire c_reqA_wset_req = n115;
   wire [81:0] c_reqA_wset_arg = n97;
@@ -58392,19 +58396,21 @@ module mangrove__sched__stacks (
   wire n53 = n46 ? n52 : n43;  // putA
   wire n57 = n50 ? n44 : n43;  // putA
   wire n59 = c_ram_putA_rdy;  // putA
-  wire n60 = n45[0];  // putA
-  wire n61 = ~n60;  // putA
-  wire n63 = c_pending_a_1_rdy;  // putA
-  wire n64 = n49 ? n57 : n43;  // putA
-  wire n65 = n59 ? n63 : n43;  // putA
-  wire n66 = n64 ? n65 : n43;  // putA
-  wire n67 = putA_en;  // putA
-  wire n68 = n67 ? n46 : n43;  // putA
-  wire n69 = n67 ? n46 : n43;  // putA
+  wire n60 = n45[1];  // putA
+  wire n61 = n45[0];  // putA
+  wire n62 = ~n61;  // putA
+  wire n63 = n60 & n62;  // putA
+  wire n65 = c_pending_a_1_rdy;  // putA
+  wire n66 = n49 ? n57 : n43;  // putA
+  wire n67 = n59 ? n65 : n43;  // putA
+  wire n68 = n66 ? n67 : n43;  // putA
+  wire n69 = putA_en;  // putA
+  wire n70 = n69 ? n46 : n43;  // putA
+  wire n71 = n69 ? n46 : n43;  // putA
   // The inputs of the children.
   wire c_ram_putA_req = n46;
   wire [81:0] c_ram_putA_arg = n45;
-  wire c_ram_putA_en = n68;
+  wire c_ram_putA_en = n70;
   wire c_ram_getA_req = n1;
   wire c_ram_getA_en = n7;
   wire c_ram_putB_req = n38;
@@ -58426,8 +58432,8 @@ module mangrove__sched__stacks (
   wire c_pending_a_0_arg = n18;
   wire c_pending_a_0_en = n25;
   wire c_pending_a_1_req = n46;
-  wire c_pending_a_1_arg = n61;
-  wire c_pending_a_1_en = n69;
+  wire c_pending_a_1_arg = n63;
+  wire c_pending_a_1_en = n71;
   // The children.
   mangrove__sched__stacks__ram i_ram (
     .CLK(CLK),
@@ -58488,7 +58494,7 @@ module mangrove__sched__stacks (
     .a_1_rdy(c_pending_a_1_rdy)
   );
   // The outputs.
-  assign putA_rdy = n66;
+  assign putA_rdy = n68;
   assign getA_rdy = n22;
   assign getA_ret = n13;
   assign putB_rdy = n40;
@@ -60194,6 +60200,279 @@ module mangrove__sched__barCount (
   assign write_rdy = n83;
 endmodule
 
+// mangrove/sched/tmcReqs
+module mangrove__sched__tmcReqs (
+  input  wire CLK,
+  input  wire RST_N,
+  input  wire notFull_req,
+  output wire notFull_rdy,
+  output wire notFull_ret,
+  input  wire notEmpty_req,
+  output wire notEmpty_rdy,
+  output wire notEmpty_ret,
+  input  wire first_req,
+  output wire first_rdy,
+  output wire [38:0] first_ret,
+  input  wire enq_req,
+  input  wire [38:0] enq_arg,
+  input  wire enq_en,
+  output wire enq_rdy,
+  input  wire deq_req,
+  input  wire deq_en,
+  output wire deq_rdy
+);
+  // The outputs of the children.
+  wire c_nf_read_rdy;
+  wire c_nf_read_ret;
+  wire c_nf_write_rdy;
+  wire c_ne_read_rdy;
+  wire c_ne_read_ret;
+  wire c_ne_write_rdy;
+  wire c_d0_read_rdy;
+  wire [38:0] c_d0_read_ret;
+  wire c_d0_write_rdy;
+  wire c_d1_read_rdy;
+  wire [38:0] c_d1_read_ret;
+  wire c_d1_write_rdy;
+  wire c_enqW_wget_rdy;
+  wire [39:0] c_enqW_wget_ret;
+  wire c_enqW_wset_rdy;
+  wire c_deqW_wget_rdy;
+  wire c_deqW_wget_ret;
+  wire c_deqW_wset_rdy;
+  // The nodes.
+  wire n0 = 1'h0;  // notFull
+  wire n1 = 1'h1;  // notFull
+  wire n3 = notFull_req;  // notFull
+  wire n5 = c_nf_read_ret;  // notFull
+  wire n6 = c_nf_read_rdy;  // notFull
+  wire n7 = 1'h0;  // notEmpty
+  wire n8 = 1'h1;  // notEmpty
+  wire n10 = notEmpty_req;  // notEmpty
+  wire n12 = c_ne_read_ret;  // notEmpty
+  wire n13 = c_ne_read_rdy;  // notEmpty
+  wire n14 = 1'h0;  // first
+  wire n15 = 1'h1;  // first
+  wire n17 = first_req;  // first
+  wire n19 = c_ne_read_ret;  // first
+  wire n20 = c_ne_read_rdy;  // first
+  wire n21 = 1'h1;  // first
+  wire n22 = n19 == n21;  // first
+  wire n23 = n17 ? n22 : n14;  // first
+  wire n24 = ~n22;  // first
+  wire n25 = n17 ? n24 : n14;  // first
+  wire n29 = n22 ? n15 : n14;  // first
+  wire [38:0] n31 = c_d0_read_ret;  // first
+  wire n32 = c_d0_read_rdy;  // first
+  wire n33 = n29 ? n32 : n14;  // first
+  wire n34 = n20 ? n33 : n14;  // first
+  wire n35 = 1'h0;  // enq
+  wire n36 = 1'h1;  // enq
+  wire [38:0] n37 = enq_arg;  // enq
+  wire n38 = enq_req;  // enq
+  wire n40 = c_enqW_wset_rdy;  // enq
+  wire n41 = enq_en;  // enq
+  wire n42 = n41 ? n38 : n35;  // enq
+  wire n43 = 1'h0;  // deq
+  wire n44 = 1'h1;  // deq
+  wire n46 = deq_req;  // deq
+  wire n48 = c_ne_read_ret;  // deq
+  wire n49 = c_ne_read_rdy;  // deq
+  wire n50 = 1'h1;  // deq
+  wire n51 = n48 == n50;  // deq
+  wire n52 = n46 ? n51 : n43;  // deq
+  wire n53 = ~n51;  // deq
+  wire n54 = n46 ? n53 : n43;  // deq
+  wire n58 = n51 ? n44 : n43;  // deq
+  wire n61 = c_deqW_wset_rdy;  // deq
+  wire n62 = n58 ? n61 : n43;  // deq
+  wire n63 = n49 ? n62 : n43;  // deq
+  wire n64 = deq_en;  // deq
+  wire n65 = n64 ? n46 : n43;  // deq
+  wire n66 = 1'h0;  // unit
+  wire n67 = 1'h1;  // unit
+  wire [39:0] n69 = c_enqW_wget_ret;  // unit we
+  wire n70 = c_enqW_wget_rdy;  // unit
+  wire n72 = c_deqW_wget_ret;  // unit wd
+  wire n73 = c_deqW_wget_rdy;  // unit
+  wire n74 = n69[0];  // unit e
+  wire [38:0] n75 = n69[39:1];  // unit x
+  wire n76 = n72;  // unit d
+  wire n78 = c_ne_read_ret;  // unit a
+  wire n79 = c_ne_read_rdy;  // unit
+  wire n81 = c_nf_read_ret;  // unit f
+  wire n82 = c_nf_read_rdy;  // unit
+  wire n83 = ~n76;  // unit
+  wire n84 = n74 & n83;  // unit
+  wire n85 = ~n84;  // unit
+  wire n86 = 1'h1;  // unit
+  wire n88 = c_ne_write_rdy;  // unit
+  wire n89 = ~n78;  // unit
+  wire n91 = c_nf_write_rdy;  // unit
+  wire n92 = ~n74;  // unit
+  wire n93 = n76 & n92;  // unit
+  wire n94 = n85 ? n93 : n66;  // unit
+  wire n95 = ~n93;  // unit
+  wire n96 = n85 ? n95 : n66;  // unit
+  wire n97 = 1'h1;  // unit
+  wire n99 = c_nf_write_rdy;  // unit
+  wire n100 = ~n81;  // unit
+  wire n102 = c_ne_write_rdy;  // unit
+  wire n105 = n99 ? n102 : n66;  // unit
+  wire n106 = n93 ? n105 : n67;  // unit
+  wire n108 = n88 ? n91 : n66;  // unit
+  wire n109 = n84 ? n108 : n106;  // unit
+  wire n110 = ~n78;  // unit
+  wire n111 = n74 & n110;  // unit
+  wire n112 = n74 & n76;  // unit
+  wire n113 = n112 & n81;  // unit
+  wire n114 = n111 | n113;  // unit
+  wire n115 = ~n114;  // unit
+  wire n117 = c_d0_write_rdy;  // unit
+  wire n118 = ~n81;  // unit
+  wire n119 = n76 & n118;  // unit
+  wire n120 = n115 ? n119 : n66;  // unit
+  wire n121 = ~n119;  // unit
+  wire n122 = n115 ? n121 : n66;  // unit
+  wire [38:0] n124 = c_d1_read_ret;  // unit
+  wire n125 = c_d1_read_rdy;  // unit
+  wire n127 = c_d0_write_rdy;  // unit
+  wire n130 = n125 ? n127 : n66;  // unit
+  wire n131 = n119 ? n130 : n67;  // unit
+  wire n133 = n114 ? n117 : n131;  // unit
+  wire n134 = n74 & n78;  // unit
+  wire n135 = ~n134;  // unit
+  wire n137 = c_d1_write_rdy;  // unit
+  wire n140 = n134 ? n137 : n67;  // unit
+  wire n141 = n73 ? n79 : n66;  // unit
+  wire n142 = n70 ? n141 : n66;  // unit
+  wire n143 = n82 ? n109 : n66;  // unit
+  wire n144 = n133 ? n140 : n66;  // unit
+  wire n145 = n143 ? n144 : n66;  // unit
+  wire n146 = n142 ? n145 : n66;  // unit
+  wire n147 = n146 ? n84 : n66;  // unit
+  wire n148 = n146 ? n84 : n66;  // unit
+  wire n149 = n146 ? n94 : n66;  // unit
+  wire n150 = n146 ? n94 : n66;  // unit
+  wire n151 = n146 ? n114 : n66;  // unit
+  wire n152 = n146 ? n120 : n66;  // unit
+  wire n153 = n146 ? n134 : n66;  // unit
+  wire n154 = 1'h1;  // notFull
+  wire n155 = n3 ? n154 : n67;  // notFull
+  wire n157 = 1'h1;  // notEmpty
+  wire n158 = n10 ? n157 : n17;  // notEmpty
+  wire n160 = n46 ? n157 : n67;  // notEmpty
+  wire n162 = n158 ? n157 : n160;  // notEmpty
+  wire n164 = 1'h1;  // unit
+  wire n165 = n147 ? n164 : n150;  // unit
+  wire n166 = n147 ? n86 : n100;  // unit
+  wire n167 = 1'h1;  // unit
+  wire n168 = n147 ? n167 : n150;  // unit
+  wire n169 = 1'h1;  // unit
+  wire n170 = n148 ? n169 : n149;  // unit
+  wire n171 = n148 ? n89 : n97;  // unit
+  wire n172 = 1'h1;  // unit
+  wire n173 = n148 ? n172 : n149;  // unit
+  wire n174 = 1'h1;  // unit
+  wire n175 = n151 ? n174 : n152;  // unit
+  wire [38:0] n176 = n151 ? n75 : n124;  // unit
+  wire n177 = 1'h1;  // unit
+  wire n178 = n151 ? n177 : n152;  // unit
+  // The inputs of the children.
+  wire c_nf_read_req = n155;
+  wire c_nf_write_req = n170;
+  wire c_nf_write_arg = n171;
+  wire c_nf_write_en = n173;
+  wire c_ne_read_req = n162;
+  wire c_ne_write_req = n165;
+  wire c_ne_write_arg = n166;
+  wire c_ne_write_en = n168;
+  wire c_d0_read_req = n17;
+  wire c_d0_write_req = n175;
+  wire [38:0] c_d0_write_arg = n176;
+  wire c_d0_write_en = n178;
+  wire c_d1_read_req = n120;
+  wire c_d1_write_req = n153;
+  wire [38:0] c_d1_write_arg = n75;
+  wire c_d1_write_en = n153;
+  wire c_enqW_wget_req = n67;
+  wire c_enqW_wset_req = n42;
+  wire [38:0] c_enqW_wset_arg = n37;
+  wire c_enqW_wset_en = n42;
+  wire c_deqW_wget_req = n67;
+  wire c_deqW_wset_req = n65;
+  wire c_deqW_wset_en = n65;
+  // The children.
+  LeafReg #(.W(1), .INIT(1'h1)) i_nf (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_nf_read_req),
+    .read_rdy(c_nf_read_rdy),
+    .read_ret(c_nf_read_ret),
+    .write_req(c_nf_write_req),
+    .write_arg(c_nf_write_arg),
+    .write_en(c_nf_write_en),
+    .write_rdy(c_nf_write_rdy)
+  );
+  LeafReg #(.W(1), .INIT(1'h0)) i_ne (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_ne_read_req),
+    .read_rdy(c_ne_read_rdy),
+    .read_ret(c_ne_read_ret),
+    .write_req(c_ne_write_req),
+    .write_arg(c_ne_write_arg),
+    .write_en(c_ne_write_en),
+    .write_rdy(c_ne_write_rdy)
+  );
+  LeafRegU #(.W(39)) i_d0 (
+    .CLK(CLK),
+    .read_req(c_d0_read_req),
+    .read_rdy(c_d0_read_rdy),
+    .read_ret(c_d0_read_ret),
+    .write_req(c_d0_write_req),
+    .write_arg(c_d0_write_arg),
+    .write_en(c_d0_write_en),
+    .write_rdy(c_d0_write_rdy)
+  );
+  LeafRegU #(.W(39)) i_d1 (
+    .CLK(CLK),
+    .read_req(c_d1_read_req),
+    .read_rdy(c_d1_read_rdy),
+    .read_ret(c_d1_read_ret),
+    .write_req(c_d1_write_req),
+    .write_arg(c_d1_write_arg),
+    .write_en(c_d1_write_en),
+    .write_rdy(c_d1_write_rdy)
+  );
+  LeafRWire #(.W(39)) i_enqW (
+    .wget_req(c_enqW_wget_req),
+    .wget_rdy(c_enqW_wget_rdy),
+    .wget_ret(c_enqW_wget_ret),
+    .wset_req(c_enqW_wset_req),
+    .wset_arg(c_enqW_wset_arg),
+    .wset_en(c_enqW_wset_en),
+    .wset_rdy(c_enqW_wset_rdy)
+  );
+  LeafRWire0 i_deqW (
+    .wget_req(c_deqW_wget_req),
+    .wget_rdy(c_deqW_wget_rdy),
+    .wget_ret(c_deqW_wget_ret),
+    .wset_req(c_deqW_wset_req),
+    .wset_en(c_deqW_wset_en),
+    .wset_rdy(c_deqW_wset_rdy)
+  );
+  // The outputs.
+  assign notFull_rdy = n6;
+  assign notFull_ret = n5;
+  assign notEmpty_rdy = n13;
+  assign notEmpty_ret = n12;
+  assign first_rdy = n34;
+  assign first_ret = n31;
+  assign enq_rdy = n40;
+  assign deq_rdy = n63;
+endmodule
+
 // mangrove/sched/wspawnReqs
 module mangrove__sched__wspawnReqs (
   input  wire CLK,
@@ -60264,149 +60543,138 @@ module mangrove__sched__wspawnReqs (
   wire n36 = 1'h1;  // enq
   wire [67:0] n37 = enq_arg;  // enq
   wire n38 = enq_req;  // enq
-  wire n40 = c_nf_read_ret;  // enq
-  wire n41 = c_nf_read_rdy;  // enq
-  wire n42 = 1'h1;  // enq
-  wire n43 = n40 == n42;  // enq
-  wire n44 = n38 ? n43 : n35;  // enq
-  wire n45 = ~n43;  // enq
-  wire n46 = n38 ? n45 : n35;  // enq
-  wire n50 = n43 ? n36 : n35;  // enq
-  wire n52 = c_enqW_wset_rdy;  // enq
-  wire n53 = n50 ? n52 : n35;  // enq
-  wire n54 = n41 ? n53 : n35;  // enq
-  wire n55 = enq_en;  // enq
-  wire n56 = n55 ? n38 : n35;  // enq
-  wire n57 = 1'h0;  // deq
-  wire n58 = 1'h1;  // deq
-  wire n60 = deq_req;  // deq
-  wire n62 = c_ne_read_ret;  // deq
-  wire n63 = c_ne_read_rdy;  // deq
-  wire n64 = 1'h1;  // deq
-  wire n65 = n62 == n64;  // deq
-  wire n66 = n60 ? n65 : n57;  // deq
-  wire n67 = ~n65;  // deq
-  wire n68 = n60 ? n67 : n57;  // deq
-  wire n72 = n65 ? n58 : n57;  // deq
-  wire n75 = c_deqW_wset_rdy;  // deq
-  wire n76 = n72 ? n75 : n57;  // deq
-  wire n77 = n63 ? n76 : n57;  // deq
-  wire n78 = deq_en;  // deq
-  wire n79 = n78 ? n60 : n57;  // deq
-  wire n80 = 1'h0;  // unit
-  wire n81 = 1'h1;  // unit
-  wire [68:0] n83 = c_enqW_wget_ret;  // unit we
-  wire n84 = c_enqW_wget_rdy;  // unit
-  wire n86 = c_deqW_wget_ret;  // unit wd
-  wire n87 = c_deqW_wget_rdy;  // unit
-  wire n88 = n83[0];  // unit e
-  wire [67:0] n89 = n83[68:1];  // unit x
-  wire n90 = n86;  // unit d
-  wire n92 = c_ne_read_ret;  // unit a
-  wire n93 = c_ne_read_rdy;  // unit
-  wire n95 = c_nf_read_ret;  // unit f
-  wire n96 = c_nf_read_rdy;  // unit
-  wire n97 = ~n90;  // unit
-  wire n98 = n88 & n97;  // unit
-  wire n99 = ~n98;  // unit
-  wire n100 = 1'h1;  // unit
+  wire n40 = c_enqW_wset_rdy;  // enq
+  wire n41 = enq_en;  // enq
+  wire n42 = n41 ? n38 : n35;  // enq
+  wire n43 = 1'h0;  // deq
+  wire n44 = 1'h1;  // deq
+  wire n46 = deq_req;  // deq
+  wire n48 = c_ne_read_ret;  // deq
+  wire n49 = c_ne_read_rdy;  // deq
+  wire n50 = 1'h1;  // deq
+  wire n51 = n48 == n50;  // deq
+  wire n52 = n46 ? n51 : n43;  // deq
+  wire n53 = ~n51;  // deq
+  wire n54 = n46 ? n53 : n43;  // deq
+  wire n58 = n51 ? n44 : n43;  // deq
+  wire n61 = c_deqW_wset_rdy;  // deq
+  wire n62 = n58 ? n61 : n43;  // deq
+  wire n63 = n49 ? n62 : n43;  // deq
+  wire n64 = deq_en;  // deq
+  wire n65 = n64 ? n46 : n43;  // deq
+  wire n66 = 1'h0;  // unit
+  wire n67 = 1'h1;  // unit
+  wire [68:0] n69 = c_enqW_wget_ret;  // unit we
+  wire n70 = c_enqW_wget_rdy;  // unit
+  wire n72 = c_deqW_wget_ret;  // unit wd
+  wire n73 = c_deqW_wget_rdy;  // unit
+  wire n74 = n69[0];  // unit e
+  wire [67:0] n75 = n69[68:1];  // unit x
+  wire n76 = n72;  // unit d
+  wire n78 = c_ne_read_ret;  // unit a
+  wire n79 = c_ne_read_rdy;  // unit
+  wire n81 = c_nf_read_ret;  // unit f
+  wire n82 = c_nf_read_rdy;  // unit
+  wire n83 = ~n76;  // unit
+  wire n84 = n74 & n83;  // unit
+  wire n85 = ~n84;  // unit
+  wire n86 = 1'h1;  // unit
+  wire n88 = c_ne_write_rdy;  // unit
+  wire n89 = ~n78;  // unit
+  wire n91 = c_nf_write_rdy;  // unit
+  wire n92 = ~n74;  // unit
+  wire n93 = n76 & n92;  // unit
+  wire n94 = n85 ? n93 : n66;  // unit
+  wire n95 = ~n93;  // unit
+  wire n96 = n85 ? n95 : n66;  // unit
+  wire n97 = 1'h1;  // unit
+  wire n99 = c_nf_write_rdy;  // unit
+  wire n100 = ~n81;  // unit
   wire n102 = c_ne_write_rdy;  // unit
-  wire n103 = ~n92;  // unit
-  wire n105 = c_nf_write_rdy;  // unit
-  wire n106 = ~n88;  // unit
-  wire n107 = n90 & n106;  // unit
-  wire n108 = n99 ? n107 : n80;  // unit
-  wire n109 = ~n107;  // unit
-  wire n110 = n99 ? n109 : n80;  // unit
-  wire n111 = 1'h1;  // unit
-  wire n113 = c_nf_write_rdy;  // unit
-  wire n114 = ~n95;  // unit
-  wire n116 = c_ne_write_rdy;  // unit
-  wire n119 = n113 ? n116 : n80;  // unit
-  wire n120 = n107 ? n119 : n81;  // unit
-  wire n122 = n102 ? n105 : n80;  // unit
-  wire n123 = n98 ? n122 : n120;  // unit
-  wire n124 = ~n92;  // unit
-  wire n125 = n88 & n124;  // unit
-  wire n126 = n88 & n90;  // unit
-  wire n127 = n126 & n95;  // unit
-  wire n128 = n125 | n127;  // unit
-  wire n129 = ~n128;  // unit
-  wire n131 = c_d0_write_rdy;  // unit
-  wire n132 = ~n95;  // unit
-  wire n133 = n90 & n132;  // unit
-  wire n134 = n129 ? n133 : n80;  // unit
-  wire n135 = ~n133;  // unit
-  wire n136 = n129 ? n135 : n80;  // unit
-  wire [67:0] n138 = c_d1_read_ret;  // unit
-  wire n139 = c_d1_read_rdy;  // unit
-  wire n141 = c_d0_write_rdy;  // unit
-  wire n144 = n139 ? n141 : n80;  // unit
-  wire n145 = n133 ? n144 : n81;  // unit
-  wire n147 = n128 ? n131 : n145;  // unit
-  wire n148 = n88 & n92;  // unit
-  wire n149 = ~n148;  // unit
-  wire n151 = c_d1_write_rdy;  // unit
-  wire n154 = n148 ? n151 : n81;  // unit
-  wire n155 = n87 ? n93 : n80;  // unit
-  wire n156 = n84 ? n155 : n80;  // unit
-  wire n157 = n96 ? n123 : n80;  // unit
-  wire n158 = n147 ? n154 : n80;  // unit
-  wire n159 = n157 ? n158 : n80;  // unit
-  wire n160 = n156 ? n159 : n80;  // unit
-  wire n161 = n160 ? n98 : n80;  // unit
-  wire n162 = n160 ? n98 : n80;  // unit
-  wire n163 = n160 ? n108 : n80;  // unit
-  wire n164 = n160 ? n108 : n80;  // unit
-  wire n165 = n160 ? n128 : n80;  // unit
-  wire n166 = n160 ? n134 : n80;  // unit
-  wire n167 = n160 ? n148 : n80;  // unit
-  wire n168 = 1'h1;  // notFull
-  wire n169 = n38 ? n168 : n81;  // notFull
-  wire n171 = n3 ? n168 : n169;  // notFull
-  wire n173 = 1'h1;  // notEmpty
-  wire n174 = n10 ? n173 : n17;  // notEmpty
-  wire n176 = n60 ? n173 : n81;  // notEmpty
-  wire n178 = n174 ? n173 : n176;  // notEmpty
-  wire n180 = 1'h1;  // unit
-  wire n181 = n161 ? n180 : n164;  // unit
-  wire n182 = n161 ? n100 : n114;  // unit
-  wire n183 = 1'h1;  // unit
-  wire n184 = n161 ? n183 : n164;  // unit
-  wire n185 = 1'h1;  // unit
-  wire n186 = n162 ? n185 : n163;  // unit
-  wire n187 = n162 ? n103 : n111;  // unit
-  wire n188 = 1'h1;  // unit
-  wire n189 = n162 ? n188 : n163;  // unit
-  wire n190 = 1'h1;  // unit
-  wire n191 = n165 ? n190 : n166;  // unit
-  wire [67:0] n192 = n165 ? n89 : n138;  // unit
-  wire n193 = 1'h1;  // unit
-  wire n194 = n165 ? n193 : n166;  // unit
+  wire n105 = n99 ? n102 : n66;  // unit
+  wire n106 = n93 ? n105 : n67;  // unit
+  wire n108 = n88 ? n91 : n66;  // unit
+  wire n109 = n84 ? n108 : n106;  // unit
+  wire n110 = ~n78;  // unit
+  wire n111 = n74 & n110;  // unit
+  wire n112 = n74 & n76;  // unit
+  wire n113 = n112 & n81;  // unit
+  wire n114 = n111 | n113;  // unit
+  wire n115 = ~n114;  // unit
+  wire n117 = c_d0_write_rdy;  // unit
+  wire n118 = ~n81;  // unit
+  wire n119 = n76 & n118;  // unit
+  wire n120 = n115 ? n119 : n66;  // unit
+  wire n121 = ~n119;  // unit
+  wire n122 = n115 ? n121 : n66;  // unit
+  wire [67:0] n124 = c_d1_read_ret;  // unit
+  wire n125 = c_d1_read_rdy;  // unit
+  wire n127 = c_d0_write_rdy;  // unit
+  wire n130 = n125 ? n127 : n66;  // unit
+  wire n131 = n119 ? n130 : n67;  // unit
+  wire n133 = n114 ? n117 : n131;  // unit
+  wire n134 = n74 & n78;  // unit
+  wire n135 = ~n134;  // unit
+  wire n137 = c_d1_write_rdy;  // unit
+  wire n140 = n134 ? n137 : n67;  // unit
+  wire n141 = n73 ? n79 : n66;  // unit
+  wire n142 = n70 ? n141 : n66;  // unit
+  wire n143 = n82 ? n109 : n66;  // unit
+  wire n144 = n133 ? n140 : n66;  // unit
+  wire n145 = n143 ? n144 : n66;  // unit
+  wire n146 = n142 ? n145 : n66;  // unit
+  wire n147 = n146 ? n84 : n66;  // unit
+  wire n148 = n146 ? n84 : n66;  // unit
+  wire n149 = n146 ? n94 : n66;  // unit
+  wire n150 = n146 ? n94 : n66;  // unit
+  wire n151 = n146 ? n114 : n66;  // unit
+  wire n152 = n146 ? n120 : n66;  // unit
+  wire n153 = n146 ? n134 : n66;  // unit
+  wire n154 = 1'h1;  // notFull
+  wire n155 = n3 ? n154 : n67;  // notFull
+  wire n157 = 1'h1;  // notEmpty
+  wire n158 = n10 ? n157 : n17;  // notEmpty
+  wire n160 = n46 ? n157 : n67;  // notEmpty
+  wire n162 = n158 ? n157 : n160;  // notEmpty
+  wire n164 = 1'h1;  // unit
+  wire n165 = n147 ? n164 : n150;  // unit
+  wire n166 = n147 ? n86 : n100;  // unit
+  wire n167 = 1'h1;  // unit
+  wire n168 = n147 ? n167 : n150;  // unit
+  wire n169 = 1'h1;  // unit
+  wire n170 = n148 ? n169 : n149;  // unit
+  wire n171 = n148 ? n89 : n97;  // unit
+  wire n172 = 1'h1;  // unit
+  wire n173 = n148 ? n172 : n149;  // unit
+  wire n174 = 1'h1;  // unit
+  wire n175 = n151 ? n174 : n152;  // unit
+  wire [67:0] n176 = n151 ? n75 : n124;  // unit
+  wire n177 = 1'h1;  // unit
+  wire n178 = n151 ? n177 : n152;  // unit
   // The inputs of the children.
-  wire c_nf_read_req = n171;
-  wire c_nf_write_req = n186;
-  wire c_nf_write_arg = n187;
-  wire c_nf_write_en = n189;
-  wire c_ne_read_req = n178;
-  wire c_ne_write_req = n181;
-  wire c_ne_write_arg = n182;
-  wire c_ne_write_en = n184;
+  wire c_nf_read_req = n155;
+  wire c_nf_write_req = n170;
+  wire c_nf_write_arg = n171;
+  wire c_nf_write_en = n173;
+  wire c_ne_read_req = n162;
+  wire c_ne_write_req = n165;
+  wire c_ne_write_arg = n166;
+  wire c_ne_write_en = n168;
   wire c_d0_read_req = n17;
-  wire c_d0_write_req = n191;
-  wire [67:0] c_d0_write_arg = n192;
-  wire c_d0_write_en = n194;
-  wire c_d1_read_req = n134;
-  wire c_d1_write_req = n167;
-  wire [67:0] c_d1_write_arg = n89;
-  wire c_d1_write_en = n167;
-  wire c_enqW_wget_req = n81;
-  wire c_enqW_wset_req = n56;
+  wire c_d0_write_req = n175;
+  wire [67:0] c_d0_write_arg = n176;
+  wire c_d0_write_en = n178;
+  wire c_d1_read_req = n120;
+  wire c_d1_write_req = n153;
+  wire [67:0] c_d1_write_arg = n75;
+  wire c_d1_write_en = n153;
+  wire c_enqW_wget_req = n67;
+  wire c_enqW_wset_req = n42;
   wire [67:0] c_enqW_wset_arg = n37;
-  wire c_enqW_wset_en = n56;
-  wire c_deqW_wget_req = n81;
-  wire c_deqW_wset_req = n79;
-  wire c_deqW_wset_en = n79;
+  wire c_enqW_wset_en = n42;
+  wire c_deqW_wget_req = n67;
+  wire c_deqW_wset_req = n65;
+  wire c_deqW_wset_en = n65;
   // The children.
   LeafReg #(.W(1), .INIT(1'h1)) i_nf (
     .CLK(CLK),
@@ -60474,8 +60742,8 @@ module mangrove__sched__wspawnReqs (
   assign notEmpty_ret = n12;
   assign first_rdy = n34;
   assign first_ret = n31;
-  assign enq_rdy = n54;
-  assign deq_rdy = n77;
+  assign enq_rdy = n40;
+  assign deq_rdy = n63;
 endmodule
 
 // mangrove/sched/joinReqs
@@ -60548,149 +60816,138 @@ module mangrove__sched__joinReqs (
   wire n36 = 1'h1;  // enq
   wire [73:0] n37 = enq_arg;  // enq
   wire n38 = enq_req;  // enq
-  wire n40 = c_nf_read_ret;  // enq
-  wire n41 = c_nf_read_rdy;  // enq
-  wire n42 = 1'h1;  // enq
-  wire n43 = n40 == n42;  // enq
-  wire n44 = n38 ? n43 : n35;  // enq
-  wire n45 = ~n43;  // enq
-  wire n46 = n38 ? n45 : n35;  // enq
-  wire n50 = n43 ? n36 : n35;  // enq
-  wire n52 = c_enqW_wset_rdy;  // enq
-  wire n53 = n50 ? n52 : n35;  // enq
-  wire n54 = n41 ? n53 : n35;  // enq
-  wire n55 = enq_en;  // enq
-  wire n56 = n55 ? n38 : n35;  // enq
-  wire n57 = 1'h0;  // deq
-  wire n58 = 1'h1;  // deq
-  wire n60 = deq_req;  // deq
-  wire n62 = c_ne_read_ret;  // deq
-  wire n63 = c_ne_read_rdy;  // deq
-  wire n64 = 1'h1;  // deq
-  wire n65 = n62 == n64;  // deq
-  wire n66 = n60 ? n65 : n57;  // deq
-  wire n67 = ~n65;  // deq
-  wire n68 = n60 ? n67 : n57;  // deq
-  wire n72 = n65 ? n58 : n57;  // deq
-  wire n75 = c_deqW_wset_rdy;  // deq
-  wire n76 = n72 ? n75 : n57;  // deq
-  wire n77 = n63 ? n76 : n57;  // deq
-  wire n78 = deq_en;  // deq
-  wire n79 = n78 ? n60 : n57;  // deq
-  wire n80 = 1'h0;  // unit
-  wire n81 = 1'h1;  // unit
-  wire [74:0] n83 = c_enqW_wget_ret;  // unit we
-  wire n84 = c_enqW_wget_rdy;  // unit
-  wire n86 = c_deqW_wget_ret;  // unit wd
-  wire n87 = c_deqW_wget_rdy;  // unit
-  wire n88 = n83[0];  // unit e
-  wire [73:0] n89 = n83[74:1];  // unit x
-  wire n90 = n86;  // unit d
-  wire n92 = c_ne_read_ret;  // unit a
-  wire n93 = c_ne_read_rdy;  // unit
-  wire n95 = c_nf_read_ret;  // unit f
-  wire n96 = c_nf_read_rdy;  // unit
-  wire n97 = ~n90;  // unit
-  wire n98 = n88 & n97;  // unit
-  wire n99 = ~n98;  // unit
-  wire n100 = 1'h1;  // unit
+  wire n40 = c_enqW_wset_rdy;  // enq
+  wire n41 = enq_en;  // enq
+  wire n42 = n41 ? n38 : n35;  // enq
+  wire n43 = 1'h0;  // deq
+  wire n44 = 1'h1;  // deq
+  wire n46 = deq_req;  // deq
+  wire n48 = c_ne_read_ret;  // deq
+  wire n49 = c_ne_read_rdy;  // deq
+  wire n50 = 1'h1;  // deq
+  wire n51 = n48 == n50;  // deq
+  wire n52 = n46 ? n51 : n43;  // deq
+  wire n53 = ~n51;  // deq
+  wire n54 = n46 ? n53 : n43;  // deq
+  wire n58 = n51 ? n44 : n43;  // deq
+  wire n61 = c_deqW_wset_rdy;  // deq
+  wire n62 = n58 ? n61 : n43;  // deq
+  wire n63 = n49 ? n62 : n43;  // deq
+  wire n64 = deq_en;  // deq
+  wire n65 = n64 ? n46 : n43;  // deq
+  wire n66 = 1'h0;  // unit
+  wire n67 = 1'h1;  // unit
+  wire [74:0] n69 = c_enqW_wget_ret;  // unit we
+  wire n70 = c_enqW_wget_rdy;  // unit
+  wire n72 = c_deqW_wget_ret;  // unit wd
+  wire n73 = c_deqW_wget_rdy;  // unit
+  wire n74 = n69[0];  // unit e
+  wire [73:0] n75 = n69[74:1];  // unit x
+  wire n76 = n72;  // unit d
+  wire n78 = c_ne_read_ret;  // unit a
+  wire n79 = c_ne_read_rdy;  // unit
+  wire n81 = c_nf_read_ret;  // unit f
+  wire n82 = c_nf_read_rdy;  // unit
+  wire n83 = ~n76;  // unit
+  wire n84 = n74 & n83;  // unit
+  wire n85 = ~n84;  // unit
+  wire n86 = 1'h1;  // unit
+  wire n88 = c_ne_write_rdy;  // unit
+  wire n89 = ~n78;  // unit
+  wire n91 = c_nf_write_rdy;  // unit
+  wire n92 = ~n74;  // unit
+  wire n93 = n76 & n92;  // unit
+  wire n94 = n85 ? n93 : n66;  // unit
+  wire n95 = ~n93;  // unit
+  wire n96 = n85 ? n95 : n66;  // unit
+  wire n97 = 1'h1;  // unit
+  wire n99 = c_nf_write_rdy;  // unit
+  wire n100 = ~n81;  // unit
   wire n102 = c_ne_write_rdy;  // unit
-  wire n103 = ~n92;  // unit
-  wire n105 = c_nf_write_rdy;  // unit
-  wire n106 = ~n88;  // unit
-  wire n107 = n90 & n106;  // unit
-  wire n108 = n99 ? n107 : n80;  // unit
-  wire n109 = ~n107;  // unit
-  wire n110 = n99 ? n109 : n80;  // unit
-  wire n111 = 1'h1;  // unit
-  wire n113 = c_nf_write_rdy;  // unit
-  wire n114 = ~n95;  // unit
-  wire n116 = c_ne_write_rdy;  // unit
-  wire n119 = n113 ? n116 : n80;  // unit
-  wire n120 = n107 ? n119 : n81;  // unit
-  wire n122 = n102 ? n105 : n80;  // unit
-  wire n123 = n98 ? n122 : n120;  // unit
-  wire n124 = ~n92;  // unit
-  wire n125 = n88 & n124;  // unit
-  wire n126 = n88 & n90;  // unit
-  wire n127 = n126 & n95;  // unit
-  wire n128 = n125 | n127;  // unit
-  wire n129 = ~n128;  // unit
-  wire n131 = c_d0_write_rdy;  // unit
-  wire n132 = ~n95;  // unit
-  wire n133 = n90 & n132;  // unit
-  wire n134 = n129 ? n133 : n80;  // unit
-  wire n135 = ~n133;  // unit
-  wire n136 = n129 ? n135 : n80;  // unit
-  wire [73:0] n138 = c_d1_read_ret;  // unit
-  wire n139 = c_d1_read_rdy;  // unit
-  wire n141 = c_d0_write_rdy;  // unit
-  wire n144 = n139 ? n141 : n80;  // unit
-  wire n145 = n133 ? n144 : n81;  // unit
-  wire n147 = n128 ? n131 : n145;  // unit
-  wire n148 = n88 & n92;  // unit
-  wire n149 = ~n148;  // unit
-  wire n151 = c_d1_write_rdy;  // unit
-  wire n154 = n148 ? n151 : n81;  // unit
-  wire n155 = n87 ? n93 : n80;  // unit
-  wire n156 = n84 ? n155 : n80;  // unit
-  wire n157 = n96 ? n123 : n80;  // unit
-  wire n158 = n147 ? n154 : n80;  // unit
-  wire n159 = n157 ? n158 : n80;  // unit
-  wire n160 = n156 ? n159 : n80;  // unit
-  wire n161 = n160 ? n98 : n80;  // unit
-  wire n162 = n160 ? n98 : n80;  // unit
-  wire n163 = n160 ? n108 : n80;  // unit
-  wire n164 = n160 ? n108 : n80;  // unit
-  wire n165 = n160 ? n128 : n80;  // unit
-  wire n166 = n160 ? n134 : n80;  // unit
-  wire n167 = n160 ? n148 : n80;  // unit
-  wire n168 = 1'h1;  // notFull
-  wire n169 = n38 ? n168 : n81;  // notFull
-  wire n171 = n3 ? n168 : n169;  // notFull
-  wire n173 = 1'h1;  // notEmpty
-  wire n174 = n10 ? n173 : n17;  // notEmpty
-  wire n176 = n60 ? n173 : n81;  // notEmpty
-  wire n178 = n174 ? n173 : n176;  // notEmpty
-  wire n180 = 1'h1;  // unit
-  wire n181 = n161 ? n180 : n164;  // unit
-  wire n182 = n161 ? n100 : n114;  // unit
-  wire n183 = 1'h1;  // unit
-  wire n184 = n161 ? n183 : n164;  // unit
-  wire n185 = 1'h1;  // unit
-  wire n186 = n162 ? n185 : n163;  // unit
-  wire n187 = n162 ? n103 : n111;  // unit
-  wire n188 = 1'h1;  // unit
-  wire n189 = n162 ? n188 : n163;  // unit
-  wire n190 = 1'h1;  // unit
-  wire n191 = n165 ? n190 : n166;  // unit
-  wire [73:0] n192 = n165 ? n89 : n138;  // unit
-  wire n193 = 1'h1;  // unit
-  wire n194 = n165 ? n193 : n166;  // unit
+  wire n105 = n99 ? n102 : n66;  // unit
+  wire n106 = n93 ? n105 : n67;  // unit
+  wire n108 = n88 ? n91 : n66;  // unit
+  wire n109 = n84 ? n108 : n106;  // unit
+  wire n110 = ~n78;  // unit
+  wire n111 = n74 & n110;  // unit
+  wire n112 = n74 & n76;  // unit
+  wire n113 = n112 & n81;  // unit
+  wire n114 = n111 | n113;  // unit
+  wire n115 = ~n114;  // unit
+  wire n117 = c_d0_write_rdy;  // unit
+  wire n118 = ~n81;  // unit
+  wire n119 = n76 & n118;  // unit
+  wire n120 = n115 ? n119 : n66;  // unit
+  wire n121 = ~n119;  // unit
+  wire n122 = n115 ? n121 : n66;  // unit
+  wire [73:0] n124 = c_d1_read_ret;  // unit
+  wire n125 = c_d1_read_rdy;  // unit
+  wire n127 = c_d0_write_rdy;  // unit
+  wire n130 = n125 ? n127 : n66;  // unit
+  wire n131 = n119 ? n130 : n67;  // unit
+  wire n133 = n114 ? n117 : n131;  // unit
+  wire n134 = n74 & n78;  // unit
+  wire n135 = ~n134;  // unit
+  wire n137 = c_d1_write_rdy;  // unit
+  wire n140 = n134 ? n137 : n67;  // unit
+  wire n141 = n73 ? n79 : n66;  // unit
+  wire n142 = n70 ? n141 : n66;  // unit
+  wire n143 = n82 ? n109 : n66;  // unit
+  wire n144 = n133 ? n140 : n66;  // unit
+  wire n145 = n143 ? n144 : n66;  // unit
+  wire n146 = n142 ? n145 : n66;  // unit
+  wire n147 = n146 ? n84 : n66;  // unit
+  wire n148 = n146 ? n84 : n66;  // unit
+  wire n149 = n146 ? n94 : n66;  // unit
+  wire n150 = n146 ? n94 : n66;  // unit
+  wire n151 = n146 ? n114 : n66;  // unit
+  wire n152 = n146 ? n120 : n66;  // unit
+  wire n153 = n146 ? n134 : n66;  // unit
+  wire n154 = 1'h1;  // notFull
+  wire n155 = n3 ? n154 : n67;  // notFull
+  wire n157 = 1'h1;  // notEmpty
+  wire n158 = n10 ? n157 : n17;  // notEmpty
+  wire n160 = n46 ? n157 : n67;  // notEmpty
+  wire n162 = n158 ? n157 : n160;  // notEmpty
+  wire n164 = 1'h1;  // unit
+  wire n165 = n147 ? n164 : n150;  // unit
+  wire n166 = n147 ? n86 : n100;  // unit
+  wire n167 = 1'h1;  // unit
+  wire n168 = n147 ? n167 : n150;  // unit
+  wire n169 = 1'h1;  // unit
+  wire n170 = n148 ? n169 : n149;  // unit
+  wire n171 = n148 ? n89 : n97;  // unit
+  wire n172 = 1'h1;  // unit
+  wire n173 = n148 ? n172 : n149;  // unit
+  wire n174 = 1'h1;  // unit
+  wire n175 = n151 ? n174 : n152;  // unit
+  wire [73:0] n176 = n151 ? n75 : n124;  // unit
+  wire n177 = 1'h1;  // unit
+  wire n178 = n151 ? n177 : n152;  // unit
   // The inputs of the children.
-  wire c_nf_read_req = n171;
-  wire c_nf_write_req = n186;
-  wire c_nf_write_arg = n187;
-  wire c_nf_write_en = n189;
-  wire c_ne_read_req = n178;
-  wire c_ne_write_req = n181;
-  wire c_ne_write_arg = n182;
-  wire c_ne_write_en = n184;
+  wire c_nf_read_req = n155;
+  wire c_nf_write_req = n170;
+  wire c_nf_write_arg = n171;
+  wire c_nf_write_en = n173;
+  wire c_ne_read_req = n162;
+  wire c_ne_write_req = n165;
+  wire c_ne_write_arg = n166;
+  wire c_ne_write_en = n168;
   wire c_d0_read_req = n17;
-  wire c_d0_write_req = n191;
-  wire [73:0] c_d0_write_arg = n192;
-  wire c_d0_write_en = n194;
-  wire c_d1_read_req = n134;
-  wire c_d1_write_req = n167;
-  wire [73:0] c_d1_write_arg = n89;
-  wire c_d1_write_en = n167;
-  wire c_enqW_wget_req = n81;
-  wire c_enqW_wset_req = n56;
+  wire c_d0_write_req = n175;
+  wire [73:0] c_d0_write_arg = n176;
+  wire c_d0_write_en = n178;
+  wire c_d1_read_req = n120;
+  wire c_d1_write_req = n153;
+  wire [73:0] c_d1_write_arg = n75;
+  wire c_d1_write_en = n153;
+  wire c_enqW_wget_req = n67;
+  wire c_enqW_wset_req = n42;
   wire [73:0] c_enqW_wset_arg = n37;
-  wire c_enqW_wset_en = n56;
-  wire c_deqW_wget_req = n81;
-  wire c_deqW_wset_req = n79;
-  wire c_deqW_wset_en = n79;
+  wire c_enqW_wset_en = n42;
+  wire c_deqW_wget_req = n67;
+  wire c_deqW_wset_req = n65;
+  wire c_deqW_wset_en = n65;
   // The children.
   LeafReg #(.W(1), .INIT(1'h1)) i_nf (
     .CLK(CLK),
@@ -60758,12 +61015,12 @@ module mangrove__sched__joinReqs (
   assign notEmpty_ret = n12;
   assign first_rdy = n34;
   assign first_ret = n31;
-  assign enq_rdy = n54;
-  assign deq_rdy = n77;
+  assign enq_rdy = n40;
+  assign deq_rdy = n63;
 endmodule
 
-// mangrove/sched/resps/iport0
-module mangrove__sched__resps__iport0 (
+// mangrove/sched/splitReqs
+module mangrove__sched__splitReqs (
   input  wire CLK,
   input  wire RST_N,
   input  wire notFull_req,
@@ -60774,9 +61031,9 @@ module mangrove__sched__resps__iport0 (
   output wire notEmpty_ret,
   input  wire first_req,
   output wire first_rdy,
-  output wire [71:0] first_ret,
+  output wire [74:0] first_ret,
   input  wire enq_req,
-  input  wire [71:0] enq_arg,
+  input  wire [74:0] enq_arg,
   input  wire enq_en,
   output wire enq_rdy,
   input  wire deq_req,
@@ -60791,13 +61048,13 @@ module mangrove__sched__resps__iport0 (
   wire c_ne_read_ret;
   wire c_ne_write_rdy;
   wire c_d0_read_rdy;
-  wire [71:0] c_d0_read_ret;
+  wire [74:0] c_d0_read_ret;
   wire c_d0_write_rdy;
   wire c_d1_read_rdy;
-  wire [71:0] c_d1_read_ret;
+  wire [74:0] c_d1_read_ret;
   wire c_d1_write_rdy;
   wire c_enqW_wget_rdy;
-  wire [72:0] c_enqW_wget_ret;
+  wire [75:0] c_enqW_wget_ret;
   wire c_enqW_wset_rdy;
   wire c_deqW_wget_rdy;
   wire c_deqW_wget_ret;
@@ -60816,11 +61073,557 @@ module mangrove__sched__resps__iport0 (
   wire n14 = 1'h0;  // first
   wire n15 = 1'h1;  // first
   wire n17 = first_req;  // first
-  wire [71:0] n19 = c_d0_read_ret;  // first
+  wire n19 = c_ne_read_ret;  // first
+  wire n20 = c_ne_read_rdy;  // first
+  wire n21 = 1'h1;  // first
+  wire n22 = n19 == n21;  // first
+  wire n23 = n17 ? n22 : n14;  // first
+  wire n24 = ~n22;  // first
+  wire n25 = n17 ? n24 : n14;  // first
+  wire n29 = n22 ? n15 : n14;  // first
+  wire [74:0] n31 = c_d0_read_ret;  // first
+  wire n32 = c_d0_read_rdy;  // first
+  wire n33 = n29 ? n32 : n14;  // first
+  wire n34 = n20 ? n33 : n14;  // first
+  wire n35 = 1'h0;  // enq
+  wire n36 = 1'h1;  // enq
+  wire [74:0] n37 = enq_arg;  // enq
+  wire n38 = enq_req;  // enq
+  wire n40 = c_enqW_wset_rdy;  // enq
+  wire n41 = enq_en;  // enq
+  wire n42 = n41 ? n38 : n35;  // enq
+  wire n43 = 1'h0;  // deq
+  wire n44 = 1'h1;  // deq
+  wire n46 = deq_req;  // deq
+  wire n48 = c_ne_read_ret;  // deq
+  wire n49 = c_ne_read_rdy;  // deq
+  wire n50 = 1'h1;  // deq
+  wire n51 = n48 == n50;  // deq
+  wire n52 = n46 ? n51 : n43;  // deq
+  wire n53 = ~n51;  // deq
+  wire n54 = n46 ? n53 : n43;  // deq
+  wire n58 = n51 ? n44 : n43;  // deq
+  wire n61 = c_deqW_wset_rdy;  // deq
+  wire n62 = n58 ? n61 : n43;  // deq
+  wire n63 = n49 ? n62 : n43;  // deq
+  wire n64 = deq_en;  // deq
+  wire n65 = n64 ? n46 : n43;  // deq
+  wire n66 = 1'h0;  // unit
+  wire n67 = 1'h1;  // unit
+  wire [75:0] n69 = c_enqW_wget_ret;  // unit we
+  wire n70 = c_enqW_wget_rdy;  // unit
+  wire n72 = c_deqW_wget_ret;  // unit wd
+  wire n73 = c_deqW_wget_rdy;  // unit
+  wire n74 = n69[0];  // unit e
+  wire [74:0] n75 = n69[75:1];  // unit x
+  wire n76 = n72;  // unit d
+  wire n78 = c_ne_read_ret;  // unit a
+  wire n79 = c_ne_read_rdy;  // unit
+  wire n81 = c_nf_read_ret;  // unit f
+  wire n82 = c_nf_read_rdy;  // unit
+  wire n83 = ~n76;  // unit
+  wire n84 = n74 & n83;  // unit
+  wire n85 = ~n84;  // unit
+  wire n86 = 1'h1;  // unit
+  wire n88 = c_ne_write_rdy;  // unit
+  wire n89 = ~n78;  // unit
+  wire n91 = c_nf_write_rdy;  // unit
+  wire n92 = ~n74;  // unit
+  wire n93 = n76 & n92;  // unit
+  wire n94 = n85 ? n93 : n66;  // unit
+  wire n95 = ~n93;  // unit
+  wire n96 = n85 ? n95 : n66;  // unit
+  wire n97 = 1'h1;  // unit
+  wire n99 = c_nf_write_rdy;  // unit
+  wire n100 = ~n81;  // unit
+  wire n102 = c_ne_write_rdy;  // unit
+  wire n105 = n99 ? n102 : n66;  // unit
+  wire n106 = n93 ? n105 : n67;  // unit
+  wire n108 = n88 ? n91 : n66;  // unit
+  wire n109 = n84 ? n108 : n106;  // unit
+  wire n110 = ~n78;  // unit
+  wire n111 = n74 & n110;  // unit
+  wire n112 = n74 & n76;  // unit
+  wire n113 = n112 & n81;  // unit
+  wire n114 = n111 | n113;  // unit
+  wire n115 = ~n114;  // unit
+  wire n117 = c_d0_write_rdy;  // unit
+  wire n118 = ~n81;  // unit
+  wire n119 = n76 & n118;  // unit
+  wire n120 = n115 ? n119 : n66;  // unit
+  wire n121 = ~n119;  // unit
+  wire n122 = n115 ? n121 : n66;  // unit
+  wire [74:0] n124 = c_d1_read_ret;  // unit
+  wire n125 = c_d1_read_rdy;  // unit
+  wire n127 = c_d0_write_rdy;  // unit
+  wire n130 = n125 ? n127 : n66;  // unit
+  wire n131 = n119 ? n130 : n67;  // unit
+  wire n133 = n114 ? n117 : n131;  // unit
+  wire n134 = n74 & n78;  // unit
+  wire n135 = ~n134;  // unit
+  wire n137 = c_d1_write_rdy;  // unit
+  wire n140 = n134 ? n137 : n67;  // unit
+  wire n141 = n73 ? n79 : n66;  // unit
+  wire n142 = n70 ? n141 : n66;  // unit
+  wire n143 = n82 ? n109 : n66;  // unit
+  wire n144 = n133 ? n140 : n66;  // unit
+  wire n145 = n143 ? n144 : n66;  // unit
+  wire n146 = n142 ? n145 : n66;  // unit
+  wire n147 = n146 ? n84 : n66;  // unit
+  wire n148 = n146 ? n84 : n66;  // unit
+  wire n149 = n146 ? n94 : n66;  // unit
+  wire n150 = n146 ? n94 : n66;  // unit
+  wire n151 = n146 ? n114 : n66;  // unit
+  wire n152 = n146 ? n120 : n66;  // unit
+  wire n153 = n146 ? n134 : n66;  // unit
+  wire n154 = 1'h1;  // notFull
+  wire n155 = n3 ? n154 : n67;  // notFull
+  wire n157 = 1'h1;  // notEmpty
+  wire n158 = n10 ? n157 : n17;  // notEmpty
+  wire n160 = n46 ? n157 : n67;  // notEmpty
+  wire n162 = n158 ? n157 : n160;  // notEmpty
+  wire n164 = 1'h1;  // unit
+  wire n165 = n147 ? n164 : n150;  // unit
+  wire n166 = n147 ? n86 : n100;  // unit
+  wire n167 = 1'h1;  // unit
+  wire n168 = n147 ? n167 : n150;  // unit
+  wire n169 = 1'h1;  // unit
+  wire n170 = n148 ? n169 : n149;  // unit
+  wire n171 = n148 ? n89 : n97;  // unit
+  wire n172 = 1'h1;  // unit
+  wire n173 = n148 ? n172 : n149;  // unit
+  wire n174 = 1'h1;  // unit
+  wire n175 = n151 ? n174 : n152;  // unit
+  wire [74:0] n176 = n151 ? n75 : n124;  // unit
+  wire n177 = 1'h1;  // unit
+  wire n178 = n151 ? n177 : n152;  // unit
+  // The inputs of the children.
+  wire c_nf_read_req = n155;
+  wire c_nf_write_req = n170;
+  wire c_nf_write_arg = n171;
+  wire c_nf_write_en = n173;
+  wire c_ne_read_req = n162;
+  wire c_ne_write_req = n165;
+  wire c_ne_write_arg = n166;
+  wire c_ne_write_en = n168;
+  wire c_d0_read_req = n17;
+  wire c_d0_write_req = n175;
+  wire [74:0] c_d0_write_arg = n176;
+  wire c_d0_write_en = n178;
+  wire c_d1_read_req = n120;
+  wire c_d1_write_req = n153;
+  wire [74:0] c_d1_write_arg = n75;
+  wire c_d1_write_en = n153;
+  wire c_enqW_wget_req = n67;
+  wire c_enqW_wset_req = n42;
+  wire [74:0] c_enqW_wset_arg = n37;
+  wire c_enqW_wset_en = n42;
+  wire c_deqW_wget_req = n67;
+  wire c_deqW_wset_req = n65;
+  wire c_deqW_wset_en = n65;
+  // The children.
+  LeafReg #(.W(1), .INIT(1'h1)) i_nf (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_nf_read_req),
+    .read_rdy(c_nf_read_rdy),
+    .read_ret(c_nf_read_ret),
+    .write_req(c_nf_write_req),
+    .write_arg(c_nf_write_arg),
+    .write_en(c_nf_write_en),
+    .write_rdy(c_nf_write_rdy)
+  );
+  LeafReg #(.W(1), .INIT(1'h0)) i_ne (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_ne_read_req),
+    .read_rdy(c_ne_read_rdy),
+    .read_ret(c_ne_read_ret),
+    .write_req(c_ne_write_req),
+    .write_arg(c_ne_write_arg),
+    .write_en(c_ne_write_en),
+    .write_rdy(c_ne_write_rdy)
+  );
+  LeafRegU #(.W(75)) i_d0 (
+    .CLK(CLK),
+    .read_req(c_d0_read_req),
+    .read_rdy(c_d0_read_rdy),
+    .read_ret(c_d0_read_ret),
+    .write_req(c_d0_write_req),
+    .write_arg(c_d0_write_arg),
+    .write_en(c_d0_write_en),
+    .write_rdy(c_d0_write_rdy)
+  );
+  LeafRegU #(.W(75)) i_d1 (
+    .CLK(CLK),
+    .read_req(c_d1_read_req),
+    .read_rdy(c_d1_read_rdy),
+    .read_ret(c_d1_read_ret),
+    .write_req(c_d1_write_req),
+    .write_arg(c_d1_write_arg),
+    .write_en(c_d1_write_en),
+    .write_rdy(c_d1_write_rdy)
+  );
+  LeafRWire #(.W(75)) i_enqW (
+    .wget_req(c_enqW_wget_req),
+    .wget_rdy(c_enqW_wget_rdy),
+    .wget_ret(c_enqW_wget_ret),
+    .wset_req(c_enqW_wset_req),
+    .wset_arg(c_enqW_wset_arg),
+    .wset_en(c_enqW_wset_en),
+    .wset_rdy(c_enqW_wset_rdy)
+  );
+  LeafRWire0 i_deqW (
+    .wget_req(c_deqW_wget_req),
+    .wget_rdy(c_deqW_wget_rdy),
+    .wget_ret(c_deqW_wget_ret),
+    .wset_req(c_deqW_wset_req),
+    .wset_en(c_deqW_wset_en),
+    .wset_rdy(c_deqW_wset_rdy)
+  );
+  // The outputs.
+  assign notFull_rdy = n6;
+  assign notFull_ret = n5;
+  assign notEmpty_rdy = n13;
+  assign notEmpty_ret = n12;
+  assign first_rdy = n34;
+  assign first_ret = n31;
+  assign enq_rdy = n40;
+  assign deq_rdy = n63;
+endmodule
+
+// mangrove/sched/barReqs
+module mangrove__sched__barReqs (
+  input  wire CLK,
+  input  wire RST_N,
+  input  wire notFull_req,
+  output wire notFull_rdy,
+  output wire notFull_ret,
+  input  wire notEmpty_req,
+  output wire notEmpty_rdy,
+  output wire notEmpty_ret,
+  input  wire first_req,
+  output wire first_rdy,
+  output wire [44:0] first_ret,
+  input  wire enq_req,
+  input  wire [44:0] enq_arg,
+  input  wire enq_en,
+  output wire enq_rdy,
+  input  wire deq_req,
+  input  wire deq_en,
+  output wire deq_rdy
+);
+  // The outputs of the children.
+  wire c_nf_read_rdy;
+  wire c_nf_read_ret;
+  wire c_nf_write_rdy;
+  wire c_ne_read_rdy;
+  wire c_ne_read_ret;
+  wire c_ne_write_rdy;
+  wire c_d0_read_rdy;
+  wire [44:0] c_d0_read_ret;
+  wire c_d0_write_rdy;
+  wire c_d1_read_rdy;
+  wire [44:0] c_d1_read_ret;
+  wire c_d1_write_rdy;
+  wire c_enqW_wget_rdy;
+  wire [45:0] c_enqW_wget_ret;
+  wire c_enqW_wset_rdy;
+  wire c_deqW_wget_rdy;
+  wire c_deqW_wget_ret;
+  wire c_deqW_wset_rdy;
+  // The nodes.
+  wire n0 = 1'h0;  // notFull
+  wire n1 = 1'h1;  // notFull
+  wire n3 = notFull_req;  // notFull
+  wire n5 = c_nf_read_ret;  // notFull
+  wire n6 = c_nf_read_rdy;  // notFull
+  wire n7 = 1'h0;  // notEmpty
+  wire n8 = 1'h1;  // notEmpty
+  wire n10 = notEmpty_req;  // notEmpty
+  wire n12 = c_ne_read_ret;  // notEmpty
+  wire n13 = c_ne_read_rdy;  // notEmpty
+  wire n14 = 1'h0;  // first
+  wire n15 = 1'h1;  // first
+  wire n17 = first_req;  // first
+  wire n19 = c_ne_read_ret;  // first
+  wire n20 = c_ne_read_rdy;  // first
+  wire n21 = 1'h1;  // first
+  wire n22 = n19 == n21;  // first
+  wire n23 = n17 ? n22 : n14;  // first
+  wire n24 = ~n22;  // first
+  wire n25 = n17 ? n24 : n14;  // first
+  wire n29 = n22 ? n15 : n14;  // first
+  wire [44:0] n31 = c_d0_read_ret;  // first
+  wire n32 = c_d0_read_rdy;  // first
+  wire n33 = n29 ? n32 : n14;  // first
+  wire n34 = n20 ? n33 : n14;  // first
+  wire n35 = 1'h0;  // enq
+  wire n36 = 1'h1;  // enq
+  wire [44:0] n37 = enq_arg;  // enq
+  wire n38 = enq_req;  // enq
+  wire n40 = c_enqW_wset_rdy;  // enq
+  wire n41 = enq_en;  // enq
+  wire n42 = n41 ? n38 : n35;  // enq
+  wire n43 = 1'h0;  // deq
+  wire n44 = 1'h1;  // deq
+  wire n46 = deq_req;  // deq
+  wire n48 = c_ne_read_ret;  // deq
+  wire n49 = c_ne_read_rdy;  // deq
+  wire n50 = 1'h1;  // deq
+  wire n51 = n48 == n50;  // deq
+  wire n52 = n46 ? n51 : n43;  // deq
+  wire n53 = ~n51;  // deq
+  wire n54 = n46 ? n53 : n43;  // deq
+  wire n58 = n51 ? n44 : n43;  // deq
+  wire n61 = c_deqW_wset_rdy;  // deq
+  wire n62 = n58 ? n61 : n43;  // deq
+  wire n63 = n49 ? n62 : n43;  // deq
+  wire n64 = deq_en;  // deq
+  wire n65 = n64 ? n46 : n43;  // deq
+  wire n66 = 1'h0;  // unit
+  wire n67 = 1'h1;  // unit
+  wire [45:0] n69 = c_enqW_wget_ret;  // unit we
+  wire n70 = c_enqW_wget_rdy;  // unit
+  wire n72 = c_deqW_wget_ret;  // unit wd
+  wire n73 = c_deqW_wget_rdy;  // unit
+  wire n74 = n69[0];  // unit e
+  wire [44:0] n75 = n69[45:1];  // unit x
+  wire n76 = n72;  // unit d
+  wire n78 = c_ne_read_ret;  // unit a
+  wire n79 = c_ne_read_rdy;  // unit
+  wire n81 = c_nf_read_ret;  // unit f
+  wire n82 = c_nf_read_rdy;  // unit
+  wire n83 = ~n76;  // unit
+  wire n84 = n74 & n83;  // unit
+  wire n85 = ~n84;  // unit
+  wire n86 = 1'h1;  // unit
+  wire n88 = c_ne_write_rdy;  // unit
+  wire n89 = ~n78;  // unit
+  wire n91 = c_nf_write_rdy;  // unit
+  wire n92 = ~n74;  // unit
+  wire n93 = n76 & n92;  // unit
+  wire n94 = n85 ? n93 : n66;  // unit
+  wire n95 = ~n93;  // unit
+  wire n96 = n85 ? n95 : n66;  // unit
+  wire n97 = 1'h1;  // unit
+  wire n99 = c_nf_write_rdy;  // unit
+  wire n100 = ~n81;  // unit
+  wire n102 = c_ne_write_rdy;  // unit
+  wire n105 = n99 ? n102 : n66;  // unit
+  wire n106 = n93 ? n105 : n67;  // unit
+  wire n108 = n88 ? n91 : n66;  // unit
+  wire n109 = n84 ? n108 : n106;  // unit
+  wire n110 = ~n78;  // unit
+  wire n111 = n74 & n110;  // unit
+  wire n112 = n74 & n76;  // unit
+  wire n113 = n112 & n81;  // unit
+  wire n114 = n111 | n113;  // unit
+  wire n115 = ~n114;  // unit
+  wire n117 = c_d0_write_rdy;  // unit
+  wire n118 = ~n81;  // unit
+  wire n119 = n76 & n118;  // unit
+  wire n120 = n115 ? n119 : n66;  // unit
+  wire n121 = ~n119;  // unit
+  wire n122 = n115 ? n121 : n66;  // unit
+  wire [44:0] n124 = c_d1_read_ret;  // unit
+  wire n125 = c_d1_read_rdy;  // unit
+  wire n127 = c_d0_write_rdy;  // unit
+  wire n130 = n125 ? n127 : n66;  // unit
+  wire n131 = n119 ? n130 : n67;  // unit
+  wire n133 = n114 ? n117 : n131;  // unit
+  wire n134 = n74 & n78;  // unit
+  wire n135 = ~n134;  // unit
+  wire n137 = c_d1_write_rdy;  // unit
+  wire n140 = n134 ? n137 : n67;  // unit
+  wire n141 = n73 ? n79 : n66;  // unit
+  wire n142 = n70 ? n141 : n66;  // unit
+  wire n143 = n82 ? n109 : n66;  // unit
+  wire n144 = n133 ? n140 : n66;  // unit
+  wire n145 = n143 ? n144 : n66;  // unit
+  wire n146 = n142 ? n145 : n66;  // unit
+  wire n147 = n146 ? n84 : n66;  // unit
+  wire n148 = n146 ? n84 : n66;  // unit
+  wire n149 = n146 ? n94 : n66;  // unit
+  wire n150 = n146 ? n94 : n66;  // unit
+  wire n151 = n146 ? n114 : n66;  // unit
+  wire n152 = n146 ? n120 : n66;  // unit
+  wire n153 = n146 ? n134 : n66;  // unit
+  wire n154 = 1'h1;  // notFull
+  wire n155 = n3 ? n154 : n67;  // notFull
+  wire n157 = 1'h1;  // notEmpty
+  wire n158 = n10 ? n157 : n17;  // notEmpty
+  wire n160 = n46 ? n157 : n67;  // notEmpty
+  wire n162 = n158 ? n157 : n160;  // notEmpty
+  wire n164 = 1'h1;  // unit
+  wire n165 = n147 ? n164 : n150;  // unit
+  wire n166 = n147 ? n86 : n100;  // unit
+  wire n167 = 1'h1;  // unit
+  wire n168 = n147 ? n167 : n150;  // unit
+  wire n169 = 1'h1;  // unit
+  wire n170 = n148 ? n169 : n149;  // unit
+  wire n171 = n148 ? n89 : n97;  // unit
+  wire n172 = 1'h1;  // unit
+  wire n173 = n148 ? n172 : n149;  // unit
+  wire n174 = 1'h1;  // unit
+  wire n175 = n151 ? n174 : n152;  // unit
+  wire [44:0] n176 = n151 ? n75 : n124;  // unit
+  wire n177 = 1'h1;  // unit
+  wire n178 = n151 ? n177 : n152;  // unit
+  // The inputs of the children.
+  wire c_nf_read_req = n155;
+  wire c_nf_write_req = n170;
+  wire c_nf_write_arg = n171;
+  wire c_nf_write_en = n173;
+  wire c_ne_read_req = n162;
+  wire c_ne_write_req = n165;
+  wire c_ne_write_arg = n166;
+  wire c_ne_write_en = n168;
+  wire c_d0_read_req = n17;
+  wire c_d0_write_req = n175;
+  wire [44:0] c_d0_write_arg = n176;
+  wire c_d0_write_en = n178;
+  wire c_d1_read_req = n120;
+  wire c_d1_write_req = n153;
+  wire [44:0] c_d1_write_arg = n75;
+  wire c_d1_write_en = n153;
+  wire c_enqW_wget_req = n67;
+  wire c_enqW_wset_req = n42;
+  wire [44:0] c_enqW_wset_arg = n37;
+  wire c_enqW_wset_en = n42;
+  wire c_deqW_wget_req = n67;
+  wire c_deqW_wset_req = n65;
+  wire c_deqW_wset_en = n65;
+  // The children.
+  LeafReg #(.W(1), .INIT(1'h1)) i_nf (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_nf_read_req),
+    .read_rdy(c_nf_read_rdy),
+    .read_ret(c_nf_read_ret),
+    .write_req(c_nf_write_req),
+    .write_arg(c_nf_write_arg),
+    .write_en(c_nf_write_en),
+    .write_rdy(c_nf_write_rdy)
+  );
+  LeafReg #(.W(1), .INIT(1'h0)) i_ne (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_ne_read_req),
+    .read_rdy(c_ne_read_rdy),
+    .read_ret(c_ne_read_ret),
+    .write_req(c_ne_write_req),
+    .write_arg(c_ne_write_arg),
+    .write_en(c_ne_write_en),
+    .write_rdy(c_ne_write_rdy)
+  );
+  LeafRegU #(.W(45)) i_d0 (
+    .CLK(CLK),
+    .read_req(c_d0_read_req),
+    .read_rdy(c_d0_read_rdy),
+    .read_ret(c_d0_read_ret),
+    .write_req(c_d0_write_req),
+    .write_arg(c_d0_write_arg),
+    .write_en(c_d0_write_en),
+    .write_rdy(c_d0_write_rdy)
+  );
+  LeafRegU #(.W(45)) i_d1 (
+    .CLK(CLK),
+    .read_req(c_d1_read_req),
+    .read_rdy(c_d1_read_rdy),
+    .read_ret(c_d1_read_ret),
+    .write_req(c_d1_write_req),
+    .write_arg(c_d1_write_arg),
+    .write_en(c_d1_write_en),
+    .write_rdy(c_d1_write_rdy)
+  );
+  LeafRWire #(.W(45)) i_enqW (
+    .wget_req(c_enqW_wget_req),
+    .wget_rdy(c_enqW_wget_rdy),
+    .wget_ret(c_enqW_wget_ret),
+    .wset_req(c_enqW_wset_req),
+    .wset_arg(c_enqW_wset_arg),
+    .wset_en(c_enqW_wset_en),
+    .wset_rdy(c_enqW_wset_rdy)
+  );
+  LeafRWire0 i_deqW (
+    .wget_req(c_deqW_wget_req),
+    .wget_rdy(c_deqW_wget_rdy),
+    .wget_ret(c_deqW_wget_ret),
+    .wset_req(c_deqW_wset_req),
+    .wset_en(c_deqW_wset_en),
+    .wset_rdy(c_deqW_wset_rdy)
+  );
+  // The outputs.
+  assign notFull_rdy = n6;
+  assign notFull_ret = n5;
+  assign notEmpty_rdy = n13;
+  assign notEmpty_ret = n12;
+  assign first_rdy = n34;
+  assign first_ret = n31;
+  assign enq_rdy = n40;
+  assign deq_rdy = n63;
+endmodule
+
+// mangrove/sched/resps/iport0
+module mangrove__sched__resps__iport0 (
+  input  wire CLK,
+  input  wire RST_N,
+  input  wire notFull_req,
+  output wire notFull_rdy,
+  output wire notFull_ret,
+  input  wire notEmpty_req,
+  output wire notEmpty_rdy,
+  output wire notEmpty_ret,
+  input  wire first_req,
+  output wire first_rdy,
+  output wire [72:0] first_ret,
+  input  wire enq_req,
+  input  wire [72:0] enq_arg,
+  input  wire enq_en,
+  output wire enq_rdy,
+  input  wire deq_req,
+  input  wire deq_en,
+  output wire deq_rdy
+);
+  // The outputs of the children.
+  wire c_nf_read_rdy;
+  wire c_nf_read_ret;
+  wire c_nf_write_rdy;
+  wire c_ne_read_rdy;
+  wire c_ne_read_ret;
+  wire c_ne_write_rdy;
+  wire c_d0_read_rdy;
+  wire [72:0] c_d0_read_ret;
+  wire c_d0_write_rdy;
+  wire c_d1_read_rdy;
+  wire [72:0] c_d1_read_ret;
+  wire c_d1_write_rdy;
+  wire c_enqW_wget_rdy;
+  wire [73:0] c_enqW_wget_ret;
+  wire c_enqW_wset_rdy;
+  wire c_deqW_wget_rdy;
+  wire c_deqW_wget_ret;
+  wire c_deqW_wset_rdy;
+  // The nodes.
+  wire n0 = 1'h0;  // notFull
+  wire n1 = 1'h1;  // notFull
+  wire n3 = notFull_req;  // notFull
+  wire n5 = c_nf_read_ret;  // notFull
+  wire n6 = c_nf_read_rdy;  // notFull
+  wire n7 = 1'h0;  // notEmpty
+  wire n8 = 1'h1;  // notEmpty
+  wire n10 = notEmpty_req;  // notEmpty
+  wire n12 = c_ne_read_ret;  // notEmpty
+  wire n13 = c_ne_read_rdy;  // notEmpty
+  wire n14 = 1'h0;  // first
+  wire n15 = 1'h1;  // first
+  wire n17 = first_req;  // first
+  wire [72:0] n19 = c_d0_read_ret;  // first
   wire n20 = c_d0_read_rdy;  // first
   wire n21 = 1'h0;  // enq
   wire n22 = 1'h1;  // enq
-  wire [71:0] n23 = enq_arg;  // enq
+  wire [72:0] n23 = enq_arg;  // enq
   wire n24 = enq_req;  // enq
   wire n26 = c_enqW_wset_rdy;  // enq
   wire n27 = enq_en;  // enq
@@ -60833,12 +61636,12 @@ module mangrove__sched__resps__iport0 (
   wire n37 = n36 ? n32 : n29;  // deq
   wire n38 = 1'h0;  // unit
   wire n39 = 1'h1;  // unit
-  wire [72:0] n41 = c_enqW_wget_ret;  // unit we
+  wire [73:0] n41 = c_enqW_wget_ret;  // unit we
   wire n42 = c_enqW_wget_rdy;  // unit
   wire n44 = c_deqW_wget_ret;  // unit wd
   wire n45 = c_deqW_wget_rdy;  // unit
   wire n46 = n41[0];  // unit e
-  wire [71:0] n47 = n41[72:1];  // unit x
+  wire [72:0] n47 = n41[73:1];  // unit x
   wire n48 = n44;  // unit d
   wire n50 = c_ne_read_ret;  // unit a
   wire n51 = c_ne_read_rdy;  // unit
@@ -60876,7 +61679,7 @@ module mangrove__sched__resps__iport0 (
   wire n92 = n87 ? n91 : n38;  // unit
   wire n93 = ~n91;  // unit
   wire n94 = n87 ? n93 : n38;  // unit
-  wire [71:0] n96 = c_d1_read_ret;  // unit
+  wire [72:0] n96 = c_d1_read_ret;  // unit
   wire n97 = c_d1_read_rdy;  // unit
   wire n99 = c_d0_write_rdy;  // unit
   wire n102 = n97 ? n99 : n38;  // unit
@@ -60915,7 +61718,7 @@ module mangrove__sched__resps__iport0 (
   wire n141 = n120 ? n140 : n121;  // unit
   wire n142 = 1'h1;  // unit
   wire n143 = n123 ? n142 : n124;  // unit
-  wire [71:0] n144 = n123 ? n47 : n96;  // unit
+  wire [72:0] n144 = n123 ? n47 : n96;  // unit
   wire n145 = 1'h1;  // unit
   wire n146 = n123 ? n145 : n124;  // unit
   // The inputs of the children.
@@ -60929,15 +61732,15 @@ module mangrove__sched__resps__iport0 (
   wire c_ne_write_en = n136;
   wire c_d0_read_req = n17;
   wire c_d0_write_req = n143;
-  wire [71:0] c_d0_write_arg = n144;
+  wire [72:0] c_d0_write_arg = n144;
   wire c_d0_write_en = n146;
   wire c_d1_read_req = n92;
   wire c_d1_write_req = n125;
-  wire [71:0] c_d1_write_arg = n47;
+  wire [72:0] c_d1_write_arg = n47;
   wire c_d1_write_en = n125;
   wire c_enqW_wget_req = n39;
   wire c_enqW_wset_req = n28;
-  wire [71:0] c_enqW_wset_arg = n23;
+  wire [72:0] c_enqW_wset_arg = n23;
   wire c_enqW_wset_en = n28;
   wire c_deqW_wget_req = n39;
   wire c_deqW_wset_req = n37;
@@ -60965,7 +61768,7 @@ module mangrove__sched__resps__iport0 (
     .write_en(c_ne_write_en),
     .write_rdy(c_ne_write_rdy)
   );
-  LeafRegU #(.W(72)) i_d0 (
+  LeafRegU #(.W(73)) i_d0 (
     .CLK(CLK),
     .read_req(c_d0_read_req),
     .read_rdy(c_d0_read_rdy),
@@ -60975,7 +61778,7 @@ module mangrove__sched__resps__iport0 (
     .write_en(c_d0_write_en),
     .write_rdy(c_d0_write_rdy)
   );
-  LeafRegU #(.W(72)) i_d1 (
+  LeafRegU #(.W(73)) i_d1 (
     .CLK(CLK),
     .read_req(c_d1_read_req),
     .read_rdy(c_d1_read_rdy),
@@ -60985,7 +61788,7 @@ module mangrove__sched__resps__iport0 (
     .write_en(c_d1_write_en),
     .write_rdy(c_d1_write_rdy)
   );
-  LeafRWire #(.W(72)) i_enqW (
+  LeafRWire #(.W(73)) i_enqW (
     .wget_req(c_enqW_wget_req),
     .wget_rdy(c_enqW_wget_rdy),
     .wget_ret(c_enqW_wget_ret),
@@ -61019,24 +61822,24 @@ module mangrove__sched__resps (
   input  wire RST_N,
   input  wire first_req,
   output wire first_rdy,
-  output wire [71:0] first_ret,
+  output wire [72:0] first_ret,
   input  wire notEmpty_req,
   output wire notEmpty_rdy,
   output wire notEmpty_ret,
   input  wire put0_req,
-  input  wire [71:0] put0_arg,
+  input  wire [72:0] put0_arg,
   input  wire put0_en,
   output wire put0_rdy,
   input  wire put1_req,
-  input  wire [71:0] put1_arg,
+  input  wire [72:0] put1_arg,
   input  wire put1_en,
   output wire put1_rdy,
   input  wire put2_req,
-  input  wire [71:0] put2_arg,
+  input  wire [72:0] put2_arg,
   input  wire put2_en,
   output wire put2_rdy,
   input  wire put3_req,
-  input  wire [71:0] put3_arg,
+  input  wire [72:0] put3_arg,
   input  wire put3_en,
   output wire put3_rdy,
   input  wire deq_req,
@@ -61064,7 +61867,7 @@ module mangrove__sched__resps (
   wire c_iport0_notEmpty_rdy;
   wire c_iport0_notEmpty_ret;
   wire c_iport0_first_rdy;
-  wire [71:0] c_iport0_first_ret;
+  wire [72:0] c_iport0_first_ret;
   wire c_iport0_enq_rdy;
   wire c_iport0_deq_rdy;
   wire c_iport1_notFull_rdy;
@@ -61072,7 +61875,7 @@ module mangrove__sched__resps (
   wire c_iport1_notEmpty_rdy;
   wire c_iport1_notEmpty_ret;
   wire c_iport1_first_rdy;
-  wire [71:0] c_iport1_first_ret;
+  wire [72:0] c_iport1_first_ret;
   wire c_iport1_enq_rdy;
   wire c_iport1_deq_rdy;
   wire c_iport2_notFull_rdy;
@@ -61080,7 +61883,7 @@ module mangrove__sched__resps (
   wire c_iport2_notEmpty_rdy;
   wire c_iport2_notEmpty_ret;
   wire c_iport2_first_rdy;
-  wire [71:0] c_iport2_first_ret;
+  wire [72:0] c_iport2_first_ret;
   wire c_iport2_enq_rdy;
   wire c_iport2_deq_rdy;
   wire c_iport3_notFull_rdy;
@@ -61088,7 +61891,7 @@ module mangrove__sched__resps (
   wire c_iport3_notEmpty_rdy;
   wire c_iport3_notEmpty_ret;
   wire c_iport3_first_rdy;
-  wire [71:0] c_iport3_first_ret;
+  wire [72:0] c_iport3_first_ret;
   wire c_iport3_enq_rdy;
   wire c_iport3_deq_rdy;
   wire c_sel_wget_rdy;
@@ -61302,23 +62105,23 @@ module mangrove__sched__resps (
   wire n245 = n241 ? n244 : n223;  // first
   wire n246 = ~n244;  // first
   wire n247 = n241 ? n246 : n223;  // first
-  wire [71:0] n249 = c_iport3_first_ret;  // first
+  wire [72:0] n249 = c_iport3_first_ret;  // first
   wire n250 = c_iport3_first_rdy;  // first
-  wire [71:0] n252 = c_iport2_first_ret;  // first
+  wire [72:0] n252 = c_iport2_first_ret;  // first
   wire n253 = c_iport2_first_rdy;  // first
-  wire [71:0] n254 = n244 ? n249 : n252;  // first
+  wire [72:0] n254 = n244 ? n249 : n252;  // first
   wire n255 = n244 ? n250 : n253;  // first
   wire n256 = n231[0];  // first
   wire n257 = n243 ? n256 : n223;  // first
   wire n258 = ~n256;  // first
   wire n259 = n243 ? n258 : n223;  // first
-  wire [71:0] n261 = c_iport1_first_ret;  // first
+  wire [72:0] n261 = c_iport1_first_ret;  // first
   wire n262 = c_iport1_first_rdy;  // first
-  wire [71:0] n264 = c_iport0_first_ret;  // first
+  wire [72:0] n264 = c_iport0_first_ret;  // first
   wire n265 = c_iport0_first_rdy;  // first
-  wire [71:0] n266 = n256 ? n261 : n264;  // first
+  wire [72:0] n266 = n256 ? n261 : n264;  // first
   wire n267 = n256 ? n262 : n265;  // first
-  wire [71:0] n268 = n240 ? n254 : n266;  // first
+  wire [72:0] n268 = n240 ? n254 : n266;  // first
   wire n269 = n240 ? n255 : n267;  // first
   wire n270 = n239 ? n269 : n223;  // first
   wire n271 = n229 ? n270 : n223;  // first
@@ -61331,7 +62134,7 @@ module mangrove__sched__resps (
   wire n280 = n279[4];  // notEmpty
   wire n281 = 1'h0;  // put0
   wire n282 = 1'h1;  // put0
-  wire [71:0] n283 = put0_arg;  // put0
+  wire [72:0] n283 = put0_arg;  // put0
   wire n284 = put0_req;  // put0
   wire n286 = c_iport0_notFull_ret;  // put0
   wire n287 = c_iport0_notFull_rdy;  // put0
@@ -61339,170 +62142,174 @@ module mangrove__sched__resps (
   wire n289 = ~n286;  // put0
   wire n290 = n284 ? n289 : n281;  // put0
   wire n294 = n286 ? n282 : n281;  // put0
-  wire n296 = c_iport0_enq_rdy;  // put0
-  wire n297 = n294 ? n296 : n281;  // put0
-  wire n298 = n287 ? n297 : n281;  // put0
-  wire n299 = put0_en;  // put0
-  wire n300 = n299 ? n284 : n281;  // put0
-  wire n301 = 1'h0;  // put1
-  wire n302 = 1'h1;  // put1
-  wire [71:0] n303 = put1_arg;  // put1
-  wire n304 = put1_req;  // put1
-  wire n306 = c_iport1_notFull_ret;  // put1
-  wire n307 = c_iport1_notFull_rdy;  // put1
-  wire n308 = n304 ? n306 : n301;  // put1
-  wire n309 = ~n306;  // put1
-  wire n310 = n304 ? n309 : n301;  // put1
-  wire n314 = n306 ? n302 : n301;  // put1
-  wire n316 = c_iport1_enq_rdy;  // put1
-  wire n317 = n314 ? n316 : n301;  // put1
-  wire n318 = n307 ? n317 : n301;  // put1
-  wire n319 = put1_en;  // put1
-  wire n320 = n319 ? n304 : n301;  // put1
-  wire n321 = 1'h0;  // put2
-  wire n322 = 1'h1;  // put2
-  wire [71:0] n323 = put2_arg;  // put2
-  wire n324 = put2_req;  // put2
-  wire n326 = c_iport2_notFull_ret;  // put2
-  wire n327 = c_iport2_notFull_rdy;  // put2
-  wire n328 = n324 ? n326 : n321;  // put2
-  wire n329 = ~n326;  // put2
-  wire n330 = n324 ? n329 : n321;  // put2
-  wire n334 = n326 ? n322 : n321;  // put2
-  wire n336 = c_iport2_enq_rdy;  // put2
-  wire n337 = n334 ? n336 : n321;  // put2
-  wire n338 = n327 ? n337 : n321;  // put2
-  wire n339 = put2_en;  // put2
-  wire n340 = n339 ? n324 : n321;  // put2
-  wire n341 = 1'h0;  // put3
-  wire n342 = 1'h1;  // put3
-  wire [71:0] n343 = put3_arg;  // put3
-  wire n344 = put3_req;  // put3
-  wire n346 = c_iport3_notFull_ret;  // put3
-  wire n347 = c_iport3_notFull_rdy;  // put3
-  wire n348 = n344 ? n346 : n341;  // put3
-  wire n349 = ~n346;  // put3
-  wire n350 = n344 ? n349 : n341;  // put3
-  wire n354 = n346 ? n342 : n341;  // put3
-  wire n356 = c_iport3_enq_rdy;  // put3
-  wire n357 = n354 ? n356 : n341;  // put3
-  wire n358 = n347 ? n357 : n341;  // put3
-  wire n359 = put3_en;  // put3
-  wire n360 = n359 ? n344 : n341;  // put3
-  wire n361 = 1'h0;  // deq
-  wire n362 = 1'h1;  // deq
-  wire n364 = deq_req;  // deq
-  wire [5:0] n366 = c_sel_wget_ret;  // deq s
-  wire n367 = c_sel_wget_rdy;  // deq
-  wire [4:0] n368 = n366[5:1];  // deq q
-  wire [1:0] n369 = n368[1:0];  // deq i
-  wire n370 = n368[4];  // deq
-  wire n371 = n364 ? n370 : n361;  // deq
-  wire n372 = ~n370;  // deq
-  wire n373 = n364 ? n372 : n361;  // deq
-  wire n377 = n370 ? n362 : n361;  // deq
-  wire n378 = n368[2];  // deq
-  wire n379 = n368[3];  // deq
-  wire n380 = ~n379;  // deq
-  wire n382 = c_cur_read_ret;  // deq
-  wire n383 = c_cur_read_rdy;  // deq
-  wire n384 = n380 | n382;  // deq
-  wire n385 = n378 & n384;  // deq e
-  wire n386 = ~n385;  // deq ne
-  wire [1:0] n387 = 2'h0;  // deq
-  wire n388 = n369 == n387;  // deq
-  wire n389 = n364 ? n388 : n361;  // deq
-  wire n390 = ~n388;  // deq
-  wire n391 = n364 ? n390 : n361;  // deq
-  wire n394 = c_iport0_deq_rdy;  // deq
-  wire n397 = n388 ? n394 : n362;  // deq
-  wire [1:0] n398 = 2'h1;  // deq
-  wire n399 = n369 == n398;  // deq
-  wire n400 = n364 ? n399 : n361;  // deq
-  wire n401 = ~n399;  // deq
-  wire n402 = n364 ? n401 : n361;  // deq
-  wire n405 = c_iport1_deq_rdy;  // deq
-  wire n408 = n399 ? n405 : n362;  // deq
-  wire [1:0] n409 = 2'h2;  // deq
-  wire n410 = n369 == n409;  // deq
-  wire n411 = n364 ? n410 : n361;  // deq
-  wire n412 = ~n410;  // deq
-  wire n413 = n364 ? n412 : n361;  // deq
-  wire n416 = c_iport2_deq_rdy;  // deq
-  wire n419 = n410 ? n416 : n362;  // deq
-  wire [1:0] n420 = 2'h3;  // deq
-  wire n421 = n369 == n420;  // deq
-  wire n422 = n364 ? n421 : n361;  // deq
-  wire n423 = ~n421;  // deq
-  wire n424 = n364 ? n423 : n361;  // deq
-  wire n427 = c_iport3_deq_rdy;  // deq
-  wire n430 = n421 ? n427 : n362;  // deq
-  wire [1:0] n432 = 2'h0;  // deq
-  wire n433 = n369 == n432;  // deq
-  wire n434 = n364 ? n433 : n361;  // deq
-  wire n435 = ~n433;  // deq
-  wire n436 = n364 ? n435 : n361;  // deq
-  wire n438 = c_epoch0_write_rdy;  // deq
-  wire n441 = n433 ? n438 : n362;  // deq
-  wire [1:0] n442 = 2'h1;  // deq
-  wire n443 = n369 == n442;  // deq
-  wire n444 = n364 ? n443 : n361;  // deq
-  wire n445 = ~n443;  // deq
-  wire n446 = n364 ? n445 : n361;  // deq
-  wire n448 = c_epoch1_write_rdy;  // deq
-  wire n451 = n443 ? n448 : n362;  // deq
-  wire [1:0] n452 = 2'h2;  // deq
-  wire n453 = n369 == n452;  // deq
-  wire n454 = n364 ? n453 : n361;  // deq
-  wire n455 = ~n453;  // deq
-  wire n456 = n364 ? n455 : n361;  // deq
-  wire n458 = c_epoch2_write_rdy;  // deq
-  wire n461 = n453 ? n458 : n362;  // deq
-  wire [1:0] n462 = 2'h3;  // deq
-  wire n463 = n369 == n462;  // deq
-  wire n464 = n364 ? n463 : n361;  // deq
-  wire n465 = ~n463;  // deq
-  wire n466 = n364 ? n465 : n361;  // deq
-  wire n468 = c_epoch3_write_rdy;  // deq
-  wire n471 = n463 ? n468 : n362;  // deq
-  wire n474 = c_cur_write_rdy;  // deq
-  wire n475 = n377 ? n383 : n361;  // deq
-  wire n476 = n367 ? n475 : n361;  // deq
-  wire n477 = n408 ? n419 : n361;  // deq
-  wire n478 = n397 ? n477 : n361;  // deq
-  wire n479 = n476 ? n478 : n361;  // deq
-  wire n480 = n441 ? n451 : n361;  // deq
-  wire n481 = n430 ? n480 : n361;  // deq
-  wire n482 = n471 ? n474 : n361;  // deq
-  wire n483 = n461 ? n482 : n361;  // deq
-  wire n484 = n481 ? n483 : n361;  // deq
-  wire n485 = n479 ? n484 : n361;  // deq
-  wire n486 = deq_en;  // deq
-  wire n487 = n486 ? n389 : n361;  // deq
-  wire n488 = n486 ? n400 : n361;  // deq
-  wire n489 = n486 ? n411 : n361;  // deq
-  wire n490 = n486 ? n422 : n361;  // deq
-  wire n491 = n486 ? n434 : n361;  // deq
-  wire n492 = n486 ? n444 : n361;  // deq
-  wire n493 = n486 ? n454 : n361;  // deq
-  wire n494 = n486 ? n464 : n361;  // deq
-  wire n495 = n486 ? n364 : n361;  // deq
-  wire n496 = 1'h1;  // unit
-  wire n497 = n1 ? n496 : n1;  // unit
-  wire n499 = n1 ? n496 : n1;  // unit
-  wire n501 = n497 ? n496 : n499;  // unit
-  wire n503 = 1'h1;  // unit
-  wire n504 = n1 ? n503 : n1;  // unit
-  wire n506 = n1 ? n503 : n1;  // unit
-  wire n508 = n504 ? n503 : n506;  // unit
-  wire n510 = 1'h1;  // unit
-  wire n511 = n1 ? n510 : n1;  // unit
-  wire n513 = n1 ? n510 : n1;  // unit
-  wire n515 = n511 ? n510 : n513;  // unit
-  wire n517 = 1'h1;  // unit
-  wire n518 = n1 ? n517 : n1;  // unit
-  wire n520 = n1 ? n517 : n1;  // unit
-  wire n522 = n518 ? n517 : n520;  // unit
+  wire n295 = n283[0];  // put0
+  wire n296 = n284 ? n295 : n281;  // put0
+  wire n297 = ~n295;  // put0
+  wire n298 = n284 ? n297 : n281;  // put0
+  wire n300 = c_iport0_enq_rdy;  // put0
+  wire n303 = n295 ? n300 : n282;  // put0
+  wire n304 = n294 ? n303 : n281;  // put0
+  wire n305 = n287 ? n304 : n281;  // put0
+  wire n306 = put0_en;  // put0
+  wire n307 = n306 ? n296 : n281;  // put0
+  wire n308 = 1'h0;  // put1
+  wire n309 = 1'h1;  // put1
+  wire [72:0] n310 = put1_arg;  // put1
+  wire n311 = put1_req;  // put1
+  wire n313 = c_iport1_notFull_ret;  // put1
+  wire n314 = c_iport1_notFull_rdy;  // put1
+  wire n315 = n311 ? n313 : n308;  // put1
+  wire n316 = ~n313;  // put1
+  wire n317 = n311 ? n316 : n308;  // put1
+  wire n321 = n313 ? n309 : n308;  // put1
+  wire n322 = n310[0];  // put1
+  wire n323 = n311 ? n322 : n308;  // put1
+  wire n324 = ~n322;  // put1
+  wire n325 = n311 ? n324 : n308;  // put1
+  wire n327 = c_iport1_enq_rdy;  // put1
+  wire n330 = n322 ? n327 : n309;  // put1
+  wire n331 = n321 ? n330 : n308;  // put1
+  wire n332 = n314 ? n331 : n308;  // put1
+  wire n333 = put1_en;  // put1
+  wire n334 = n333 ? n323 : n308;  // put1
+  wire n335 = 1'h0;  // put2
+  wire n336 = 1'h1;  // put2
+  wire [72:0] n337 = put2_arg;  // put2
+  wire n338 = put2_req;  // put2
+  wire n340 = c_iport2_notFull_ret;  // put2
+  wire n341 = c_iport2_notFull_rdy;  // put2
+  wire n342 = n338 ? n340 : n335;  // put2
+  wire n343 = ~n340;  // put2
+  wire n344 = n338 ? n343 : n335;  // put2
+  wire n348 = n340 ? n336 : n335;  // put2
+  wire n349 = n337[0];  // put2
+  wire n350 = n338 ? n349 : n335;  // put2
+  wire n351 = ~n349;  // put2
+  wire n352 = n338 ? n351 : n335;  // put2
+  wire n354 = c_iport2_enq_rdy;  // put2
+  wire n357 = n349 ? n354 : n336;  // put2
+  wire n358 = n348 ? n357 : n335;  // put2
+  wire n359 = n341 ? n358 : n335;  // put2
+  wire n360 = put2_en;  // put2
+  wire n361 = n360 ? n350 : n335;  // put2
+  wire n362 = 1'h0;  // put3
+  wire n363 = 1'h1;  // put3
+  wire [72:0] n364 = put3_arg;  // put3
+  wire n365 = put3_req;  // put3
+  wire n367 = c_iport3_notFull_ret;  // put3
+  wire n368 = c_iport3_notFull_rdy;  // put3
+  wire n369 = n365 ? n367 : n362;  // put3
+  wire n370 = ~n367;  // put3
+  wire n371 = n365 ? n370 : n362;  // put3
+  wire n375 = n367 ? n363 : n362;  // put3
+  wire n376 = n364[0];  // put3
+  wire n377 = n365 ? n376 : n362;  // put3
+  wire n378 = ~n376;  // put3
+  wire n379 = n365 ? n378 : n362;  // put3
+  wire n381 = c_iport3_enq_rdy;  // put3
+  wire n384 = n376 ? n381 : n363;  // put3
+  wire n385 = n375 ? n384 : n362;  // put3
+  wire n386 = n368 ? n385 : n362;  // put3
+  wire n387 = put3_en;  // put3
+  wire n388 = n387 ? n377 : n362;  // put3
+  wire n389 = 1'h0;  // deq
+  wire n390 = 1'h1;  // deq
+  wire n392 = deq_req;  // deq
+  wire [5:0] n394 = c_sel_wget_ret;  // deq s
+  wire n395 = c_sel_wget_rdy;  // deq
+  wire [4:0] n396 = n394[5:1];  // deq q
+  wire [1:0] n397 = n396[1:0];  // deq i
+  wire n398 = n396[4];  // deq
+  wire n399 = n392 ? n398 : n389;  // deq
+  wire n400 = ~n398;  // deq
+  wire n401 = n392 ? n400 : n389;  // deq
+  wire n405 = n398 ? n390 : n389;  // deq
+  wire n406 = n396[2];  // deq
+  wire n407 = n396[3];  // deq
+  wire n408 = ~n407;  // deq
+  wire n410 = c_cur_read_ret;  // deq
+  wire n411 = c_cur_read_rdy;  // deq
+  wire n412 = n408 | n410;  // deq
+  wire n413 = n406 & n412;  // deq e
+  wire n414 = ~n413;  // deq ne
+  wire [1:0] n415 = 2'h0;  // deq
+  wire n416 = n397 == n415;  // deq
+  wire n417 = n392 ? n416 : n389;  // deq
+  wire n418 = ~n416;  // deq
+  wire n419 = n392 ? n418 : n389;  // deq
+  wire n422 = c_iport0_deq_rdy;  // deq
+  wire n425 = n416 ? n422 : n390;  // deq
+  wire [1:0] n426 = 2'h1;  // deq
+  wire n427 = n397 == n426;  // deq
+  wire n428 = n392 ? n427 : n389;  // deq
+  wire n429 = ~n427;  // deq
+  wire n430 = n392 ? n429 : n389;  // deq
+  wire n433 = c_iport1_deq_rdy;  // deq
+  wire n436 = n427 ? n433 : n390;  // deq
+  wire [1:0] n437 = 2'h2;  // deq
+  wire n438 = n397 == n437;  // deq
+  wire n439 = n392 ? n438 : n389;  // deq
+  wire n440 = ~n438;  // deq
+  wire n441 = n392 ? n440 : n389;  // deq
+  wire n444 = c_iport2_deq_rdy;  // deq
+  wire n447 = n438 ? n444 : n390;  // deq
+  wire [1:0] n448 = 2'h3;  // deq
+  wire n449 = n397 == n448;  // deq
+  wire n450 = n392 ? n449 : n389;  // deq
+  wire n451 = ~n449;  // deq
+  wire n452 = n392 ? n451 : n389;  // deq
+  wire n455 = c_iport3_deq_rdy;  // deq
+  wire n458 = n449 ? n455 : n390;  // deq
+  wire [1:0] n460 = 2'h0;  // deq
+  wire n461 = n397 == n460;  // deq
+  wire n462 = n392 ? n461 : n389;  // deq
+  wire n463 = ~n461;  // deq
+  wire n464 = n392 ? n463 : n389;  // deq
+  wire n466 = c_epoch0_write_rdy;  // deq
+  wire n469 = n461 ? n466 : n390;  // deq
+  wire [1:0] n470 = 2'h1;  // deq
+  wire n471 = n397 == n470;  // deq
+  wire n472 = n392 ? n471 : n389;  // deq
+  wire n473 = ~n471;  // deq
+  wire n474 = n392 ? n473 : n389;  // deq
+  wire n476 = c_epoch1_write_rdy;  // deq
+  wire n479 = n471 ? n476 : n390;  // deq
+  wire [1:0] n480 = 2'h2;  // deq
+  wire n481 = n397 == n480;  // deq
+  wire n482 = n392 ? n481 : n389;  // deq
+  wire n483 = ~n481;  // deq
+  wire n484 = n392 ? n483 : n389;  // deq
+  wire n486 = c_epoch2_write_rdy;  // deq
+  wire n489 = n481 ? n486 : n390;  // deq
+  wire [1:0] n490 = 2'h3;  // deq
+  wire n491 = n397 == n490;  // deq
+  wire n492 = n392 ? n491 : n389;  // deq
+  wire n493 = ~n491;  // deq
+  wire n494 = n392 ? n493 : n389;  // deq
+  wire n496 = c_epoch3_write_rdy;  // deq
+  wire n499 = n491 ? n496 : n390;  // deq
+  wire n502 = c_cur_write_rdy;  // deq
+  wire n503 = n405 ? n411 : n389;  // deq
+  wire n504 = n395 ? n503 : n389;  // deq
+  wire n505 = n436 ? n447 : n389;  // deq
+  wire n506 = n425 ? n505 : n389;  // deq
+  wire n507 = n504 ? n506 : n389;  // deq
+  wire n508 = n469 ? n479 : n389;  // deq
+  wire n509 = n458 ? n508 : n389;  // deq
+  wire n510 = n499 ? n502 : n389;  // deq
+  wire n511 = n489 ? n510 : n389;  // deq
+  wire n512 = n509 ? n511 : n389;  // deq
+  wire n513 = n507 ? n512 : n389;  // deq
+  wire n514 = deq_en;  // deq
+  wire n515 = n514 ? n417 : n389;  // deq
+  wire n516 = n514 ? n428 : n389;  // deq
+  wire n517 = n514 ? n439 : n389;  // deq
+  wire n518 = n514 ? n450 : n389;  // deq
+  wire n519 = n514 ? n462 : n389;  // deq
+  wire n520 = n514 ? n472 : n389;  // deq
+  wire n521 = n514 ? n482 : n389;  // deq
+  wire n522 = n514 ? n492 : n389;  // deq
+  wire n523 = n514 ? n392 : n389;  // deq
   wire n524 = 1'h1;  // unit
   wire n525 = n1 ? n524 : n1;  // unit
   wire n527 = n1 ? n524 : n1;  // unit
@@ -61520,64 +62327,80 @@ module mangrove__sched__resps (
   wire n548 = n1 ? n545 : n1;  // unit
   wire n550 = n546 ? n545 : n548;  // unit
   wire n552 = 1'h1;  // unit
-  wire n553 = n1 ? n552 : n364;  // unit
-  wire n555 = 1'h1;  // first
-  wire n556 = n275 ? n555 : n364;  // first
-  wire n558 = n226 ? n555 : n556;  // first
+  wire n553 = n1 ? n552 : n1;  // unit
+  wire n555 = n1 ? n552 : n1;  // unit
+  wire n557 = n553 ? n552 : n555;  // unit
+  wire n559 = 1'h1;  // unit
+  wire n560 = n1 ? n559 : n1;  // unit
+  wire n562 = n1 ? n559 : n1;  // unit
+  wire n564 = n560 ? n559 : n562;  // unit
+  wire n566 = 1'h1;  // unit
+  wire n567 = n1 ? n566 : n1;  // unit
+  wire n569 = n1 ? n566 : n1;  // unit
+  wire n571 = n567 ? n566 : n569;  // unit
+  wire n573 = 1'h1;  // unit
+  wire n574 = n1 ? n573 : n1;  // unit
+  wire n576 = n1 ? n573 : n1;  // unit
+  wire n578 = n574 ? n573 : n576;  // unit
+  wire n580 = 1'h1;  // unit
+  wire n581 = n1 ? n580 : n392;  // unit
+  wire n583 = 1'h1;  // first
+  wire n584 = n275 ? n583 : n392;  // first
+  wire n586 = n226 ? n583 : n584;  // first
   // The inputs of the children.
-  wire c_cur_read_req = n553;
-  wire c_cur_write_req = n495;
-  wire c_cur_write_arg = n385;
-  wire c_cur_write_en = n495;
-  wire c_epoch0_read_req = n508;
-  wire c_epoch0_write_req = n491;
-  wire c_epoch0_write_arg = n386;
-  wire c_epoch0_write_en = n491;
-  wire c_epoch1_read_req = n522;
-  wire c_epoch1_write_req = n492;
-  wire c_epoch1_write_arg = n386;
-  wire c_epoch1_write_en = n492;
-  wire c_epoch2_read_req = n536;
-  wire c_epoch2_write_req = n493;
-  wire c_epoch2_write_arg = n386;
-  wire c_epoch2_write_en = n493;
-  wire c_epoch3_read_req = n550;
-  wire c_epoch3_write_req = n494;
-  wire c_epoch3_write_arg = n386;
-  wire c_epoch3_write_en = n494;
+  wire c_cur_read_req = n581;
+  wire c_cur_write_req = n523;
+  wire c_cur_write_arg = n413;
+  wire c_cur_write_en = n523;
+  wire c_epoch0_read_req = n536;
+  wire c_epoch0_write_req = n519;
+  wire c_epoch0_write_arg = n414;
+  wire c_epoch0_write_en = n519;
+  wire c_epoch1_read_req = n550;
+  wire c_epoch1_write_req = n520;
+  wire c_epoch1_write_arg = n414;
+  wire c_epoch1_write_en = n520;
+  wire c_epoch2_read_req = n564;
+  wire c_epoch2_write_req = n521;
+  wire c_epoch2_write_arg = n414;
+  wire c_epoch2_write_en = n521;
+  wire c_epoch3_read_req = n578;
+  wire c_epoch3_write_req = n522;
+  wire c_epoch3_write_arg = n414;
+  wire c_epoch3_write_en = n522;
   wire c_iport0_notFull_req = n284;
-  wire c_iport0_notEmpty_req = n501;
+  wire c_iport0_notEmpty_req = n529;
   wire c_iport0_first_req = n259;
-  wire c_iport0_enq_req = n284;
-  wire [71:0] c_iport0_enq_arg = n283;
-  wire c_iport0_enq_en = n300;
-  wire c_iport0_deq_req = n389;
-  wire c_iport0_deq_en = n487;
-  wire c_iport1_notFull_req = n304;
-  wire c_iport1_notEmpty_req = n515;
+  wire c_iport0_enq_req = n296;
+  wire [72:0] c_iport0_enq_arg = n283;
+  wire c_iport0_enq_en = n307;
+  wire c_iport0_deq_req = n417;
+  wire c_iport0_deq_en = n515;
+  wire c_iport1_notFull_req = n311;
+  wire c_iport1_notEmpty_req = n543;
   wire c_iport1_first_req = n257;
-  wire c_iport1_enq_req = n304;
-  wire [71:0] c_iport1_enq_arg = n303;
-  wire c_iport1_enq_en = n320;
-  wire c_iport1_deq_req = n400;
-  wire c_iport1_deq_en = n488;
-  wire c_iport2_notFull_req = n324;
-  wire c_iport2_notEmpty_req = n529;
+  wire c_iport1_enq_req = n323;
+  wire [72:0] c_iport1_enq_arg = n310;
+  wire c_iport1_enq_en = n334;
+  wire c_iport1_deq_req = n428;
+  wire c_iport1_deq_en = n516;
+  wire c_iport2_notFull_req = n338;
+  wire c_iport2_notEmpty_req = n557;
   wire c_iport2_first_req = n247;
-  wire c_iport2_enq_req = n324;
-  wire [71:0] c_iport2_enq_arg = n323;
-  wire c_iport2_enq_en = n340;
-  wire c_iport2_deq_req = n411;
-  wire c_iport2_deq_en = n489;
-  wire c_iport3_notFull_req = n344;
-  wire c_iport3_notEmpty_req = n543;
+  wire c_iport2_enq_req = n350;
+  wire [72:0] c_iport2_enq_arg = n337;
+  wire c_iport2_enq_en = n361;
+  wire c_iport2_deq_req = n439;
+  wire c_iport2_deq_en = n517;
+  wire c_iport3_notFull_req = n365;
+  wire c_iport3_notEmpty_req = n571;
   wire c_iport3_first_req = n245;
-  wire c_iport3_enq_req = n344;
-  wire [71:0] c_iport3_enq_arg = n343;
-  wire c_iport3_enq_en = n360;
-  wire c_iport3_deq_req = n422;
-  wire c_iport3_deq_en = n490;
-  wire c_sel_wget_req = n558;
+  wire c_iport3_enq_req = n377;
+  wire [72:0] c_iport3_enq_arg = n364;
+  wire c_iport3_enq_en = n388;
+  wire c_iport3_deq_req = n450;
+  wire c_iport3_deq_en = n518;
+  wire c_sel_wget_req = n586;
   wire c_sel_wset_req = n222;
   wire [4:0] c_sel_wset_arg = n187;
   wire c_sel_wset_en = n222;
@@ -61731,11 +62554,11 @@ module mangrove__sched__resps (
   assign first_ret = n268;
   assign notEmpty_rdy = n278;
   assign notEmpty_ret = n280;
-  assign put0_rdy = n298;
-  assign put1_rdy = n318;
-  assign put2_rdy = n338;
-  assign put3_rdy = n358;
-  assign deq_rdy = n485;
+  assign put0_rdy = n305;
+  assign put1_rdy = n332;
+  assign put2_rdy = n359;
+  assign put3_rdy = n386;
+  assign deq_rdy = n513;
 endmodule
 
 // mangrove/sched
@@ -61839,7 +62662,7 @@ module mangrove__sched (
   wire c_done_enq_rdy;
   wire c_done_deq_rdy;
   wire c_resps_first_rdy;
-  wire [71:0] c_resps_first_ret;
+  wire [72:0] c_resps_first_ret;
   wire c_resps_notEmpty_rdy;
   wire c_resps_notEmpty_ret;
   wire c_resps_put0_rdy;
@@ -61869,1359 +62692,1354 @@ module mangrove__sched (
   wire [71:0] n23 = n21;  // doTmc
   wire [71:0] n24 = n23;  // doTmc
   wire [71:0] n26 = n24;  // doTmc
-  wire n28 = c_resps_put0_rdy;  // doTmc
-  wire [7:0] n29 = n11 | n14;  // doTmc
-  wire n30 = n4 ? n7 : n0;  // doTmc
-  wire n31 = n12 ? n17 : n0;  // doTmc
-  wire n32 = n30 ? n31 : n0;  // doTmc
-  wire n34 = c_widAlloc_write_rdy;  // doTmc
-  wire [7:0] n35 = ~n11;  // doTmc
-  wire n36 = n35 == n14;  // doTmc
-  wire n37 = n17 ? n36 : n0;  // doTmc
-  wire n38 = ~n36;  // doTmc
-  wire n39 = n17 ? n38 : n0;  // doTmc
-  wire n41 = n7 ? n12 : n0;  // doTmc
-  wire n42 = n4 ? n41 : n0;  // doTmc
-  wire n43 = n34 ? n36 : n0;  // doTmc
+  wire n27 = 1'h1;  // doTmc
+  wire [72:0] n28 = {n26, n27};  // doTmc fields
+  wire [72:0] n30 = n28;  // doTmc
+  wire [72:0] n31 = n30;  // doTmc
+  wire [72:0] n33 = n31;  // doTmc
+  wire n35 = c_resps_put0_rdy;  // doTmc
+  wire [7:0] n36 = n11 | n14;  // doTmc
+  wire n37 = n4 ? n7 : n0;  // doTmc
+  wire n38 = n12 ? n17 : n0;  // doTmc
+  wire n39 = n37 ? n38 : n0;  // doTmc
+  wire n41 = c_widAlloc_write_rdy;  // doTmc
+  wire [7:0] n42 = ~n11;  // doTmc
+  wire n43 = n42 == n14;  // doTmc
   wire n44 = n17 ? n43 : n0;  // doTmc
-  wire n45 = n42 ? n44 : n0;  // doTmc
-  wire n47 = c_done_enq_rdy;  // doTmc
-  wire n50 = n36 ? n47 : n1;  // doTmc
-  wire n52 = n34 ? n50 : n0;  // doTmc
-  wire n53 = n16 ? n28 : n52;  // doTmc
-  wire n54 = n4 ? n7 : n0;  // doTmc
-  wire n55 = n12 ? n53 : n0;  // doTmc
-  wire n56 = n54 ? n55 : n0;  // doTmc
-  wire n57 = n56 ? n16 : n0;  // doTmc
-  wire n58 = n56 ? n32 : n0;  // doTmc
-  wire n59 = n56 ? n45 : n0;  // doTmc
-  wire n60 = 1'h0;  // doWspawn
-  wire n61 = 1'h1;  // doWspawn
-  wire n63 = c_tmcReqs_notEmpty_ret;  // doWspawn tne
-  wire n64 = c_tmcReqs_notEmpty_rdy;  // doWspawn
-  wire [35:0] n66 = c_curSpawn_read_ret;  // doWspawn cs
-  wire n67 = c_curSpawn_read_rdy;  // doWspawn
-  wire [3:0] n68 = n66[35:32];  // doWspawn count
-  wire [2:0] n69 = n68[3:1];  // doWspawn upper
-  wire n70 = ~n63;  // doWspawn
-  wire [2:0] n71 = 3'h0;  // doWspawn
-  wire n72 = n69 != n71;  // doWspawn
-  wire n73 = n70 & n72;  // doWspawn
-  wire n74 = ~n73;  // doWspawn
-  wire n78 = n73 ? n61 : n60;  // doWspawn
-  wire [7:0] n80 = c_widAlloc_read_ret;  // doWspawn wa
-  wire n81 = c_widAlloc_read_rdy;  // doWspawn
-  wire [2:0] n83 = c_widPtr_read_ret;  // doWspawn wp
-  wire n84 = c_widPtr_read_rdy;  // doWspawn
-  wire [31:0] n85 = n66[31:0];  // doWspawn pc
-  wire n86 = n83[2];  // doWspawn
-  wire n87 = ~n86;  // doWspawn
-  wire n88 = n83[1];  // doWspawn
-  wire n89 = n86 ? n88 : n60;  // doWspawn
-  wire n90 = ~n88;  // doWspawn
-  wire n91 = n86 ? n90 : n60;  // doWspawn
-  wire n92 = n83[0];  // doWspawn
-  wire n93 = n89 ? n92 : n60;  // doWspawn
-  wire n94 = ~n92;  // doWspawn
-  wire n95 = n89 ? n94 : n60;  // doWspawn
-  wire n96 = n80[7];  // doWspawn
-  wire n97 = n80[6];  // doWspawn
-  wire n98 = n92 ? n96 : n97;  // doWspawn
-  wire n99 = n83[0];  // doWspawn
-  wire n100 = n91 ? n99 : n60;  // doWspawn
+  wire n45 = ~n43;  // doTmc
+  wire n46 = n17 ? n45 : n0;  // doTmc
+  wire n48 = n7 ? n12 : n0;  // doTmc
+  wire n49 = n4 ? n48 : n0;  // doTmc
+  wire n50 = n41 ? n43 : n0;  // doTmc
+  wire n51 = n17 ? n50 : n0;  // doTmc
+  wire n52 = n49 ? n51 : n0;  // doTmc
+  wire n54 = c_done_enq_rdy;  // doTmc
+  wire n57 = n43 ? n54 : n1;  // doTmc
+  wire n59 = n41 ? n57 : n0;  // doTmc
+  wire n60 = n16 ? n35 : n59;  // doTmc
+  wire n61 = n4 ? n7 : n0;  // doTmc
+  wire n62 = n12 ? n60 : n0;  // doTmc
+  wire n63 = n61 ? n62 : n0;  // doTmc
+  wire n64 = n63 ? n16 : n0;  // doTmc
+  wire n65 = n63 ? n39 : n0;  // doTmc
+  wire n66 = n63 ? n52 : n0;  // doTmc
+  wire n67 = 1'h0;  // doWspawn
+  wire n68 = 1'h1;  // doWspawn
+  wire n70 = c_tmcReqs_notEmpty_ret;  // doWspawn tne
+  wire n71 = c_tmcReqs_notEmpty_rdy;  // doWspawn
+  wire [35:0] n73 = c_curSpawn_read_ret;  // doWspawn cs
+  wire n74 = c_curSpawn_read_rdy;  // doWspawn
+  wire [3:0] n75 = n73[35:32];  // doWspawn count
+  wire [2:0] n76 = n75[3:1];  // doWspawn upper
+  wire n77 = ~n70;  // doWspawn
+  wire [2:0] n78 = 3'h0;  // doWspawn
+  wire n79 = n76 != n78;  // doWspawn
+  wire n80 = n77 & n79;  // doWspawn
+  wire n81 = ~n80;  // doWspawn
+  wire n85 = n80 ? n68 : n67;  // doWspawn
+  wire [7:0] n87 = c_widAlloc_read_ret;  // doWspawn wa
+  wire n88 = c_widAlloc_read_rdy;  // doWspawn
+  wire [2:0] n90 = c_widPtr_read_ret;  // doWspawn wp
+  wire n91 = c_widPtr_read_rdy;  // doWspawn
+  wire [31:0] n92 = n73[31:0];  // doWspawn pc
+  wire n93 = n90[2];  // doWspawn
+  wire n94 = ~n93;  // doWspawn
+  wire n95 = n90[1];  // doWspawn
+  wire n96 = n93 ? n95 : n67;  // doWspawn
+  wire n97 = ~n95;  // doWspawn
+  wire n98 = n93 ? n97 : n67;  // doWspawn
+  wire n99 = n90[0];  // doWspawn
+  wire n100 = n96 ? n99 : n67;  // doWspawn
   wire n101 = ~n99;  // doWspawn
-  wire n102 = n91 ? n101 : n60;  // doWspawn
-  wire n103 = n80[5];  // doWspawn
-  wire n104 = n80[4];  // doWspawn
+  wire n102 = n96 ? n101 : n67;  // doWspawn
+  wire n103 = n87[7];  // doWspawn
+  wire n104 = n87[6];  // doWspawn
   wire n105 = n99 ? n103 : n104;  // doWspawn
-  wire n106 = n88 ? n98 : n105;  // doWspawn
-  wire n107 = n83[1];  // doWspawn
-  wire n108 = n87 ? n107 : n60;  // doWspawn
-  wire n109 = ~n107;  // doWspawn
-  wire n110 = n87 ? n109 : n60;  // doWspawn
-  wire n111 = n83[0];  // doWspawn
-  wire n112 = n108 ? n111 : n60;  // doWspawn
-  wire n113 = ~n111;  // doWspawn
-  wire n114 = n108 ? n113 : n60;  // doWspawn
-  wire n115 = n80[3];  // doWspawn
-  wire n116 = n80[2];  // doWspawn
-  wire n117 = n111 ? n115 : n116;  // doWspawn
-  wire n118 = n83[0];  // doWspawn
-  wire n119 = n110 ? n118 : n60;  // doWspawn
+  wire n106 = n90[0];  // doWspawn
+  wire n107 = n98 ? n106 : n67;  // doWspawn
+  wire n108 = ~n106;  // doWspawn
+  wire n109 = n98 ? n108 : n67;  // doWspawn
+  wire n110 = n87[5];  // doWspawn
+  wire n111 = n87[4];  // doWspawn
+  wire n112 = n106 ? n110 : n111;  // doWspawn
+  wire n113 = n95 ? n105 : n112;  // doWspawn
+  wire n114 = n90[1];  // doWspawn
+  wire n115 = n94 ? n114 : n67;  // doWspawn
+  wire n116 = ~n114;  // doWspawn
+  wire n117 = n94 ? n116 : n67;  // doWspawn
+  wire n118 = n90[0];  // doWspawn
+  wire n119 = n115 ? n118 : n67;  // doWspawn
   wire n120 = ~n118;  // doWspawn
-  wire n121 = n110 ? n120 : n60;  // doWspawn
-  wire n122 = n80[1];  // doWspawn
-  wire n123 = n80[0];  // doWspawn
+  wire n121 = n115 ? n120 : n67;  // doWspawn
+  wire n122 = n87[3];  // doWspawn
+  wire n123 = n87[2];  // doWspawn
   wire n124 = n118 ? n122 : n123;  // doWspawn
-  wire n125 = n107 ? n117 : n124;  // doWspawn
-  wire n126 = n86 ? n106 : n125;  // doWspawn
-  wire n127 = ~n126;  // doWspawn
-  wire [31:0] n128 = 32'h0;  // doWspawn
-  wire n129 = 1'h1;  // doWspawn
-  wire [32:0] n130 = {n128, n129};  // doWspawn
-  wire [34:0] n131 = {n85, n83};  // doWspawn
-  wire [3:0] n132 = 4'h1;  // doWspawn
-  wire [38:0] n133 = {n131, n132};  // doWspawn fields
-  wire [38:0] n135 = n133;  // doWspawn
-  wire [38:0] n136 = n135;  // doWspawn
-  wire [38:0] n138 = n136;  // doWspawn
-  wire [71:0] n139 = {n130, n138};  // doWspawn fields
-  wire [71:0] n141 = n139;  // doWspawn
-  wire [71:0] n142 = n141;  // doWspawn
-  wire [71:0] n144 = n142;  // doWspawn
-  wire n145 = n67 ? n78 : n60;  // doWspawn
-  wire n146 = n64 ? n145 : n60;  // doWspawn
-  wire n147 = n84 ? n126 : n60;  // doWspawn
-  wire n148 = n81 ? n147 : n60;  // doWspawn
-  wire n149 = n146 ? n148 : n60;  // doWspawn
-  wire n151 = c_resps_put1_rdy;  // doWspawn
-  wire [7:0] n152 = 8'h1;  // doWspawn
-  wire [7:0] n153 = n152 << n83;  // doWspawn
-  wire [7:0] n154 = ~n153;  // doWspawn
-  wire [7:0] n155 = n80 & n154;  // doWspawn
-  wire n156 = n67 ? n78 : n60;  // doWspawn
-  wire n157 = n64 ? n156 : n60;  // doWspawn
-  wire n158 = n81 ? n84 : n60;  // doWspawn
-  wire n159 = n126 ? n151 : n60;  // doWspawn
-  wire n160 = n158 ? n159 : n60;  // doWspawn
-  wire n161 = n157 ? n160 : n60;  // doWspawn
-  wire n163 = c_widAlloc_write_rdy;  // doWspawn
-  wire [2:0] n164 = 3'h7;  // doWspawn
-  wire n165 = n83 == n164;  // doWspawn
-  wire n166 = n126 ? n165 : n60;  // doWspawn
-  wire n167 = ~n165;  // doWspawn
-  wire n168 = n126 ? n167 : n60;  // doWspawn
-  wire [2:0] n169 = 3'h1;  // doWspawn
-  wire [2:0] n170 = 3'h1;  // doWspawn
-  wire [2:0] n171 = n83 + n170;  // doWspawn
-  wire [2:0] n172 = n165 ? n169 : n171;  // doWspawn
-  wire n173 = n64 ? n67 : n60;  // doWspawn
-  wire n174 = n78 ? n81 : n60;  // doWspawn
-  wire n175 = n173 ? n174 : n60;  // doWspawn
-  wire n176 = n84 ? n126 : n60;  // doWspawn
-  wire n177 = n151 ? n163 : n60;  // doWspawn
-  wire n178 = n176 ? n177 : n60;  // doWspawn
-  wire n179 = n175 ? n178 : n60;  // doWspawn
-  wire n181 = c_widPtr_write_rdy;  // doWspawn
-  wire [3:0] n182 = 4'h1;  // doWspawn
-  wire [3:0] n183 = n68 - n182;  // doWspawn
-  wire [35:0] n184 = {n183, n85};  // doWspawn fields
-  wire [35:0] n186 = n184;  // doWspawn
-  wire [35:0] n187 = n186;  // doWspawn
-  wire [35:0] n189 = n187;  // doWspawn
-  wire n190 = n64 ? n67 : n60;  // doWspawn
-  wire n191 = n78 ? n81 : n60;  // doWspawn
-  wire n192 = n190 ? n191 : n60;  // doWspawn
-  wire n193 = n84 ? n126 : n60;  // doWspawn
-  wire n194 = n163 ? n181 : n60;  // doWspawn
-  wire n195 = n151 ? n194 : n60;  // doWspawn
-  wire n196 = n193 ? n195 : n60;  // doWspawn
-  wire n197 = n192 ? n196 : n60;  // doWspawn
-  wire n199 = c_curSpawn_write_rdy;  // doWspawn
-  wire n202 = n151 ? n163 : n60;  // doWspawn
-  wire n203 = n181 ? n199 : n60;  // doWspawn
-  wire n204 = n202 ? n203 : n60;  // doWspawn
-  wire n205 = n126 ? n204 : n61;  // doWspawn
-  wire n206 = n67 ? n78 : n60;  // doWspawn
-  wire n207 = n64 ? n206 : n60;  // doWspawn
-  wire n208 = n84 ? n205 : n60;  // doWspawn
-  wire n209 = n81 ? n208 : n60;  // doWspawn
-  wire n210 = n207 ? n209 : n60;  // doWspawn
-  wire n211 = n210 ? n149 : n60;  // doWspawn
-  wire n212 = n210 ? n161 : n60;  // doWspawn
-  wire n213 = n210 ? n179 : n60;  // doWspawn
-  wire n214 = n210 ? n197 : n60;  // doWspawn
-  wire n215 = 1'h0;  // processWspawn
-  wire n216 = 1'h1;  // processWspawn
-  wire n218 = c_tmcReqs_notEmpty_ret;  // processWspawn tne
-  wire n219 = c_tmcReqs_notEmpty_rdy;  // processWspawn
-  wire [35:0] n221 = c_curSpawn_read_ret;  // processWspawn cs
-  wire n222 = c_curSpawn_read_rdy;  // processWspawn
-  wire [3:0] n223 = n221[35:32];  // processWspawn count
-  wire [2:0] n224 = n223[3:1];  // processWspawn upper
-  wire n225 = ~n218;  // processWspawn
-  wire [2:0] n226 = 3'h0;  // processWspawn
-  wire n227 = n224 == n226;  // processWspawn
-  wire n228 = n225 & n227;  // processWspawn
-  wire n229 = ~n228;  // processWspawn
-  wire n233 = n228 ? n216 : n215;  // processWspawn
-  wire [67:0] n235 = c_wspawnReqs_first_ret;  // processWspawn it
-  wire n236 = c_wspawnReqs_first_rdy;  // processWspawn
-  wire [35:0] n237 = n235[67:32];  // processWspawn ns
-  wire n238 = n223[0];  // processWspawn c0
-  wire n239 = ~n238;  // processWspawn
-  wire [7:0] n241 = c_widAlloc_read_ret;  // processWspawn wa
-  wire n242 = c_widAlloc_read_rdy;  // processWspawn
-  wire [7:0] n243 = 8'h1;  // processWspawn
-  wire [7:0] n244 = ~n243;  // processWspawn
-  wire [7:0] n245 = n241 & n244;  // processWspawn
-  wire n246 = n222 ? n233 : n215;  // processWspawn
-  wire n247 = n219 ? n246 : n215;  // processWspawn
-  wire n248 = n238 ? n242 : n215;  // processWspawn
-  wire n249 = n236 ? n248 : n215;  // processWspawn
-  wire n250 = n247 ? n249 : n215;  // processWspawn
-  wire n252 = c_widAlloc_write_rdy;  // processWspawn
-  wire [31:0] n253 = 32'h0;  // processWspawn
-  wire n254 = n241[0];  // processWspawn
-  wire [32:0] n255 = {n253, n254};  // processWspawn
-  wire [31:0] n256 = n235[31:0];  // processWspawn
-  wire [2:0] n257 = 3'h0;  // processWspawn
-  wire [34:0] n258 = {n256, n257};  // processWspawn
-  wire [3:0] n259 = 4'h1;  // processWspawn
-  wire [38:0] n260 = {n258, n259};  // processWspawn fields
-  wire [38:0] n262 = n260;  // processWspawn
-  wire [38:0] n263 = n262;  // processWspawn
-  wire [38:0] n265 = n263;  // processWspawn
-  wire [71:0] n266 = {n255, n265};  // processWspawn fields
-  wire [71:0] n268 = n266;  // processWspawn
-  wire [71:0] n269 = n268;  // processWspawn
-  wire [71:0] n271 = n269;  // processWspawn
-  wire n272 = n222 ? n233 : n215;  // processWspawn
-  wire n273 = n219 ? n272 : n215;  // processWspawn
-  wire n274 = n236 ? n238 : n215;  // processWspawn
-  wire n275 = n242 ? n252 : n215;  // processWspawn
-  wire n276 = n274 ? n275 : n215;  // processWspawn
-  wire n277 = n273 ? n276 : n215;  // processWspawn
-  wire n279 = c_resps_put1_rdy;  // processWspawn
-  wire n281 = n219 ? n222 : n215;  // processWspawn
-  wire n282 = n233 ? n236 : n215;  // processWspawn
-  wire n283 = n281 ? n282 : n215;  // processWspawn
-  wire n284 = n238 ? n242 : n215;  // processWspawn
-  wire n285 = n252 ? n279 : n215;  // processWspawn
-  wire n286 = n284 ? n285 : n215;  // processWspawn
-  wire n287 = n283 ? n286 : n215;  // processWspawn
-  wire n289 = c_wspawnReqs_deq_rdy;  // processWspawn
-  wire n292 = n242 ? n252 : n215;  // processWspawn
-  wire n293 = n279 ? n289 : n215;  // processWspawn
-  wire n294 = n292 ? n293 : n215;  // processWspawn
-  wire n295 = n238 ? n294 : n216;  // processWspawn
-  wire n296 = ~n238;  // processWspawn
-  wire [3:0] n297 = 4'h0;  // processWspawn
-  wire [31:0] n298 = n237[31:0];  // processWspawn
-  wire [35:0] n299 = {n297, n298};  // processWspawn fields
-  wire [35:0] n301 = n299;  // processWspawn
-  wire [35:0] n302 = n301;  // processWspawn
-  wire [35:0] n304 = n302;  // processWspawn
-  wire [35:0] n305 = n238 ? n304 : n237;  // processWspawn
-  wire n306 = n219 ? n222 : n215;  // processWspawn
-  wire n307 = n236 ? n295 : n215;  // processWspawn
-  wire n308 = n233 ? n307 : n215;  // processWspawn
-  wire n309 = n306 ? n308 : n215;  // processWspawn
-  wire n311 = c_curSpawn_write_rdy;  // processWspawn
-  wire n312 = n222 ? n233 : n215;  // processWspawn
-  wire n313 = n219 ? n312 : n215;  // processWspawn
-  wire n314 = n295 ? n311 : n215;  // processWspawn
-  wire n315 = n236 ? n314 : n215;  // processWspawn
-  wire n316 = n313 ? n315 : n215;  // processWspawn
-  wire n317 = n316 ? n250 : n215;  // processWspawn
-  wire n318 = n316 ? n277 : n215;  // processWspawn
-  wire n319 = n316 ? n287 : n215;  // processWspawn
-  wire n320 = n316 ? n309 : n215;  // processWspawn
-  wire n321 = 1'h0;  // doSplit
-  wire n322 = 1'h1;  // doSplit
-  wire n324 = c_stackInit_read_ret;  // doSplit si
-  wire n325 = c_stackInit_read_rdy;  // doSplit
-  wire n327 = c_joinReqs_notEmpty_ret;  // doSplit jne
-  wire n328 = c_joinReqs_notEmpty_rdy;  // doSplit
-  wire n329 = ~n327;  // doSplit
-  wire n330 = n324 & n329;  // doSplit
-  wire n331 = ~n330;  // doSplit
-  wire n335 = n330 ? n322 : n321;  // doSplit
-  wire [74:0] n337 = c_splitReqs_first_ret;  // doSplit sr
-  wire n338 = c_splitReqs_first_rdy;  // doSplit
-  wire [38:0] n339 = n337[38:0];  // doSplit warp
-  wire [2:0] n340 = n339[6:4];  // doSplit wid
-  wire [3:0] n341 = n339[3:0];  // doSplit mask
-  wire n342 = n325 ? n328 : n321;  // doSplit
-  wire n343 = n335 ? n338 : n321;  // doSplit
-  wire n344 = n342 ? n343 : n321;  // doSplit
-  wire [3:0] n345 = c_stackAlloc_read_ret;  // doSplit am
-  wire n346 = c_stackAlloc_read_rdy;  // doSplit
-  wire n348 = n345[3];  // doSplit
-  wire n349 = n348;  // doSplit fields
-  wire n351 = n349;  // doSplit
-  wire n352 = n351;  // doSplit
-  wire n354 = n352;  // doSplit u
-  wire n356 = n345[2];  // doSplit
-  wire n357 = n356;  // doSplit fields
-  wire n359 = n357;  // doSplit
-  wire n360 = n359;  // doSplit
-  wire n362 = n360;  // doSplit l
-  wire n363 = n362;  // doSplit
-  wire n364 = ~n363;  // doSplit
-  wire n365 = n362;  // doSplit
-  wire n366 = ~n365;  // doSplit
-  wire n370 = n364;  // doSplit
-  wire n371 = n370;  // doSplit
-  wire n372 = n354;  // doSplit
-  wire n373 = n362;  // doSplit
-  wire n374 = n372 | n373;  // doSplit
-  wire [1:0] n375 = {n371, n374};  // doSplit fields
-  wire [1:0] n377 = n375;  // doSplit
-  wire [1:0] n378 = n377;  // doSplit
-  wire [1:0] n380 = n378;  // doSplit u
-  wire n382 = n345[1];  // doSplit
-  wire n383 = n382;  // doSplit fields
-  wire n385 = n383;  // doSplit
-  wire n386 = n385;  // doSplit
-  wire n388 = n386;  // doSplit u
-  wire n390 = n345[0];  // doSplit
-  wire n391 = n390;  // doSplit fields
-  wire n393 = n391;  // doSplit
-  wire n394 = n393;  // doSplit
-  wire n396 = n394;  // doSplit l
-  wire n397 = n396;  // doSplit
-  wire n398 = ~n397;  // doSplit
-  wire n399 = n396;  // doSplit
-  wire n400 = ~n399;  // doSplit
-  wire n404 = n398;  // doSplit
-  wire n405 = n404;  // doSplit
-  wire n406 = n388;  // doSplit
-  wire n407 = n396;  // doSplit
-  wire n408 = n406 | n407;  // doSplit
-  wire [1:0] n409 = {n405, n408};  // doSplit fields
-  wire [1:0] n411 = n409;  // doSplit
-  wire [1:0] n412 = n411;  // doSplit
-  wire [1:0] n414 = n412;  // doSplit l
-  wire n415 = n414[0];  // doSplit
-  wire n416 = ~n415;  // doSplit
-  wire n417 = n414[0];  // doSplit
-  wire n418 = ~n417;  // doSplit
-  wire n419 = n414[1];  // doSplit
-  wire n420 = n380[1];  // doSplit
-  wire n421 = n417 ? n419 : n420;  // doSplit
-  wire [1:0] n422 = {n416, n421};  // doSplit
-  wire [1:0] n423 = n422;  // doSplit
-  wire n424 = n380[0];  // doSplit
-  wire n425 = n414[0];  // doSplit
-  wire n426 = n424 | n425;  // doSplit
-  wire [2:0] n427 = {n423, n426};  // doSplit fields
-  wire [2:0] n429 = n427;  // doSplit
-  wire [2:0] n430 = n429;  // doSplit
-  wire [2:0] n432 = n430;  // doSplit fd
-  wire [1:0] n433 = n432[2:1];  // doSplit ptr
-  wire n434 = n337[74];  // doSplit
-  wire n435 = ~n434;  // doSplit
-  wire [31:0] n436 = 32'h0;  // doSplit
-  wire [31:0] n437 = n337[73:42];  // doSplit
-  wire [63:0] n438 = {n436, n437};  // doSplit
-  wire [3:0] n439 = 4'h0;  // doSplit
-  wire [67:0] n440 = {n438, n439};  // doSplit
-  wire [71:0] n441 = {n440, n341};  // doSplit
-  wire [2:0] n442 = n337[41:39];  // doSplit
-  wire [74:0] n443 = {n441, n442};  // doSplit fields
-  wire [74:0] n445 = n443;  // doSplit
-  wire [74:0] n446 = n445;  // doSplit
-  wire [74:0] n448 = n446;  // doSplit
-  wire [4:0] n449 = {n340, n433};  // doSplit
-  wire [79:0] n450 = {n448, n449};  // doSplit
-  wire n451 = 1'h0;  // doSplit
-  wire [80:0] n452 = {n450, n451};  // doSplit
-  wire n453 = 1'h1;  // doSplit
-  wire [81:0] n454 = {n452, n453};  // doSplit fields
-  wire [81:0] n456 = n454;  // doSplit
-  wire [81:0] n457 = n456;  // doSplit
-  wire [81:0] n459 = n457;  // doSplit
-  wire n460 = n328 ? n335 : n321;  // doSplit
-  wire n461 = n325 ? n460 : n321;  // doSplit
-  wire n462 = n346 ? n434 : n321;  // doSplit
-  wire n463 = n338 ? n462 : n321;  // doSplit
-  wire n464 = n461 ? n463 : n321;  // doSplit
-  wire n466 = c_stacks_putB_rdy;  // doSplit
-  wire [3:0] n467 = 4'h1;  // doSplit
-  wire [3:0] n468 = n467 << n433;  // doSplit
-  wire [3:0] n469 = ~n468;  // doSplit
-  wire [3:0] n470 = n345 & n469;  // doSplit
-  wire [6:0] n471 = {n470, n340};  // doSplit fields
-  wire [6:0] n473 = n471;  // doSplit
-  wire [6:0] n474 = n473;  // doSplit
-  wire [6:0] n476 = n474;  // doSplit
-  wire n477 = n328 ? n335 : n321;  // doSplit
-  wire n478 = n325 ? n477 : n321;  // doSplit
-  wire n479 = n338 ? n346 : n321;  // doSplit
-  wire n480 = n434 ? n466 : n321;  // doSplit
-  wire n481 = n479 ? n480 : n321;  // doSplit
-  wire n482 = n478 ? n481 : n321;  // doSplit
-  wire n484 = c_stackAlloc_write_rdy;  // doSplit
-  wire n485 = 1'h1;  // doSplit
-  wire [2:0] n486 = {n485, n433};  // doSplit fields
-  wire [2:0] n488 = n486;  // doSplit
-  wire [2:0] n489 = n488;  // doSplit
-  wire [2:0] n491 = n489;  // doSplit
-  wire [31:0] n492 = {29'h0, n491};  // doSplit
-  wire n493 = 1'h1;  // doSplit
-  wire [32:0] n494 = {n492, n493};  // doSplit
-  wire [71:0] n495 = {n494, n339};  // doSplit fields
-  wire [71:0] n497 = n495;  // doSplit
-  wire [71:0] n498 = n497;  // doSplit
-  wire [71:0] n500 = n498;  // doSplit
-  wire n501 = n325 ? n328 : n321;  // doSplit
-  wire n502 = n335 ? n338 : n321;  // doSplit
-  wire n503 = n501 ? n502 : n321;  // doSplit
-  wire n504 = n346 ? n434 : n321;  // doSplit
-  wire n505 = n466 ? n484 : n321;  // doSplit
-  wire n506 = n504 ? n505 : n321;  // doSplit
-  wire n507 = n503 ? n506 : n321;  // doSplit
-  wire n509 = c_resps_put2_rdy;  // doSplit
-  wire [31:0] n510 = 32'h0;  // doSplit
-  wire n511 = 1'h0;  // doSplit
-  wire [32:0] n512 = {n510, n511};  // doSplit
-  wire [71:0] n513 = {n512, n339};  // doSplit fields
-  wire [71:0] n515 = n513;  // doSplit
-  wire [71:0] n516 = n515;  // doSplit
-  wire [71:0] n518 = n516;  // doSplit
-  wire n519 = n328 ? n335 : n321;  // doSplit
-  wire n520 = n325 ? n519 : n321;  // doSplit
-  wire n521 = n346 ? n435 : n321;  // doSplit
-  wire n522 = n338 ? n521 : n321;  // doSplit
-  wire n523 = n520 ? n522 : n321;  // doSplit
-  wire n525 = c_resps_put2_rdy;  // doSplit
-  wire n527 = n484 ? n509 : n321;  // doSplit
-  wire n528 = n466 ? n527 : n321;  // doSplit
-  wire n529 = n434 ? n528 : n525;  // doSplit
-  wire n531 = n328 ? n335 : n321;  // doSplit
-  wire n532 = n325 ? n531 : n321;  // doSplit
-  wire n533 = n346 ? n529 : n321;  // doSplit
-  wire n534 = n338 ? n533 : n321;  // doSplit
-  wire n535 = n532 ? n534 : n321;  // doSplit
-  wire n537 = c_splitReqs_deq_rdy;  // doSplit
-  wire n538 = n328 ? n335 : n321;  // doSplit
-  wire n539 = n325 ? n538 : n321;  // doSplit
-  wire n540 = n338 ? n346 : n321;  // doSplit
-  wire n541 = n529 ? n537 : n321;  // doSplit
-  wire n542 = n540 ? n541 : n321;  // doSplit
-  wire n543 = n539 ? n542 : n321;  // doSplit
-  wire n544 = n543 ? n464 : n321;  // doSplit
-  wire n545 = n543 ? n482 : n321;  // doSplit
-  wire n546 = n543 ? n507 : n321;  // doSplit
-  wire n547 = n543 ? n523 : n321;  // doSplit
-  wire n548 = n543 ? n535 : n321;  // doSplit
-  wire n549 = 1'h0;  // doJoin
-  wire n550 = 1'h1;  // doJoin
-  wire n552 = c_stackInit_read_ret;  // doJoin si
-  wire n553 = c_stackInit_read_rdy;  // doJoin
-  wire n555 = c_joinReqs_notEmpty_ret;  // doJoin jne
-  wire n556 = c_joinReqs_notEmpty_rdy;  // doJoin
-  wire n557 = n552 & n555;  // doJoin
-  wire n558 = ~n557;  // doJoin
-  wire n562 = n557 ? n550 : n549;  // doJoin
-  wire [73:0] n564 = c_joinReqs_first_ret;  // doJoin jr
-  wire n565 = c_joinReqs_first_rdy;  // doJoin
-  wire [38:0] n566 = n564[38:0];  // doJoin warp
-  wire [2:0] n567 = n564[41:39];  // doJoin top
-  wire [31:0] n568 = n564[73:42];  // doJoin fpNow
-  wire [2:0] n569 = n566[6:4];  // doJoin wid
-  wire [31:0] n570 = n566[38:7];  // doJoin pc
-  wire [3:0] n571 = n566[3:0];  // doJoin mask
-  wire [74:0] n573 = c_stacks_getA_ret;  // doJoin e
-  wire n574 = c_stacks_getA_rdy;  // doJoin
-  wire n575 = n553 ? n556 : n549;  // doJoin
-  wire n576 = n565 ? n574 : n549;  // doJoin
-  wire n577 = n562 ? n576 : n549;  // doJoin
-  wire n578 = n575 ? n577 : n549;  // doJoin
-  wire [3:0] n579 = c_stackAlloc_read_ret;  // doJoin am
-  wire n580 = c_stackAlloc_read_rdy;  // doJoin
-  wire [1:0] n581 = n567[1:0];  // doJoin ptr
-  wire [3:0] n582 = 4'h1;  // doJoin
-  wire [3:0] n583 = n582 << n581;  // doJoin
-  wire [3:0] n584 = n579 | n583;  // doJoin freed
-  wire [3:0] n585 = n573[10:7];  // doJoin
-  wire [3:0] n586 = 4'h0;  // doJoin
-  wire n587 = n585 == n586;  // doJoin
-  wire [31:0] n588 = n573[74:43];  // doJoin
-  wire n589 = n568 == n588;  // doJoin
-  wire n590 = n587 | n589;  // doJoin fj
-  wire [3:0] n591 = n573[6:3];  // doJoin
-  wire [3:0] n592 = ~n571;  // doJoin
-  wire [3:0] n593 = n591 & n592;  // doJoin ndm
-  wire [3:0] n594 = n573[10:7];  // doJoin
-  wire [3:0] n595 = n594 | n571;  // doJoin ncm
-  wire n596 = ~n590;  // doJoin
-  wire [3:0] n597 = n573[10:7];  // doJoin
-  wire [3:0] n598 = 4'h0;  // doJoin
-  wire n599 = n597 == n598;  // doJoin
-  wire n600 = n590 ? n599 : n549;  // doJoin
-  wire n601 = ~n599;  // doJoin
-  wire n602 = n590 ? n601 : n549;  // doJoin
-  wire [31:0] n603 = n573[74:43];  // doJoin
-  wire [31:0] n604 = n599 ? n568 : n603;  // doJoin
-  wire [31:0] n605 = n590 ? n604 : n568;  // doJoin
-  wire [31:0] n606 = n573[42:11];  // doJoin
-  wire [63:0] n607 = {n605, n606};  // doJoin
-  wire n608 = ~n590;  // doJoin
-  wire [3:0] n609 = n590 ? n595 : n571;  // doJoin
-  wire [67:0] n610 = {n607, n609};  // doJoin
-  wire n611 = ~n590;  // doJoin
-  wire [3:0] n612 = n573[6:3];  // doJoin
-  wire [3:0] n613 = n573[10:7];  // doJoin
-  wire [3:0] n614 = n612 | n613;  // doJoin
-  wire [3:0] n615 = ~n571;  // doJoin
-  wire [3:0] n616 = n614 & n615;  // doJoin
-  wire [3:0] n617 = n590 ? n593 : n616;  // doJoin
-  wire [71:0] n618 = {n610, n617};  // doJoin
-  wire [2:0] n619 = n573[2:0];  // doJoin
-  wire [74:0] n620 = {n618, n619};  // doJoin fields
-  wire [74:0] n622 = n620;  // doJoin
-  wire [74:0] n623 = n622;  // doJoin
-  wire [74:0] n625 = n623;  // doJoin went
-  wire [4:0] n626 = {n569, n581};  // doJoin
-  wire [79:0] n627 = {n625, n626};  // doJoin
-  wire n628 = 1'h0;  // doJoin
-  wire [80:0] n629 = {n627, n628};  // doJoin
-  wire n630 = 1'h1;  // doJoin
-  wire [81:0] n631 = {n629, n630};  // doJoin fields
-  wire [81:0] n633 = n631;  // doJoin
-  wire [81:0] n634 = n633;  // doJoin
-  wire [81:0] n636 = n634;  // doJoin req
-  wire [2:0] n637 = n573[2:0];  // doJoin
-  wire [31:0] n638 = {29'h0, n637};  // doJoin
-  wire [32:0] n639 = {n638, n590};  // doJoin
-  wire n640 = ~n590;  // doJoin
-  wire [31:0] n641 = n573[42:11];  // doJoin
-  wire [31:0] n642 = n590 ? n570 : n641;  // doJoin
-  wire [34:0] n643 = {n642, n569};  // doJoin
-  wire n644 = ~n590;  // doJoin
-  wire [3:0] n645 = n573[10:7];  // doJoin
-  wire [3:0] n646 = n590 ? n595 : n645;  // doJoin
-  wire [38:0] n647 = {n643, n646};  // doJoin fields
-  wire [38:0] n649 = n647;  // doJoin
-  wire [38:0] n650 = n649;  // doJoin
-  wire [38:0] n652 = n650;  // doJoin
-  wire [71:0] n653 = {n639, n652};  // doJoin fields
-  wire [71:0] n655 = n653;  // doJoin
-  wire [71:0] n656 = n655;  // doJoin
-  wire [71:0] n658 = n656;  // doJoin rel
-  wire [2:0] n659 = n564[41:39];  // doJoin
-  wire [31:0] n660 = {29'h0, n659};  // doJoin
-  wire n661 = 1'h0;  // doJoin
-  wire [32:0] n662 = {n660, n661};  // doJoin
-  wire [71:0] n663 = {n662, n566};  // doJoin fields
-  wire [71:0] n665 = n663;  // doJoin
-  wire [71:0] n666 = n665;  // doJoin
-  wire [71:0] n668 = n666;  // doJoin pass
-  wire n669 = n567[2];  // doJoin
-  wire [31:0] n670 = n573[42:11];  // doJoin
-  wire n671 = n570 == n670;  // doJoin
-  wire n672 = n669 & n671;  // doJoin
-  wire n673 = ~n672;  // doJoin
-  wire n674 = n672 ? n590 : n549;  // doJoin
-  wire n675 = ~n590;  // doJoin
-  wire n676 = n672 ? n675 : n549;  // doJoin
-  wire n677 = n553 ? n556 : n549;  // doJoin
-  wire n678 = n562 ? n565 : n549;  // doJoin
-  wire n679 = n677 ? n678 : n549;  // doJoin
-  wire n680 = n574 ? n580 : n549;  // doJoin
-  wire n681 = n672 ? n590 : n549;  // doJoin
-  wire n682 = n680 ? n681 : n549;  // doJoin
-  wire n683 = n679 ? n682 : n549;  // doJoin
-  wire n685 = c_stacks_putB_rdy;  // doJoin
-  wire [3:0] n686 = 4'h0;  // doJoin
-  wire n687 = n593 == n686;  // doJoin
-  wire n688 = n674 ? n687 : n549;  // doJoin
-  wire n689 = ~n687;  // doJoin
-  wire n690 = n674 ? n689 : n549;  // doJoin
-  wire [6:0] n691 = {n584, n569};  // doJoin fields
-  wire [6:0] n693 = n691;  // doJoin
-  wire [6:0] n694 = n693;  // doJoin
-  wire [6:0] n696 = n694;  // doJoin
-  wire n697 = n553 ? n556 : n549;  // doJoin
-  wire n698 = n565 ? n574 : n549;  // doJoin
-  wire n699 = n562 ? n698 : n549;  // doJoin
-  wire n700 = n697 ? n699 : n549;  // doJoin
-  wire n701 = n580 ? n672 : n549;  // doJoin
-  wire n702 = n685 ? n687 : n549;  // doJoin
-  wire n703 = n590 ? n702 : n549;  // doJoin
-  wire n704 = n701 ? n703 : n549;  // doJoin
-  wire n705 = n700 ? n704 : n549;  // doJoin
-  wire n707 = c_stackAlloc_write_rdy;  // doJoin
-  wire n708 = n553 ? n556 : n549;  // doJoin
-  wire n709 = n565 ? n574 : n549;  // doJoin
-  wire n710 = n562 ? n709 : n549;  // doJoin
-  wire n711 = n708 ? n710 : n549;  // doJoin
-  wire n712 = n672 ? n590 : n549;  // doJoin
-  wire n713 = n580 ? n712 : n549;  // doJoin
-  wire n714 = n687 ? n707 : n549;  // doJoin
-  wire n715 = n685 ? n714 : n549;  // doJoin
-  wire n716 = n713 ? n715 : n549;  // doJoin
-  wire n717 = n711 ? n716 : n549;  // doJoin
-  wire n719 = c_resps_put2_rdy;  // doJoin
-  wire n722 = n707 ? n719 : n549;  // doJoin
-  wire n723 = n687 ? n722 : n550;  // doJoin
-  wire [31:0] n724 = n573[74:43];  // doJoin
-  wire n725 = n568 < n724;  // doJoin
-  wire n726 = n676 ? n725 : n549;  // doJoin
-  wire n727 = ~n725;  // doJoin
-  wire n728 = n676 ? n727 : n549;  // doJoin
-  wire n729 = n553 ? n556 : n549;  // doJoin
-  wire n730 = n562 ? n565 : n549;  // doJoin
-  wire n731 = n729 ? n730 : n549;  // doJoin
-  wire n732 = n574 ? n580 : n549;  // doJoin
-  wire n733 = n675 ? n725 : n549;  // doJoin
-  wire n734 = n672 ? n733 : n549;  // doJoin
-  wire n735 = n732 ? n734 : n549;  // doJoin
-  wire n736 = n731 ? n735 : n549;  // doJoin
-  wire n738 = c_resps_put2_rdy;  // doJoin
-  wire n739 = n553 ? n556 : n549;  // doJoin
-  wire n740 = n562 ? n565 : n549;  // doJoin
-  wire n741 = n739 ? n740 : n549;  // doJoin
-  wire n742 = n574 ? n580 : n549;  // doJoin
-  wire n743 = n675 ? n727 : n549;  // doJoin
-  wire n744 = n672 ? n743 : n549;  // doJoin
-  wire n745 = n742 ? n744 : n549;  // doJoin
-  wire n746 = n741 ? n745 : n549;  // doJoin
-  wire n748 = c_resps_put2_rdy;  // doJoin
-  wire n749 = n553 ? n556 : n549;  // doJoin
-  wire n750 = n565 ? n574 : n549;  // doJoin
-  wire n751 = n562 ? n750 : n549;  // doJoin
-  wire n752 = n749 ? n751 : n549;  // doJoin
-  wire n753 = n580 ? n672 : n549;  // doJoin
-  wire n754 = n727 ? n748 : n549;  // doJoin
-  wire n755 = n675 ? n754 : n549;  // doJoin
-  wire n756 = n753 ? n755 : n549;  // doJoin
-  wire n757 = n752 ? n756 : n549;  // doJoin
-  wire n759 = c_stacks_putB_rdy;  // doJoin
-  wire n761 = n748 ? n759 : n549;  // doJoin
-  wire n762 = n725 ? n738 : n761;  // doJoin
-  wire n764 = n685 ? n723 : n549;  // doJoin
-  wire n765 = n590 ? n764 : n762;  // doJoin
-  wire n766 = n556 ? n562 : n549;  // doJoin
-  wire n767 = n553 ? n766 : n549;  // doJoin
-  wire n768 = n565 ? n574 : n549;  // doJoin
-  wire n769 = n580 ? n673 : n549;  // doJoin
-  wire n770 = n768 ? n769 : n549;  // doJoin
-  wire n771 = n767 ? n770 : n549;  // doJoin
-  wire n773 = c_resps_put2_rdy;  // doJoin
-  wire n775 = n672 ? n765 : n773;  // doJoin
-  wire n777 = n556 ? n562 : n549;  // doJoin
-  wire n778 = n553 ? n777 : n549;  // doJoin
-  wire n779 = n565 ? n574 : n549;  // doJoin
-  wire n780 = n580 ? n775 : n549;  // doJoin
-  wire n781 = n779 ? n780 : n549;  // doJoin
-  wire n782 = n778 ? n781 : n549;  // doJoin
-  wire n784 = c_joinReqs_deq_rdy;  // doJoin
-  wire n785 = n553 ? n556 : n549;  // doJoin
-  wire n786 = n562 ? n565 : n549;  // doJoin
-  wire n787 = n785 ? n786 : n549;  // doJoin
-  wire n788 = n574 ? n580 : n549;  // doJoin
-  wire n789 = n775 ? n784 : n549;  // doJoin
-  wire n790 = n788 ? n789 : n549;  // doJoin
-  wire n791 = n787 ? n790 : n549;  // doJoin
-  wire n792 = n791 ? n683 : n549;  // doJoin
-  wire n793 = n791 ? n705 : n549;  // doJoin
-  wire n794 = n791 ? n717 : n549;  // doJoin
-  wire n795 = n791 ? n736 : n549;  // doJoin
-  wire n796 = n791 ? n746 : n549;  // doJoin
-  wire n797 = n791 ? n757 : n549;  // doJoin
-  wire n798 = n791 ? n771 : n549;  // doJoin
-  wire n799 = n791 ? n782 : n549;  // doJoin
-  wire n800 = 1'h0;  // initStacks
-  wire n801 = 1'h1;  // initStacks
-  wire n803 = c_stackInit_read_ret;  // initStacks si
-  wire n804 = c_stackInit_read_rdy;  // initStacks
-  wire n805 = ~n803;  // initStacks
-  wire n806 = ~n805;  // initStacks
-  wire n810 = n805 ? n801 : n800;  // initStacks
-  wire [3:0] n812 = c_stackInitPtr_read_ret;  // initStacks p
-  wire n813 = c_stackInitPtr_read_rdy;  // initStacks
-  wire [74:0] n814 = 75'h0;  // initStacks
-  wire n815 = 1'h0;  // initStacks
-  wire [4:0] n816 = {n812, n815};  // initStacks
-  wire [4:0] n817 = n816;  // initStacks
-  wire [79:0] n818 = {n814, n817};  // initStacks
-  wire n819 = 1'h0;  // initStacks
-  wire [80:0] n820 = {n818, n819};  // initStacks
-  wire n821 = 1'h1;  // initStacks
-  wire [81:0] n822 = {n820, n821};  // initStacks fields
-  wire [81:0] n824 = n822;  // initStacks
-  wire [81:0] n825 = n824;  // initStacks
-  wire [81:0] n827 = n825;  // initStacks
-  wire n828 = n810 ? n813 : n800;  // initStacks
-  wire n829 = n804 ? n828 : n800;  // initStacks
-  wire n831 = c_stacks_putA_rdy;  // initStacks
-  wire [74:0] n832 = 75'h0;  // initStacks
-  wire n833 = 1'h1;  // initStacks
-  wire [4:0] n834 = {n812, n833};  // initStacks
-  wire [4:0] n835 = n834;  // initStacks
-  wire [79:0] n836 = {n832, n835};  // initStacks
-  wire n837 = 1'h0;  // initStacks
-  wire [80:0] n838 = {n836, n837};  // initStacks
-  wire n839 = 1'h1;  // initStacks
-  wire [81:0] n840 = {n838, n839};  // initStacks fields
-  wire [81:0] n842 = n840;  // initStacks
-  wire [81:0] n843 = n842;  // initStacks
-  wire [81:0] n845 = n843;  // initStacks
-  wire n846 = n804 ? n810 : n800;  // initStacks
-  wire n847 = n813 ? n831 : n800;  // initStacks
-  wire n848 = n846 ? n847 : n800;  // initStacks
-  wire n850 = c_stacks_putB_rdy;  // initStacks
-  wire [3:0] n851 = 4'h1;  // initStacks
-  wire [3:0] n852 = n812 + n851;  // initStacks np
-  wire n853 = n804 ? n810 : n800;  // initStacks
-  wire n854 = n831 ? n850 : n800;  // initStacks
-  wire n855 = n813 ? n854 : n800;  // initStacks
-  wire n856 = n853 ? n855 : n800;  // initStacks
-  wire n858 = c_stackInitPtr_write_rdy;  // initStacks
-  wire [3:0] n859 = 4'h0;  // initStacks
-  wire n860 = n852 == n859;  // initStacks
-  wire n861 = n810 ? n813 : n800;  // initStacks
-  wire n862 = n804 ? n861 : n800;  // initStacks
-  wire n863 = n850 ? n858 : n800;  // initStacks
-  wire n864 = n831 ? n863 : n800;  // initStacks
-  wire n865 = n862 ? n864 : n800;  // initStacks
-  wire n867 = c_stackInit_write_rdy;  // initStacks
-  wire n868 = n810 ? n813 : n800;  // initStacks
-  wire n869 = n804 ? n868 : n800;  // initStacks
-  wire n870 = n831 ? n850 : n800;  // initStacks
-  wire n871 = n858 ? n867 : n800;  // initStacks
-  wire n872 = n870 ? n871 : n800;  // initStacks
-  wire n873 = n869 ? n872 : n800;  // initStacks
-  wire n874 = n873 ? n829 : n800;  // initStacks
-  wire n875 = n873 ? n848 : n800;  // initStacks
-  wire n876 = n873 ? n856 : n800;  // initStacks
-  wire n877 = n873 ? n865 : n800;  // initStacks
-  wire n878 = 1'h0;  // putSchedReq
-  wire n879 = 1'h1;  // putSchedReq
-  wire [105:0] n880 = putSchedReq_arg;  // putSchedReq q
-  wire n881 = putSchedReq_req;  // putSchedReq
-  wire n883 = c_stackInit_read_ret;  // putSchedReq si
-  wire n884 = c_stackInit_read_rdy;  // putSchedReq
-  wire n885 = n881 ? n883 : n878;  // putSchedReq
-  wire n886 = ~n883;  // putSchedReq
-  wire n887 = n881 ? n886 : n878;  // putSchedReq
-  wire n891 = n883 ? n879 : n878;  // putSchedReq
-  wire [38:0] n892 = n880[38:0];  // putSchedReq warp
-  wire [2:0] n893 = n880[41:39];  // putSchedReq f
-  wire [31:0] n894 = n880[73:42];  // putSchedReq v1
-  wire [31:0] n895 = n880[105:74];  // putSchedReq v2
-  wire [2:0] n896 = n892[6:4];  // putSchedReq wid
-  wire [31:0] n897 = n892[38:7];  // putSchedReq pc
-  wire [2:0] n898 = n895[2:0];  // putSchedReq top
-  wire [2:0] n899 = 3'h0;  // putSchedReq
-  wire n900 = n893 == n899;  // putSchedReq
-  wire n901 = n881 ? n900 : n878;  // putSchedReq
-  wire n902 = ~n900;  // putSchedReq
-  wire n903 = n881 ? n902 : n878;  // putSchedReq
-  wire [34:0] n904 = {n897, n896};  // putSchedReq
-  wire [3:0] n905 = n894[3:0];  // putSchedReq
-  wire [38:0] n906 = {n904, n905};  // putSchedReq fields
-  wire [38:0] n908 = n906;  // putSchedReq
-  wire [38:0] n909 = n908;  // putSchedReq
-  wire [38:0] n911 = n909;  // putSchedReq
-  wire n912 = n881 ? n884 : n878;  // putSchedReq
-  wire n913 = n891 ? n900 : n878;  // putSchedReq
-  wire n914 = n912 ? n913 : n878;  // putSchedReq
-  wire n916 = c_tmcReqs_enq_rdy;  // putSchedReq
-  wire [2:0] n917 = 3'h1;  // putSchedReq
-  wire n918 = n893 == n917;  // putSchedReq
-  wire n919 = n903 ? n918 : n878;  // putSchedReq
-  wire n920 = ~n918;  // putSchedReq
-  wire n921 = n903 ? n920 : n878;  // putSchedReq
-  wire [3:0] n922 = n894[3:0];  // putSchedReq
-  wire [35:0] n923 = {n922, n895};  // putSchedReq fields
-  wire [35:0] n925 = n923;  // putSchedReq
-  wire [35:0] n926 = n925;  // putSchedReq
-  wire [35:0] n928 = n926;  // putSchedReq
-  wire [67:0] n929 = {n928, n897};  // putSchedReq fields
-  wire [67:0] n931 = n929;  // putSchedReq
-  wire [67:0] n932 = n931;  // putSchedReq
-  wire [67:0] n934 = n932;  // putSchedReq
-  wire n935 = n881 ? n884 : n878;  // putSchedReq
-  wire n936 = n902 ? n918 : n878;  // putSchedReq
-  wire n937 = n891 ? n936 : n878;  // putSchedReq
-  wire n938 = n935 ? n937 : n878;  // putSchedReq
-  wire n940 = c_wspawnReqs_enq_rdy;  // putSchedReq
-  wire [2:0] n941 = 3'h2;  // putSchedReq
-  wire n942 = n893 == n941;  // putSchedReq
-  wire n943 = n921 ? n942 : n878;  // putSchedReq
-  wire n944 = ~n942;  // putSchedReq
-  wire n945 = n921 ? n944 : n878;  // putSchedReq
-  wire n946 = n894[0];  // putSchedReq
-  wire [31:0] n947 = 32'h1;  // putSchedReq
-  wire [31:0] n948 = ~n947;  // putSchedReq
-  wire [31:0] n949 = n894 & n948;  // putSchedReq
-  wire [32:0] n950 = {n946, n949};  // putSchedReq
-  wire [2:0] n951 = n895[2:0];  // putSchedReq
-  wire [35:0] n952 = {n950, n951};  // putSchedReq
-  wire [38:0] n953 = n880[38:0];  // putSchedReq
-  wire [74:0] n954 = {n952, n953};  // putSchedReq fields
-  wire [74:0] n956 = n954;  // putSchedReq
-  wire [74:0] n957 = n956;  // putSchedReq
-  wire [74:0] n959 = n957;  // putSchedReq
-  wire n960 = n884 ? n891 : n878;  // putSchedReq
-  wire n961 = n881 ? n960 : n878;  // putSchedReq
-  wire n962 = n920 ? n942 : n878;  // putSchedReq
-  wire n963 = n902 ? n962 : n878;  // putSchedReq
-  wire n964 = n961 ? n963 : n878;  // putSchedReq
-  wire n966 = c_splitReqs_enq_rdy;  // putSchedReq
-  wire [2:0] n967 = 3'h3;  // putSchedReq
-  wire n968 = n893 == n967;  // putSchedReq
-  wire n969 = n945 ? n968 : n878;  // putSchedReq
-  wire n970 = ~n968;  // putSchedReq
-  wire n971 = n945 ? n970 : n878;  // putSchedReq
-  wire [74:0] n972 = 75'h0;  // putSchedReq
-  wire [1:0] n973 = n898[1:0];  // putSchedReq
-  wire [4:0] n974 = {n896, n973};  // putSchedReq
-  wire [79:0] n975 = {n972, n974};  // putSchedReq
-  wire n976 = 1'h0;  // putSchedReq
-  wire [80:0] n977 = {n975, n976};  // putSchedReq
-  wire n978 = 1'h0;  // putSchedReq
-  wire [81:0] n979 = {n977, n978};  // putSchedReq fields
-  wire [81:0] n981 = n979;  // putSchedReq
-  wire [81:0] n982 = n981;  // putSchedReq
-  wire [81:0] n984 = n982;  // putSchedReq
-  wire n985 = n884 ? n891 : n878;  // putSchedReq
-  wire n986 = n881 ? n985 : n878;  // putSchedReq
-  wire n987 = n902 ? n920 : n878;  // putSchedReq
-  wire n988 = n944 ? n968 : n878;  // putSchedReq
-  wire n989 = n987 ? n988 : n878;  // putSchedReq
-  wire n990 = n986 ? n989 : n878;  // putSchedReq
-  wire n992 = c_stacks_putA_rdy;  // putSchedReq
-  wire [2:0] n993 = n895[2:0];  // putSchedReq
-  wire [34:0] n994 = {n894, n993};  // putSchedReq
-  wire [38:0] n995 = n880[38:0];  // putSchedReq
-  wire [73:0] n996 = {n994, n995};  // putSchedReq fields
-  wire [73:0] n998 = n996;  // putSchedReq
-  wire [73:0] n999 = n998;  // putSchedReq
-  wire [73:0] n1001 = n999;  // putSchedReq
-  wire n1002 = n881 ? n884 : n878;  // putSchedReq
-  wire n1003 = n891 ? n902 : n878;  // putSchedReq
-  wire n1004 = n1002 ? n1003 : n878;  // putSchedReq
-  wire n1005 = n920 ? n944 : n878;  // putSchedReq
-  wire n1006 = n968 ? n992 : n878;  // putSchedReq
-  wire n1007 = n1005 ? n1006 : n878;  // putSchedReq
-  wire n1008 = n1004 ? n1007 : n878;  // putSchedReq
-  wire n1010 = c_joinReqs_enq_rdy;  // putSchedReq
-  wire [2:0] n1011 = 3'h4;  // putSchedReq
-  wire n1012 = n893 == n1011;  // putSchedReq
-  wire n1013 = n971 ? n1012 : n878;  // putSchedReq
-  wire n1014 = ~n1012;  // putSchedReq
-  wire n1015 = n971 ? n1014 : n878;  // putSchedReq
-  wire [3:0] n1016 = n895[3:0];  // putSchedReq
-  wire [1:0] n1017 = n894[1:0];  // putSchedReq
-  wire [5:0] n1018 = {n1016, n1017};  // putSchedReq
-  wire [38:0] n1019 = n880[38:0];  // putSchedReq
-  wire [44:0] n1020 = {n1018, n1019};  // putSchedReq fields
-  wire [44:0] n1022 = n1020;  // putSchedReq
-  wire [44:0] n1023 = n1022;  // putSchedReq
-  wire [44:0] n1025 = n1023;  // putSchedReq
-  wire n1026 = n881 ? n884 : n878;  // putSchedReq
-  wire n1027 = n891 ? n902 : n878;  // putSchedReq
-  wire n1028 = n1026 ? n1027 : n878;  // putSchedReq
-  wire n1029 = n920 ? n944 : n878;  // putSchedReq
-  wire n1030 = n970 ? n1012 : n878;  // putSchedReq
-  wire n1031 = n1029 ? n1030 : n878;  // putSchedReq
-  wire n1032 = n1028 ? n1031 : n878;  // putSchedReq
-  wire n1034 = c_barReqs_enq_rdy;  // putSchedReq
-  wire [2:0] n1035 = 3'h5;  // putSchedReq
-  wire n1036 = n893 == n1035;  // putSchedReq
-  wire n1037 = n1015 ? n1036 : n878;  // putSchedReq
-  wire n1038 = ~n1036;  // putSchedReq
-  wire n1039 = n1015 ? n1038 : n878;  // putSchedReq
-  wire [3:0] n1040 = n892[3:0];  // putSchedReq
-  wire [3:0] n1041 = n894[3:0];  // putSchedReq
-  wire [3:0] n1042 = n1040 & n1041;  // putSchedReq pm
-  wire [34:0] n1043 = {n897, n896};  // putSchedReq
-  wire [3:0] n1044 = 4'h0;  // putSchedReq
-  wire n1045 = n1042 == n1044;  // putSchedReq
-  wire n1046 = n1037 ? n1045 : n878;  // putSchedReq
-  wire n1047 = ~n1045;  // putSchedReq
-  wire n1048 = n1037 ? n1047 : n878;  // putSchedReq
-  wire [3:0] n1049 = n895[3:0];  // putSchedReq
-  wire [3:0] n1050 = n1045 ? n1049 : n1042;  // putSchedReq
-  wire [38:0] n1051 = {n1043, n1050};  // putSchedReq fields
-  wire [38:0] n1053 = n1051;  // putSchedReq
-  wire [38:0] n1054 = n1053;  // putSchedReq
-  wire [38:0] n1056 = n1054;  // putSchedReq
-  wire n1057 = n881 ? n884 : n878;  // putSchedReq
-  wire n1058 = n891 ? n902 : n878;  // putSchedReq
-  wire n1059 = n1057 ? n1058 : n878;  // putSchedReq
-  wire n1060 = n920 ? n944 : n878;  // putSchedReq
-  wire n1061 = n1014 ? n1036 : n878;  // putSchedReq
-  wire n1062 = n970 ? n1061 : n878;  // putSchedReq
-  wire n1063 = n1060 ? n1062 : n878;  // putSchedReq
-  wire n1064 = n1059 ? n1063 : n878;  // putSchedReq
-  wire n1066 = c_tmcReqs_enq_rdy;  // putSchedReq
-  wire n1069 = n1036 ? n1066 : n879;  // putSchedReq
-  wire n1071 = n1012 ? n1034 : n1069;  // putSchedReq
-  wire n1073 = n992 ? n1010 : n878;  // putSchedReq
-  wire n1074 = n968 ? n1073 : n1071;  // putSchedReq
-  wire n1076 = n942 ? n966 : n1074;  // putSchedReq
-  wire n1078 = n918 ? n940 : n1076;  // putSchedReq
-  wire n1080 = n900 ? n916 : n1078;  // putSchedReq
-  wire n1081 = n891 ? n1080 : n878;  // putSchedReq
-  wire n1082 = n884 ? n1081 : n878;  // putSchedReq
-  wire n1083 = putSchedReq_en;  // putSchedReq
-  wire n1084 = n1083 ? n914 : n878;  // putSchedReq
-  wire n1085 = n1083 ? n938 : n878;  // putSchedReq
-  wire n1086 = n1083 ? n964 : n878;  // putSchedReq
-  wire n1087 = n1083 ? n990 : n878;  // putSchedReq
-  wire n1088 = n1083 ? n1008 : n878;  // putSchedReq
-  wire n1089 = n1083 ? n1032 : n878;  // putSchedReq
-  wire n1090 = n1083 ? n1064 : n878;  // putSchedReq
-  wire n1091 = 1'h0;  // getDone
-  wire n1092 = 1'h1;  // getDone
-  wire n1094 = getDone_req;  // getDone
-  wire n1097 = c_done_deq_rdy;  // getDone
-  wire n1098 = getDone_en;  // getDone
-  wire n1099 = n1098 ? n1094 : n1091;  // getDone
-  wire n1100 = 1'h0;  // getSchedResp
-  wire n1101 = 1'h1;  // getSchedResp
-  wire n1103 = getSchedResp_req;  // getSchedResp
-  wire [71:0] n1105 = c_resps_first_ret;  // getSchedResp r
-  wire n1106 = c_resps_first_rdy;  // getSchedResp
-  wire n1109 = c_resps_deq_rdy;  // getSchedResp
-  wire n1110 = n1106 ? n1109 : n1100;  // getSchedResp
-  wire n1111 = getSchedResp_en;  // getSchedResp
-  wire n1112 = n1111 ? n1103 : n1100;  // getSchedResp
-  wire n1113 = 1'h0;  // doBar
-  wire n1114 = 1'h1;  // doBar
-  wire [2:0] n1116 = c_barDone_read_ret;  // doBar bd
-  wire n1117 = c_barDone_read_rdy;  // doBar
-  wire n1118 = n1116[2];  // doBar
-  wire n1119 = ~n1118;  // doBar
-  wire n1120 = ~n1119;  // doBar
-  wire n1124 = n1119 ? n1114 : n1113;  // doBar
-  wire [44:0] n1126 = c_barReqs_first_ret;  // doBar br
-  wire n1127 = c_barReqs_first_rdy;  // doBar
-  wire [38:0] n1128 = n1126[38:0];  // doBar warp
-  wire [1:0] n1129 = n1126[40:39];  // doBar b
-  wire [2:0] n1130 = n1128[6:4];  // doBar wid
-  wire [38:0] n1131 = n1126[38:0];  // doBar
-  wire [4:0] n1132 = {n1129, n1130};  // doBar
-  wire [43:0] n1133 = {n1131, n1132};  // doBar
-  wire n1134 = 1'h0;  // doBar
-  wire [44:0] n1135 = {n1133, n1134};  // doBar
-  wire n1136 = 1'h1;  // doBar
-  wire [45:0] n1137 = {n1135, n1136};  // doBar fields
-  wire [45:0] n1139 = n1137;  // doBar
-  wire [45:0] n1140 = n1139;  // doBar
-  wire [45:0] n1142 = n1140;  // doBar
-  wire n1143 = n1124 ? n1127 : n1113;  // doBar
-  wire n1144 = n1117 ? n1143 : n1113;  // doBar
-  wire n1146 = c_bars_put_rdy;  // doBar
-  wire n1147 = n1117 ? n1124 : n1113;  // doBar
-  wire n1148 = n1127 ? n1146 : n1113;  // doBar
-  wire n1149 = n1147 ? n1148 : n1113;  // doBar
-  wire [2:0] n1150 = c_barCount_read_ret;  // doBar c
-  wire n1151 = c_barCount_read_rdy;  // doBar
-  wire [2:0] n1152 = 3'h1;  // doBar
-  wire n1153 = n1150 == n1152;  // doBar
-  wire [2:0] n1154 = {n1153, n1129};  // doBar fields
-  wire [2:0] n1156 = n1154;  // doBar
-  wire [2:0] n1157 = n1156;  // doBar
-  wire [2:0] n1159 = n1157;  // doBar
-  wire n1160 = n1117 ? n1124 : n1113;  // doBar
-  wire n1161 = n1146 ? n1151 : n1113;  // doBar
-  wire n1162 = n1127 ? n1161 : n1113;  // doBar
-  wire n1163 = n1160 ? n1162 : n1113;  // doBar
-  wire n1165 = c_barDone_write_rdy;  // doBar
-  wire n1166 = n1124 ? n1127 : n1113;  // doBar
-  wire n1167 = n1117 ? n1166 : n1113;  // doBar
-  wire n1168 = n1151 ? n1165 : n1113;  // doBar
-  wire n1169 = n1146 ? n1168 : n1113;  // doBar
-  wire n1170 = n1167 ? n1169 : n1113;  // doBar
-  wire [7:0] n1171 = c_barAlloc_read_ret;  // doBar ba
-  wire n1172 = c_barAlloc_read_rdy;  // doBar
-  wire [7:0] n1173 = 8'h1;  // doBar
-  wire [7:0] n1174 = n1173 << n1130;  // doBar
-  wire [7:0] n1175 = n1171 | n1174;  // doBar
-  wire [9:0] n1176 = {n1175, n1129};  // doBar fields
-  wire [9:0] n1178 = n1176;  // doBar
-  wire [9:0] n1179 = n1178;  // doBar
-  wire [9:0] n1181 = n1179;  // doBar
-  wire n1182 = n1124 ? n1127 : n1113;  // doBar
-  wire n1183 = n1117 ? n1182 : n1113;  // doBar
-  wire n1184 = n1146 ? n1151 : n1113;  // doBar
-  wire n1185 = n1165 ? n1172 : n1113;  // doBar
-  wire n1186 = n1184 ? n1185 : n1113;  // doBar
-  wire n1187 = n1183 ? n1186 : n1113;  // doBar
-  wire n1189 = c_barAlloc_write_rdy;  // doBar
-  wire [2:0] n1190 = 3'h0;  // doBar
-  wire n1191 = n1150 == n1190;  // doBar
-  wire n1192 = ~n1191;  // doBar
-  wire [3:0] n1193 = n1126[44:41];  // doBar
-  wire [2:0] n1194 = n1193[2:0];  // doBar
-  wire [2:0] n1195 = n1191 ? n1194 : n1150;  // doBar
-  wire [2:0] n1196 = 3'h1;  // doBar
-  wire [2:0] n1197 = n1195 - n1196;  // doBar
-  wire [4:0] n1198 = {n1197, n1129};  // doBar fields
-  wire [4:0] n1200 = n1198;  // doBar
-  wire [4:0] n1201 = n1200;  // doBar
-  wire [4:0] n1203 = n1201;  // doBar
-  wire n1204 = n1117 ? n1124 : n1113;  // doBar
-  wire n1205 = n1127 ? n1146 : n1113;  // doBar
-  wire n1206 = n1204 ? n1205 : n1113;  // doBar
-  wire n1207 = n1151 ? n1165 : n1113;  // doBar
-  wire n1208 = n1172 ? n1189 : n1113;  // doBar
-  wire n1209 = n1207 ? n1208 : n1113;  // doBar
-  wire n1210 = n1206 ? n1209 : n1113;  // doBar
-  wire n1212 = c_barCount_write_rdy;  // doBar
-  wire n1214 = n1117 ? n1124 : n1113;  // doBar
-  wire n1215 = n1127 ? n1146 : n1113;  // doBar
-  wire n1216 = n1214 ? n1215 : n1113;  // doBar
-  wire n1217 = n1151 ? n1165 : n1113;  // doBar
-  wire n1218 = n1189 ? n1212 : n1113;  // doBar
-  wire n1219 = n1172 ? n1218 : n1113;  // doBar
-  wire n1220 = n1217 ? n1219 : n1113;  // doBar
-  wire n1221 = n1216 ? n1220 : n1113;  // doBar
-  wire n1223 = c_barReqs_deq_rdy;  // doBar
-  wire n1224 = n1117 ? n1124 : n1113;  // doBar
-  wire n1225 = n1146 ? n1151 : n1113;  // doBar
-  wire n1226 = n1127 ? n1225 : n1113;  // doBar
-  wire n1227 = n1224 ? n1226 : n1113;  // doBar
-  wire n1228 = n1165 ? n1172 : n1113;  // doBar
-  wire n1229 = n1212 ? n1223 : n1113;  // doBar
-  wire n1230 = n1189 ? n1229 : n1113;  // doBar
-  wire n1231 = n1228 ? n1230 : n1113;  // doBar
-  wire n1232 = n1227 ? n1231 : n1113;  // doBar
-  wire n1233 = n1232 ? n1144 : n1113;  // doBar
-  wire n1234 = n1232 ? n1163 : n1113;  // doBar
-  wire n1235 = n1232 ? n1187 : n1113;  // doBar
-  wire n1236 = n1232 ? n1210 : n1113;  // doBar
-  wire n1237 = n1232 ? n1221 : n1113;  // doBar
-  wire n1238 = 1'h0;  // processBar
-  wire n1239 = 1'h1;  // processBar
-  wire [2:0] n1241 = c_barDone_read_ret;  // processBar bd
-  wire n1242 = c_barDone_read_rdy;  // processBar
-  wire n1243 = n1241[2];  // processBar
-  wire n1244 = ~n1243;  // processBar
-  wire n1248 = n1243 ? n1239 : n1238;  // processBar
-  wire [1:0] n1249 = n1241[1:0];  // processBar b
-  wire n1250 = n1242 ? n1248 : n1238;  // processBar
-  wire [7:0] n1251 = c_barAlloc_read_ret;  // processBar ba
-  wire n1252 = c_barAlloc_read_rdy;  // processBar
-  wire n1253 = n1251[0];  // processBar
-  wire n1254 = ~n1253;  // processBar
-  wire [3:0] n1255 = 4'h1;  // processBar
-  wire [3:0] n1256 = 4'h0;  // processBar
-  wire [3:0] n1257 = n1253 ? n1255 : n1256;  // processBar l
-  wire n1258 = n1251[1];  // processBar
-  wire n1259 = ~n1258;  // processBar
-  wire [3:0] n1260 = 4'h3;  // processBar
-  wire [3:0] n1261 = 4'h0;  // processBar
-  wire [3:0] n1262 = n1258 ? n1260 : n1261;  // processBar r
-  wire n1263 = n1257[0];  // processBar
-  wire n1264 = ~n1263;  // processBar
-  wire [3:0] n1265 = n1263 ? n1257 : n1262;  // processBar l
-  wire n1266 = n1251[2];  // processBar
-  wire n1267 = ~n1266;  // processBar
-  wire [3:0] n1268 = 4'h5;  // processBar
-  wire [3:0] n1269 = 4'h0;  // processBar
-  wire [3:0] n1270 = n1266 ? n1268 : n1269;  // processBar l
-  wire n1271 = n1251[3];  // processBar
-  wire n1272 = ~n1271;  // processBar
-  wire [3:0] n1273 = 4'h7;  // processBar
-  wire [3:0] n1274 = 4'h0;  // processBar
-  wire [3:0] n1275 = n1271 ? n1273 : n1274;  // processBar r
-  wire n1276 = n1270[0];  // processBar
-  wire n1277 = ~n1276;  // processBar
-  wire [3:0] n1278 = n1276 ? n1270 : n1275;  // processBar r
-  wire n1279 = n1265[0];  // processBar
+  wire n125 = n90[0];  // doWspawn
+  wire n126 = n117 ? n125 : n67;  // doWspawn
+  wire n127 = ~n125;  // doWspawn
+  wire n128 = n117 ? n127 : n67;  // doWspawn
+  wire n129 = n87[1];  // doWspawn
+  wire n130 = n87[0];  // doWspawn
+  wire n131 = n125 ? n129 : n130;  // doWspawn
+  wire n132 = n114 ? n124 : n131;  // doWspawn
+  wire n133 = n93 ? n113 : n132;  // doWspawn
+  wire n134 = ~n133;  // doWspawn
+  wire [31:0] n135 = 32'h0;  // doWspawn
+  wire n136 = 1'h1;  // doWspawn
+  wire [32:0] n137 = {n135, n136};  // doWspawn
+  wire [34:0] n138 = {n92, n90};  // doWspawn
+  wire [3:0] n139 = 4'h1;  // doWspawn
+  wire [38:0] n140 = {n138, n139};  // doWspawn fields
+  wire [38:0] n142 = n140;  // doWspawn
+  wire [38:0] n143 = n142;  // doWspawn
+  wire [38:0] n145 = n143;  // doWspawn
+  wire [71:0] n146 = {n137, n145};  // doWspawn fields
+  wire [71:0] n148 = n146;  // doWspawn
+  wire [71:0] n149 = n148;  // doWspawn
+  wire [71:0] n151 = n149;  // doWspawn
+  wire n152 = 1'h1;  // doWspawn
+  wire [72:0] n153 = {n151, n152};  // doWspawn fields
+  wire [72:0] n155 = n153;  // doWspawn
+  wire [72:0] n156 = n155;  // doWspawn
+  wire [72:0] n158 = n156;  // doWspawn
+  wire n159 = n74 ? n85 : n67;  // doWspawn
+  wire n160 = n71 ? n159 : n67;  // doWspawn
+  wire n161 = n91 ? n133 : n67;  // doWspawn
+  wire n162 = n88 ? n161 : n67;  // doWspawn
+  wire n163 = n160 ? n162 : n67;  // doWspawn
+  wire n165 = c_resps_put1_rdy;  // doWspawn
+  wire [7:0] n166 = 8'h1;  // doWspawn
+  wire [7:0] n167 = n166 << n90;  // doWspawn
+  wire [7:0] n168 = ~n167;  // doWspawn
+  wire [7:0] n169 = n87 & n168;  // doWspawn
+  wire n170 = n74 ? n85 : n67;  // doWspawn
+  wire n171 = n71 ? n170 : n67;  // doWspawn
+  wire n172 = n88 ? n91 : n67;  // doWspawn
+  wire n173 = n133 ? n165 : n67;  // doWspawn
+  wire n174 = n172 ? n173 : n67;  // doWspawn
+  wire n175 = n171 ? n174 : n67;  // doWspawn
+  wire n177 = c_widAlloc_write_rdy;  // doWspawn
+  wire [2:0] n178 = 3'h7;  // doWspawn
+  wire n179 = n90 == n178;  // doWspawn
+  wire n180 = n133 ? n179 : n67;  // doWspawn
+  wire n181 = ~n179;  // doWspawn
+  wire n182 = n133 ? n181 : n67;  // doWspawn
+  wire [2:0] n183 = 3'h1;  // doWspawn
+  wire [2:0] n184 = 3'h1;  // doWspawn
+  wire [2:0] n185 = n90 + n184;  // doWspawn
+  wire [2:0] n186 = n179 ? n183 : n185;  // doWspawn
+  wire n187 = n71 ? n74 : n67;  // doWspawn
+  wire n188 = n85 ? n88 : n67;  // doWspawn
+  wire n189 = n187 ? n188 : n67;  // doWspawn
+  wire n190 = n91 ? n133 : n67;  // doWspawn
+  wire n191 = n165 ? n177 : n67;  // doWspawn
+  wire n192 = n190 ? n191 : n67;  // doWspawn
+  wire n193 = n189 ? n192 : n67;  // doWspawn
+  wire n195 = c_widPtr_write_rdy;  // doWspawn
+  wire [3:0] n196 = 4'h1;  // doWspawn
+  wire [3:0] n197 = n75 - n196;  // doWspawn
+  wire [35:0] n198 = {n197, n92};  // doWspawn fields
+  wire [35:0] n200 = n198;  // doWspawn
+  wire [35:0] n201 = n200;  // doWspawn
+  wire [35:0] n203 = n201;  // doWspawn
+  wire n204 = n71 ? n74 : n67;  // doWspawn
+  wire n205 = n85 ? n88 : n67;  // doWspawn
+  wire n206 = n204 ? n205 : n67;  // doWspawn
+  wire n207 = n91 ? n133 : n67;  // doWspawn
+  wire n208 = n177 ? n195 : n67;  // doWspawn
+  wire n209 = n165 ? n208 : n67;  // doWspawn
+  wire n210 = n207 ? n209 : n67;  // doWspawn
+  wire n211 = n206 ? n210 : n67;  // doWspawn
+  wire n213 = c_curSpawn_write_rdy;  // doWspawn
+  wire n216 = n165 ? n177 : n67;  // doWspawn
+  wire n217 = n195 ? n213 : n67;  // doWspawn
+  wire n218 = n216 ? n217 : n67;  // doWspawn
+  wire n219 = n133 ? n218 : n68;  // doWspawn
+  wire n220 = n74 ? n85 : n67;  // doWspawn
+  wire n221 = n71 ? n220 : n67;  // doWspawn
+  wire n222 = n91 ? n219 : n67;  // doWspawn
+  wire n223 = n88 ? n222 : n67;  // doWspawn
+  wire n224 = n221 ? n223 : n67;  // doWspawn
+  wire n225 = n224 ? n163 : n67;  // doWspawn
+  wire n226 = n224 ? n175 : n67;  // doWspawn
+  wire n227 = n224 ? n193 : n67;  // doWspawn
+  wire n228 = n224 ? n211 : n67;  // doWspawn
+  wire n229 = 1'h0;  // processWspawn
+  wire n230 = 1'h1;  // processWspawn
+  wire n232 = c_tmcReqs_notEmpty_ret;  // processWspawn tne
+  wire n233 = c_tmcReqs_notEmpty_rdy;  // processWspawn
+  wire [35:0] n235 = c_curSpawn_read_ret;  // processWspawn cs
+  wire n236 = c_curSpawn_read_rdy;  // processWspawn
+  wire [3:0] n237 = n235[35:32];  // processWspawn count
+  wire [2:0] n238 = n237[3:1];  // processWspawn upper
+  wire n239 = ~n232;  // processWspawn
+  wire [2:0] n240 = 3'h0;  // processWspawn
+  wire n241 = n238 == n240;  // processWspawn
+  wire n242 = n239 & n241;  // processWspawn
+  wire n243 = ~n242;  // processWspawn
+  wire n247 = n242 ? n230 : n229;  // processWspawn
+  wire [67:0] n249 = c_wspawnReqs_first_ret;  // processWspawn it
+  wire n250 = c_wspawnReqs_first_rdy;  // processWspawn
+  wire [35:0] n251 = n249[67:32];  // processWspawn ns
+  wire n252 = n237[0];  // processWspawn c0
+  wire n253 = ~n252;  // processWspawn
+  wire [7:0] n255 = c_widAlloc_read_ret;  // processWspawn wa
+  wire n256 = c_widAlloc_read_rdy;  // processWspawn
+  wire [7:0] n257 = 8'h1;  // processWspawn
+  wire [7:0] n258 = ~n257;  // processWspawn
+  wire [7:0] n259 = n255 & n258;  // processWspawn
+  wire n260 = n236 ? n247 : n229;  // processWspawn
+  wire n261 = n233 ? n260 : n229;  // processWspawn
+  wire n262 = n252 ? n256 : n229;  // processWspawn
+  wire n263 = n250 ? n262 : n229;  // processWspawn
+  wire n264 = n261 ? n263 : n229;  // processWspawn
+  wire n266 = c_widAlloc_write_rdy;  // processWspawn
+  wire [31:0] n267 = 32'h0;  // processWspawn
+  wire n268 = n255[0];  // processWspawn
+  wire [32:0] n269 = {n267, n268};  // processWspawn
+  wire [31:0] n270 = n249[31:0];  // processWspawn
+  wire [2:0] n271 = 3'h0;  // processWspawn
+  wire [34:0] n272 = {n270, n271};  // processWspawn
+  wire [3:0] n273 = 4'h1;  // processWspawn
+  wire [38:0] n274 = {n272, n273};  // processWspawn fields
+  wire [38:0] n276 = n274;  // processWspawn
+  wire [38:0] n277 = n276;  // processWspawn
+  wire [38:0] n279 = n277;  // processWspawn
+  wire [71:0] n280 = {n269, n279};  // processWspawn fields
+  wire [71:0] n282 = n280;  // processWspawn
+  wire [71:0] n283 = n282;  // processWspawn
+  wire [71:0] n285 = n283;  // processWspawn
+  wire n286 = 1'h1;  // processWspawn
+  wire [72:0] n287 = {n285, n286};  // processWspawn fields
+  wire [72:0] n289 = n287;  // processWspawn
+  wire [72:0] n290 = n289;  // processWspawn
+  wire [72:0] n292 = n290;  // processWspawn
+  wire n293 = n236 ? n247 : n229;  // processWspawn
+  wire n294 = n233 ? n293 : n229;  // processWspawn
+  wire n295 = n250 ? n252 : n229;  // processWspawn
+  wire n296 = n256 ? n266 : n229;  // processWspawn
+  wire n297 = n295 ? n296 : n229;  // processWspawn
+  wire n298 = n294 ? n297 : n229;  // processWspawn
+  wire n300 = c_resps_put1_rdy;  // processWspawn
+  wire n302 = n233 ? n236 : n229;  // processWspawn
+  wire n303 = n247 ? n250 : n229;  // processWspawn
+  wire n304 = n302 ? n303 : n229;  // processWspawn
+  wire n305 = n252 ? n256 : n229;  // processWspawn
+  wire n306 = n266 ? n300 : n229;  // processWspawn
+  wire n307 = n305 ? n306 : n229;  // processWspawn
+  wire n308 = n304 ? n307 : n229;  // processWspawn
+  wire n310 = c_wspawnReqs_deq_rdy;  // processWspawn
+  wire n313 = n256 ? n266 : n229;  // processWspawn
+  wire n314 = n300 ? n310 : n229;  // processWspawn
+  wire n315 = n313 ? n314 : n229;  // processWspawn
+  wire n316 = n252 ? n315 : n230;  // processWspawn
+  wire n317 = ~n252;  // processWspawn
+  wire [3:0] n318 = 4'h0;  // processWspawn
+  wire [31:0] n319 = n251[31:0];  // processWspawn
+  wire [35:0] n320 = {n318, n319};  // processWspawn fields
+  wire [35:0] n322 = n320;  // processWspawn
+  wire [35:0] n323 = n322;  // processWspawn
+  wire [35:0] n325 = n323;  // processWspawn
+  wire [35:0] n326 = n252 ? n325 : n251;  // processWspawn
+  wire n327 = n233 ? n236 : n229;  // processWspawn
+  wire n328 = n250 ? n316 : n229;  // processWspawn
+  wire n329 = n247 ? n328 : n229;  // processWspawn
+  wire n330 = n327 ? n329 : n229;  // processWspawn
+  wire n332 = c_curSpawn_write_rdy;  // processWspawn
+  wire n333 = n236 ? n247 : n229;  // processWspawn
+  wire n334 = n233 ? n333 : n229;  // processWspawn
+  wire n335 = n316 ? n332 : n229;  // processWspawn
+  wire n336 = n250 ? n335 : n229;  // processWspawn
+  wire n337 = n334 ? n336 : n229;  // processWspawn
+  wire n338 = n337 ? n264 : n229;  // processWspawn
+  wire n339 = n337 ? n298 : n229;  // processWspawn
+  wire n340 = n337 ? n308 : n229;  // processWspawn
+  wire n341 = n337 ? n330 : n229;  // processWspawn
+  wire n342 = 1'h0;  // doSplit
+  wire n343 = 1'h1;  // doSplit
+  wire n345 = c_stackInit_read_ret;  // doSplit si
+  wire n346 = c_stackInit_read_rdy;  // doSplit
+  wire n348 = c_joinReqs_notEmpty_ret;  // doSplit jne
+  wire n349 = c_joinReqs_notEmpty_rdy;  // doSplit
+  wire n350 = ~n348;  // doSplit
+  wire n351 = n345 & n350;  // doSplit
+  wire n352 = ~n351;  // doSplit
+  wire n356 = n351 ? n343 : n342;  // doSplit
+  wire [74:0] n358 = c_splitReqs_first_ret;  // doSplit sr
+  wire n359 = c_splitReqs_first_rdy;  // doSplit
+  wire [38:0] n360 = n358[38:0];  // doSplit warp
+  wire [2:0] n361 = n360[6:4];  // doSplit wid
+  wire [3:0] n362 = n360[3:0];  // doSplit mask
+  wire n363 = n346 ? n349 : n342;  // doSplit
+  wire n364 = n356 ? n359 : n342;  // doSplit
+  wire n365 = n363 ? n364 : n342;  // doSplit
+  wire [3:0] n366 = c_stackAlloc_read_ret;  // doSplit am
+  wire n367 = c_stackAlloc_read_rdy;  // doSplit
+  wire n369 = n366[3];  // doSplit
+  wire n370 = n369;  // doSplit fields
+  wire n372 = n370;  // doSplit
+  wire n373 = n372;  // doSplit
+  wire n375 = n373;  // doSplit u
+  wire n377 = n366[2];  // doSplit
+  wire n378 = n377;  // doSplit fields
+  wire n380 = n378;  // doSplit
+  wire n381 = n380;  // doSplit
+  wire n383 = n381;  // doSplit l
+  wire n384 = n383;  // doSplit
+  wire n385 = ~n384;  // doSplit
+  wire n386 = n383;  // doSplit
+  wire n387 = ~n386;  // doSplit
+  wire n391 = n385;  // doSplit
+  wire n392 = n391;  // doSplit
+  wire n393 = n375;  // doSplit
+  wire n394 = n383;  // doSplit
+  wire n395 = n393 | n394;  // doSplit
+  wire [1:0] n396 = {n392, n395};  // doSplit fields
+  wire [1:0] n398 = n396;  // doSplit
+  wire [1:0] n399 = n398;  // doSplit
+  wire [1:0] n401 = n399;  // doSplit u
+  wire n403 = n366[1];  // doSplit
+  wire n404 = n403;  // doSplit fields
+  wire n406 = n404;  // doSplit
+  wire n407 = n406;  // doSplit
+  wire n409 = n407;  // doSplit u
+  wire n411 = n366[0];  // doSplit
+  wire n412 = n411;  // doSplit fields
+  wire n414 = n412;  // doSplit
+  wire n415 = n414;  // doSplit
+  wire n417 = n415;  // doSplit l
+  wire n418 = n417;  // doSplit
+  wire n419 = ~n418;  // doSplit
+  wire n420 = n417;  // doSplit
+  wire n421 = ~n420;  // doSplit
+  wire n425 = n419;  // doSplit
+  wire n426 = n425;  // doSplit
+  wire n427 = n409;  // doSplit
+  wire n428 = n417;  // doSplit
+  wire n429 = n427 | n428;  // doSplit
+  wire [1:0] n430 = {n426, n429};  // doSplit fields
+  wire [1:0] n432 = n430;  // doSplit
+  wire [1:0] n433 = n432;  // doSplit
+  wire [1:0] n435 = n433;  // doSplit l
+  wire n436 = n435[0];  // doSplit
+  wire n437 = ~n436;  // doSplit
+  wire n438 = n435[0];  // doSplit
+  wire n439 = ~n438;  // doSplit
+  wire n440 = n435[1];  // doSplit
+  wire n441 = n401[1];  // doSplit
+  wire n442 = n438 ? n440 : n441;  // doSplit
+  wire [1:0] n443 = {n437, n442};  // doSplit
+  wire [1:0] n444 = n443;  // doSplit
+  wire n445 = n401[0];  // doSplit
+  wire n446 = n435[0];  // doSplit
+  wire n447 = n445 | n446;  // doSplit
+  wire [2:0] n448 = {n444, n447};  // doSplit fields
+  wire [2:0] n450 = n448;  // doSplit
+  wire [2:0] n451 = n450;  // doSplit
+  wire [2:0] n453 = n451;  // doSplit fd
+  wire [1:0] n454 = n453[2:1];  // doSplit ptr
+  wire n455 = n358[74];  // doSplit dv
+  wire [31:0] n456 = 32'h0;  // doSplit
+  wire [31:0] n457 = n358[73:42];  // doSplit
+  wire [63:0] n458 = {n456, n457};  // doSplit
+  wire [3:0] n459 = 4'h0;  // doSplit
+  wire [67:0] n460 = {n458, n459};  // doSplit
+  wire [71:0] n461 = {n460, n362};  // doSplit
+  wire [2:0] n462 = n358[41:39];  // doSplit
+  wire [74:0] n463 = {n461, n462};  // doSplit fields
+  wire [74:0] n465 = n463;  // doSplit
+  wire [74:0] n466 = n465;  // doSplit
+  wire [74:0] n468 = n466;  // doSplit
+  wire [4:0] n469 = {n361, n454};  // doSplit
+  wire [79:0] n470 = {n468, n469};  // doSplit
+  wire [80:0] n471 = {n470, n455};  // doSplit
+  wire n472 = 1'h1;  // doSplit
+  wire [81:0] n473 = {n471, n472};  // doSplit fields
+  wire [81:0] n475 = n473;  // doSplit
+  wire [81:0] n476 = n475;  // doSplit
+  wire [81:0] n478 = n476;  // doSplit
+  wire n479 = n346 ? n349 : n342;  // doSplit
+  wire n480 = n359 ? n367 : n342;  // doSplit
+  wire n481 = n356 ? n480 : n342;  // doSplit
+  wire n482 = n479 ? n481 : n342;  // doSplit
+  wire n484 = c_stacks_putB_rdy;  // doSplit
+  wire n485 = ~n455;  // doSplit
+  wire [3:0] n486 = 4'h1;  // doSplit
+  wire [3:0] n487 = n486 << n454;  // doSplit
+  wire [3:0] n488 = ~n487;  // doSplit
+  wire [3:0] n489 = n366 & n488;  // doSplit
+  wire [6:0] n490 = {n489, n361};  // doSplit fields
+  wire [6:0] n492 = n490;  // doSplit
+  wire [6:0] n493 = n492;  // doSplit
+  wire [6:0] n495 = n493;  // doSplit
+  wire n496 = n349 ? n356 : n342;  // doSplit
+  wire n497 = n346 ? n496 : n342;  // doSplit
+  wire n498 = n359 ? n367 : n342;  // doSplit
+  wire n499 = n484 ? n455 : n342;  // doSplit
+  wire n500 = n498 ? n499 : n342;  // doSplit
+  wire n501 = n497 ? n500 : n342;  // doSplit
+  wire n503 = c_stackAlloc_write_rdy;  // doSplit
+  wire n506 = n455 ? n503 : n343;  // doSplit
+  wire n507 = ~n455;  // doSplit
+  wire n508 = 1'h1;  // doSplit
+  wire [2:0] n509 = {n508, n454};  // doSplit fields
+  wire [2:0] n511 = n509;  // doSplit
+  wire [2:0] n512 = n511;  // doSplit
+  wire [2:0] n514 = n512;  // doSplit
+  wire [31:0] n515 = {29'h0, n514};  // doSplit
+  wire [31:0] n516 = 32'h0;  // doSplit
+  wire [31:0] n517 = n455 ? n515 : n516;  // doSplit
+  wire [32:0] n518 = {n517, n455};  // doSplit
+  wire [71:0] n519 = {n518, n360};  // doSplit fields
+  wire [71:0] n521 = n519;  // doSplit
+  wire [71:0] n522 = n521;  // doSplit
+  wire [71:0] n524 = n522;  // doSplit
+  wire n525 = 1'h1;  // doSplit
+  wire [72:0] n526 = {n524, n525};  // doSplit fields
+  wire [72:0] n528 = n526;  // doSplit
+  wire [72:0] n529 = n528;  // doSplit
+  wire [72:0] n531 = n529;  // doSplit
+  wire n532 = n349 ? n356 : n342;  // doSplit
+  wire n533 = n346 ? n532 : n342;  // doSplit
+  wire n534 = n359 ? n367 : n342;  // doSplit
+  wire n535 = n484 ? n506 : n342;  // doSplit
+  wire n536 = n534 ? n535 : n342;  // doSplit
+  wire n537 = n533 ? n536 : n342;  // doSplit
+  wire n539 = c_resps_put2_rdy;  // doSplit
+  wire n541 = n346 ? n349 : n342;  // doSplit
+  wire n542 = n356 ? n359 : n342;  // doSplit
+  wire n543 = n541 ? n542 : n342;  // doSplit
+  wire n544 = n367 ? n484 : n342;  // doSplit
+  wire n545 = n506 ? n539 : n342;  // doSplit
+  wire n546 = n544 ? n545 : n342;  // doSplit
+  wire n547 = n543 ? n546 : n342;  // doSplit
+  wire n549 = c_splitReqs_deq_rdy;  // doSplit
+  wire n550 = n346 ? n349 : n342;  // doSplit
+  wire n551 = n356 ? n359 : n342;  // doSplit
+  wire n552 = n550 ? n551 : n342;  // doSplit
+  wire n553 = n367 ? n484 : n342;  // doSplit
+  wire n554 = n539 ? n549 : n342;  // doSplit
+  wire n555 = n506 ? n554 : n342;  // doSplit
+  wire n556 = n553 ? n555 : n342;  // doSplit
+  wire n557 = n552 ? n556 : n342;  // doSplit
+  wire n558 = n557 ? n482 : n342;  // doSplit
+  wire n559 = n557 ? n501 : n342;  // doSplit
+  wire n560 = n557 ? n537 : n342;  // doSplit
+  wire n561 = n557 ? n547 : n342;  // doSplit
+  wire n562 = 1'h0;  // doJoin
+  wire n563 = 1'h1;  // doJoin
+  wire n565 = c_stackInit_read_ret;  // doJoin si
+  wire n566 = c_stackInit_read_rdy;  // doJoin
+  wire n568 = c_joinReqs_notEmpty_ret;  // doJoin jne
+  wire n569 = c_joinReqs_notEmpty_rdy;  // doJoin
+  wire n570 = n565 & n568;  // doJoin
+  wire n571 = ~n570;  // doJoin
+  wire n575 = n570 ? n563 : n562;  // doJoin
+  wire [73:0] n577 = c_joinReqs_first_ret;  // doJoin jr
+  wire n578 = c_joinReqs_first_rdy;  // doJoin
+  wire [38:0] n579 = n577[38:0];  // doJoin warp
+  wire [2:0] n580 = n577[41:39];  // doJoin top
+  wire [31:0] n581 = n577[73:42];  // doJoin fpNow
+  wire [2:0] n582 = n579[6:4];  // doJoin wid
+  wire [31:0] n583 = n579[38:7];  // doJoin pc
+  wire [3:0] n584 = n579[3:0];  // doJoin mask
+  wire [74:0] n586 = c_stacks_getA_ret;  // doJoin e
+  wire n587 = c_stacks_getA_rdy;  // doJoin
+  wire n588 = n566 ? n569 : n562;  // doJoin
+  wire n589 = n578 ? n587 : n562;  // doJoin
+  wire n590 = n575 ? n589 : n562;  // doJoin
+  wire n591 = n588 ? n590 : n562;  // doJoin
+  wire [3:0] n592 = c_stackAlloc_read_ret;  // doJoin am
+  wire n593 = c_stackAlloc_read_rdy;  // doJoin
+  wire [1:0] n594 = n580[1:0];  // doJoin ptr
+  wire [3:0] n595 = 4'h1;  // doJoin
+  wire [3:0] n596 = n595 << n594;  // doJoin
+  wire [3:0] n597 = n592 | n596;  // doJoin freed
+  wire [3:0] n598 = n586[10:7];  // doJoin
+  wire [3:0] n599 = 4'h0;  // doJoin
+  wire n600 = n598 == n599;  // doJoin
+  wire [31:0] n601 = n586[74:43];  // doJoin
+  wire n602 = n581 == n601;  // doJoin
+  wire n603 = n600 | n602;  // doJoin fj
+  wire [3:0] n604 = n586[6:3];  // doJoin
+  wire [3:0] n605 = ~n584;  // doJoin
+  wire [3:0] n606 = n604 & n605;  // doJoin ndm
+  wire [3:0] n607 = n586[10:7];  // doJoin
+  wire [3:0] n608 = n607 | n584;  // doJoin ncm
+  wire n609 = ~n603;  // doJoin
+  wire [3:0] n610 = n586[10:7];  // doJoin
+  wire [3:0] n611 = 4'h0;  // doJoin
+  wire n612 = n610 == n611;  // doJoin
+  wire n613 = n603 ? n612 : n562;  // doJoin
+  wire n614 = ~n612;  // doJoin
+  wire n615 = n603 ? n614 : n562;  // doJoin
+  wire [31:0] n616 = n586[74:43];  // doJoin
+  wire [31:0] n617 = n612 ? n581 : n616;  // doJoin
+  wire [31:0] n618 = n603 ? n617 : n581;  // doJoin
+  wire [31:0] n619 = n586[42:11];  // doJoin
+  wire [63:0] n620 = {n618, n619};  // doJoin
+  wire n621 = ~n603;  // doJoin
+  wire [3:0] n622 = n603 ? n608 : n584;  // doJoin
+  wire [67:0] n623 = {n620, n622};  // doJoin
+  wire n624 = ~n603;  // doJoin
+  wire [3:0] n625 = n586[6:3];  // doJoin
+  wire [3:0] n626 = n586[10:7];  // doJoin
+  wire [3:0] n627 = n625 | n626;  // doJoin
+  wire [3:0] n628 = ~n584;  // doJoin
+  wire [3:0] n629 = n627 & n628;  // doJoin
+  wire [3:0] n630 = n603 ? n606 : n629;  // doJoin
+  wire [71:0] n631 = {n623, n630};  // doJoin
+  wire [2:0] n632 = n586[2:0];  // doJoin
+  wire [74:0] n633 = {n631, n632};  // doJoin fields
+  wire [74:0] n635 = n633;  // doJoin
+  wire [74:0] n636 = n635;  // doJoin
+  wire [74:0] n638 = n636;  // doJoin went
+  wire [2:0] n639 = n586[2:0];  // doJoin
+  wire [31:0] n640 = {29'h0, n639};  // doJoin
+  wire [32:0] n641 = {n640, n603};  // doJoin
+  wire n642 = ~n603;  // doJoin
+  wire [31:0] n643 = n586[42:11];  // doJoin
+  wire [31:0] n644 = n603 ? n583 : n643;  // doJoin
+  wire [34:0] n645 = {n644, n582};  // doJoin
+  wire n646 = ~n603;  // doJoin
+  wire [3:0] n647 = n586[10:7];  // doJoin
+  wire [3:0] n648 = n603 ? n608 : n647;  // doJoin
+  wire [38:0] n649 = {n645, n648};  // doJoin fields
+  wire [38:0] n651 = n649;  // doJoin
+  wire [38:0] n652 = n651;  // doJoin
+  wire [38:0] n654 = n652;  // doJoin
+  wire [71:0] n655 = {n641, n654};  // doJoin fields
+  wire [71:0] n657 = n655;  // doJoin
+  wire [71:0] n658 = n657;  // doJoin
+  wire [71:0] n660 = n658;  // doJoin rel
+  wire [2:0] n661 = n577[41:39];  // doJoin
+  wire [31:0] n662 = {29'h0, n661};  // doJoin
+  wire n663 = 1'h0;  // doJoin
+  wire [32:0] n664 = {n662, n663};  // doJoin
+  wire [71:0] n665 = {n664, n579};  // doJoin fields
+  wire [71:0] n667 = n665;  // doJoin
+  wire [71:0] n668 = n667;  // doJoin
+  wire [71:0] n670 = n668;  // doJoin pass
+  wire n671 = n580[2];  // doJoin
+  wire [31:0] n672 = n586[42:11];  // doJoin
+  wire n673 = n583 == n672;  // doJoin
+  wire n674 = n671 & n673;  // doJoin c0
+  wire [31:0] n675 = n586[74:43];  // doJoin
+  wire n676 = n581 < n675;  // doJoin bh
+  wire [3:0] n677 = 4'h0;  // doJoin
+  wire n678 = n606 == n677;  // doJoin nil
+  wire [4:0] n679 = {n582, n594};  // doJoin
+  wire [79:0] n680 = {n638, n679};  // doJoin
+  wire n681 = ~n676;  // doJoin
+  wire n682 = n603 | n681;  // doJoin
+  wire n683 = n674 & n682;  // doJoin
+  wire [80:0] n684 = {n680, n683};  // doJoin
+  wire n685 = 1'h1;  // doJoin
+  wire [81:0] n686 = {n684, n685};  // doJoin fields
+  wire [81:0] n688 = n686;  // doJoin
+  wire [81:0] n689 = n688;  // doJoin
+  wire [81:0] n691 = n689;  // doJoin wr
+  wire n692 = n603 & n678;  // doJoin
+  wire n693 = ~n603;  // doJoin
+  wire n694 = ~n676;  // doJoin
+  wire n695 = n693 & n694;  // doJoin
+  wire n696 = n692 | n695;  // doJoin
+  wire n697 = n674 & n696;  // doJoin
+  wire n698 = ~n697;  // doJoin
+  wire [71:0] n699 = n697 ? n660 : n670;  // doJoin
+  wire n700 = n674 & n603;  // doJoin
+  wire n701 = ~n678;  // doJoin
+  wire n702 = n700 & n701;  // doJoin
+  wire n703 = ~n702;  // doJoin
+  wire [72:0] n704 = {n699, n703};  // doJoin fields
+  wire [72:0] n706 = n704;  // doJoin
+  wire [72:0] n707 = n706;  // doJoin
+  wire [72:0] n709 = n707;  // doJoin ans
+  wire n710 = n674 & n603;  // doJoin
+  wire n711 = n710 & n678;  // doJoin frees
+  wire [6:0] n712 = {n597, n582};  // doJoin fields
+  wire [6:0] n714 = n712;  // doJoin
+  wire [6:0] n715 = n714;  // doJoin
+  wire [6:0] n717 = n715;  // doJoin fr
+  wire n718 = n569 ? n575 : n562;  // doJoin
+  wire n719 = n566 ? n718 : n562;  // doJoin
+  wire n720 = n587 ? n593 : n562;  // doJoin
+  wire n721 = n578 ? n720 : n562;  // doJoin
+  wire n722 = n719 ? n721 : n562;  // doJoin
+  wire n724 = c_stacks_putB_rdy;  // doJoin
+  wire n725 = ~n711;  // doJoin
+  wire n726 = n566 ? n569 : n562;  // doJoin
+  wire n727 = n575 ? n578 : n562;  // doJoin
+  wire n728 = n726 ? n727 : n562;  // doJoin
+  wire n729 = n587 ? n593 : n562;  // doJoin
+  wire n730 = n724 ? n711 : n562;  // doJoin
+  wire n731 = n729 ? n730 : n562;  // doJoin
+  wire n732 = n728 ? n731 : n562;  // doJoin
+  wire n734 = c_stackAlloc_write_rdy;  // doJoin
+  wire n737 = n711 ? n734 : n563;  // doJoin
+  wire n738 = n566 ? n569 : n562;  // doJoin
+  wire n739 = n575 ? n578 : n562;  // doJoin
+  wire n740 = n738 ? n739 : n562;  // doJoin
+  wire n741 = n587 ? n593 : n562;  // doJoin
+  wire n742 = n724 ? n737 : n562;  // doJoin
+  wire n743 = n741 ? n742 : n562;  // doJoin
+  wire n744 = n740 ? n743 : n562;  // doJoin
+  wire n746 = c_resps_put2_rdy;  // doJoin
+  wire n748 = n566 ? n569 : n562;  // doJoin
+  wire n749 = n575 ? n578 : n562;  // doJoin
+  wire n750 = n748 ? n749 : n562;  // doJoin
+  wire n751 = n587 ? n593 : n562;  // doJoin
+  wire n752 = n737 ? n746 : n562;  // doJoin
+  wire n753 = n724 ? n752 : n562;  // doJoin
+  wire n754 = n751 ? n753 : n562;  // doJoin
+  wire n755 = n750 ? n754 : n562;  // doJoin
+  wire n757 = c_joinReqs_deq_rdy;  // doJoin
+  wire n758 = n566 ? n569 : n562;  // doJoin
+  wire n759 = n578 ? n587 : n562;  // doJoin
+  wire n760 = n575 ? n759 : n562;  // doJoin
+  wire n761 = n758 ? n760 : n562;  // doJoin
+  wire n762 = n593 ? n724 : n562;  // doJoin
+  wire n763 = n746 ? n757 : n562;  // doJoin
+  wire n764 = n737 ? n763 : n562;  // doJoin
+  wire n765 = n762 ? n764 : n562;  // doJoin
+  wire n766 = n761 ? n765 : n562;  // doJoin
+  wire n767 = n766 ? n722 : n562;  // doJoin
+  wire n768 = n766 ? n732 : n562;  // doJoin
+  wire n769 = n766 ? n744 : n562;  // doJoin
+  wire n770 = n766 ? n755 : n562;  // doJoin
+  wire n771 = 1'h0;  // initStacks
+  wire n772 = 1'h1;  // initStacks
+  wire n774 = c_stackInit_read_ret;  // initStacks si
+  wire n775 = c_stackInit_read_rdy;  // initStacks
+  wire n776 = ~n774;  // initStacks
+  wire n777 = ~n776;  // initStacks
+  wire n781 = n776 ? n772 : n771;  // initStacks
+  wire [3:0] n783 = c_stackInitPtr_read_ret;  // initStacks p
+  wire n784 = c_stackInitPtr_read_rdy;  // initStacks
+  wire [74:0] n785 = 75'h0;  // initStacks
+  wire n786 = 1'h0;  // initStacks
+  wire [4:0] n787 = {n783, n786};  // initStacks
+  wire [4:0] n788 = n787;  // initStacks
+  wire [79:0] n789 = {n785, n788};  // initStacks
+  wire n790 = 1'h1;  // initStacks
+  wire [80:0] n791 = {n789, n790};  // initStacks
+  wire n792 = 1'h1;  // initStacks
+  wire [81:0] n793 = {n791, n792};  // initStacks fields
+  wire [81:0] n795 = n793;  // initStacks
+  wire [81:0] n796 = n795;  // initStacks
+  wire [81:0] n798 = n796;  // initStacks
+  wire n799 = n781 ? n784 : n771;  // initStacks
+  wire n800 = n775 ? n799 : n771;  // initStacks
+  wire n802 = c_stacks_putA_rdy;  // initStacks
+  wire [74:0] n803 = 75'h0;  // initStacks
+  wire n804 = 1'h1;  // initStacks
+  wire [4:0] n805 = {n783, n804};  // initStacks
+  wire [4:0] n806 = n805;  // initStacks
+  wire [79:0] n807 = {n803, n806};  // initStacks
+  wire n808 = 1'h1;  // initStacks
+  wire [80:0] n809 = {n807, n808};  // initStacks
+  wire n810 = 1'h1;  // initStacks
+  wire [81:0] n811 = {n809, n810};  // initStacks fields
+  wire [81:0] n813 = n811;  // initStacks
+  wire [81:0] n814 = n813;  // initStacks
+  wire [81:0] n816 = n814;  // initStacks
+  wire n817 = n775 ? n781 : n771;  // initStacks
+  wire n818 = n784 ? n802 : n771;  // initStacks
+  wire n819 = n817 ? n818 : n771;  // initStacks
+  wire n821 = c_stacks_putB_rdy;  // initStacks
+  wire [3:0] n822 = 4'h1;  // initStacks
+  wire [3:0] n823 = n783 + n822;  // initStacks np
+  wire n824 = n775 ? n781 : n771;  // initStacks
+  wire n825 = n802 ? n821 : n771;  // initStacks
+  wire n826 = n784 ? n825 : n771;  // initStacks
+  wire n827 = n824 ? n826 : n771;  // initStacks
+  wire n829 = c_stackInitPtr_write_rdy;  // initStacks
+  wire [3:0] n830 = 4'h0;  // initStacks
+  wire n831 = n823 == n830;  // initStacks
+  wire n832 = n781 ? n784 : n771;  // initStacks
+  wire n833 = n775 ? n832 : n771;  // initStacks
+  wire n834 = n821 ? n829 : n771;  // initStacks
+  wire n835 = n802 ? n834 : n771;  // initStacks
+  wire n836 = n833 ? n835 : n771;  // initStacks
+  wire n838 = c_stackInit_write_rdy;  // initStacks
+  wire n839 = n781 ? n784 : n771;  // initStacks
+  wire n840 = n775 ? n839 : n771;  // initStacks
+  wire n841 = n802 ? n821 : n771;  // initStacks
+  wire n842 = n829 ? n838 : n771;  // initStacks
+  wire n843 = n841 ? n842 : n771;  // initStacks
+  wire n844 = n840 ? n843 : n771;  // initStacks
+  wire n845 = n844 ? n800 : n771;  // initStacks
+  wire n846 = n844 ? n819 : n771;  // initStacks
+  wire n847 = n844 ? n827 : n771;  // initStacks
+  wire n848 = n844 ? n836 : n771;  // initStacks
+  wire n849 = 1'h0;  // putSchedReq
+  wire n850 = 1'h1;  // putSchedReq
+  wire [105:0] n851 = putSchedReq_arg;  // putSchedReq q
+  wire n852 = putSchedReq_req;  // putSchedReq
+  wire n854 = c_stackInit_read_ret;  // putSchedReq si
+  wire n855 = c_stackInit_read_rdy;  // putSchedReq
+  wire n857 = c_tmcReqs_notFull_ret;  // putSchedReq r0
+  wire n858 = c_tmcReqs_notFull_rdy;  // putSchedReq
+  wire n860 = c_wspawnReqs_notFull_ret;  // putSchedReq r1
+  wire n861 = c_wspawnReqs_notFull_rdy;  // putSchedReq
+  wire n863 = c_splitReqs_notFull_ret;  // putSchedReq r2
+  wire n864 = c_splitReqs_notFull_rdy;  // putSchedReq
+  wire n866 = c_joinReqs_notFull_ret;  // putSchedReq r3
+  wire n867 = c_joinReqs_notFull_rdy;  // putSchedReq
+  wire n869 = c_barReqs_notFull_ret;  // putSchedReq r4
+  wire n870 = c_barReqs_notFull_rdy;  // putSchedReq
+  wire n871 = n854 & n857;  // putSchedReq
+  wire n872 = n860 & n863;  // putSchedReq
+  wire n873 = n871 & n872;  // putSchedReq
+  wire n874 = n866 & n869;  // putSchedReq
+  wire n875 = n873 & n874;  // putSchedReq
+  wire n876 = n852 ? n875 : n849;  // putSchedReq
+  wire n877 = ~n875;  // putSchedReq
+  wire n878 = n852 ? n877 : n849;  // putSchedReq
+  wire n882 = n875 ? n850 : n849;  // putSchedReq
+  wire [38:0] n883 = n851[38:0];  // putSchedReq warp
+  wire [2:0] n884 = n851[41:39];  // putSchedReq f
+  wire [31:0] n885 = n851[73:42];  // putSchedReq v1
+  wire [31:0] n886 = n851[105:74];  // putSchedReq v2
+  wire [2:0] n887 = n883[6:4];  // putSchedReq wid
+  wire [31:0] n888 = n883[38:7];  // putSchedReq pc
+  wire [2:0] n889 = n886[2:0];  // putSchedReq top
+  wire [2:0] n890 = 3'h0;  // putSchedReq
+  wire n891 = n884 == n890;  // putSchedReq isTmc
+  wire [2:0] n892 = 3'h3;  // putSchedReq
+  wire n893 = n884 == n892;  // putSchedReq isJoin
+  wire [3:0] n894 = n883[3:0];  // putSchedReq
+  wire [3:0] n895 = n885[3:0];  // putSchedReq
+  wire [3:0] n896 = n894 & n895;  // putSchedReq pm
+  wire [74:0] n897 = 75'h0;  // putSchedReq
+  wire [1:0] n898 = n889[1:0];  // putSchedReq
+  wire [4:0] n899 = {n887, n898};  // putSchedReq
+  wire [79:0] n900 = {n897, n899};  // putSchedReq
+  wire [80:0] n901 = {n900, n893};  // putSchedReq
+  wire n902 = 1'h0;  // putSchedReq
+  wire [81:0] n903 = {n901, n902};  // putSchedReq fields
+  wire [81:0] n905 = n903;  // putSchedReq
+  wire [81:0] n906 = n905;  // putSchedReq
+  wire [81:0] n908 = n906;  // putSchedReq
+  wire n909 = n852 ? n855 : n849;  // putSchedReq
+  wire n910 = n858 ? n861 : n849;  // putSchedReq
+  wire n911 = n909 ? n910 : n849;  // putSchedReq
+  wire n912 = n864 ? n867 : n849;  // putSchedReq
+  wire n913 = n870 ? n882 : n849;  // putSchedReq
+  wire n914 = n912 ? n913 : n849;  // putSchedReq
+  wire n915 = n911 ? n914 : n849;  // putSchedReq
+  wire n917 = c_stacks_putA_rdy;  // putSchedReq
+  wire [2:0] n918 = 3'h5;  // putSchedReq
+  wire n919 = n884 == n918;  // putSchedReq
+  wire n920 = n891 | n919;  // putSchedReq
+  wire n921 = n852 ? n920 : n849;  // putSchedReq
+  wire n922 = ~n920;  // putSchedReq
+  wire n923 = n852 ? n922 : n849;  // putSchedReq
+  wire [34:0] n924 = {n888, n887};  // putSchedReq
+  wire n925 = n921 ? n891 : n849;  // putSchedReq
+  wire n926 = ~n891;  // putSchedReq
+  wire n927 = n921 ? n926 : n849;  // putSchedReq
+  wire [3:0] n928 = n885[3:0];  // putSchedReq
+  wire [3:0] n929 = 4'h0;  // putSchedReq
+  wire n930 = n896 == n929;  // putSchedReq
+  wire n931 = n927 ? n930 : n849;  // putSchedReq
+  wire n932 = ~n930;  // putSchedReq
+  wire n933 = n927 ? n932 : n849;  // putSchedReq
+  wire [3:0] n934 = n886[3:0];  // putSchedReq
+  wire [3:0] n935 = n930 ? n934 : n896;  // putSchedReq
+  wire [3:0] n936 = n891 ? n928 : n935;  // putSchedReq
+  wire [38:0] n937 = {n924, n936};  // putSchedReq fields
+  wire [38:0] n939 = n937;  // putSchedReq
+  wire [38:0] n940 = n939;  // putSchedReq
+  wire [38:0] n942 = n940;  // putSchedReq
+  wire n943 = n852 ? n855 : n849;  // putSchedReq
+  wire n944 = n861 ? n864 : n849;  // putSchedReq
+  wire n945 = n858 ? n944 : n849;  // putSchedReq
+  wire n946 = n943 ? n945 : n849;  // putSchedReq
+  wire n947 = n867 ? n870 : n849;  // putSchedReq
+  wire n948 = n917 ? n920 : n849;  // putSchedReq
+  wire n949 = n882 ? n948 : n849;  // putSchedReq
+  wire n950 = n947 ? n949 : n849;  // putSchedReq
+  wire n951 = n946 ? n950 : n849;  // putSchedReq
+  wire n953 = c_tmcReqs_enq_rdy;  // putSchedReq
+  wire n956 = n920 ? n953 : n850;  // putSchedReq
+  wire [2:0] n957 = 3'h1;  // putSchedReq
+  wire n958 = n884 == n957;  // putSchedReq
+  wire n959 = n852 ? n958 : n849;  // putSchedReq
+  wire n960 = ~n958;  // putSchedReq
+  wire n961 = n852 ? n960 : n849;  // putSchedReq
+  wire [3:0] n962 = n885[3:0];  // putSchedReq
+  wire [35:0] n963 = {n962, n886};  // putSchedReq fields
+  wire [35:0] n965 = n963;  // putSchedReq
+  wire [35:0] n966 = n965;  // putSchedReq
+  wire [35:0] n968 = n966;  // putSchedReq
+  wire [67:0] n969 = {n968, n888};  // putSchedReq fields
+  wire [67:0] n971 = n969;  // putSchedReq
+  wire [67:0] n972 = n971;  // putSchedReq
+  wire [67:0] n974 = n972;  // putSchedReq
+  wire n975 = n852 ? n855 : n849;  // putSchedReq
+  wire n976 = n861 ? n864 : n849;  // putSchedReq
+  wire n977 = n858 ? n976 : n849;  // putSchedReq
+  wire n978 = n975 ? n977 : n849;  // putSchedReq
+  wire n979 = n870 ? n882 : n849;  // putSchedReq
+  wire n980 = n867 ? n979 : n849;  // putSchedReq
+  wire n981 = n956 ? n958 : n849;  // putSchedReq
+  wire n982 = n917 ? n981 : n849;  // putSchedReq
+  wire n983 = n980 ? n982 : n849;  // putSchedReq
+  wire n984 = n978 ? n983 : n849;  // putSchedReq
+  wire n986 = c_wspawnReqs_enq_rdy;  // putSchedReq
+  wire n989 = n958 ? n986 : n850;  // putSchedReq
+  wire [2:0] n990 = 3'h2;  // putSchedReq
+  wire n991 = n884 == n990;  // putSchedReq
+  wire n992 = n852 ? n991 : n849;  // putSchedReq
+  wire n993 = ~n991;  // putSchedReq
+  wire n994 = n852 ? n993 : n849;  // putSchedReq
+  wire n995 = n885[0];  // putSchedReq
+  wire [31:0] n996 = 32'h1;  // putSchedReq
+  wire [31:0] n997 = ~n996;  // putSchedReq
+  wire [31:0] n998 = n885 & n997;  // putSchedReq
+  wire [32:0] n999 = {n995, n998};  // putSchedReq
+  wire [2:0] n1000 = n886[2:0];  // putSchedReq
+  wire [35:0] n1001 = {n999, n1000};  // putSchedReq
+  wire [38:0] n1002 = n851[38:0];  // putSchedReq
+  wire [74:0] n1003 = {n1001, n1002};  // putSchedReq fields
+  wire [74:0] n1005 = n1003;  // putSchedReq
+  wire [74:0] n1006 = n1005;  // putSchedReq
+  wire [74:0] n1008 = n1006;  // putSchedReq
+  wire n1009 = n855 ? n858 : n849;  // putSchedReq
+  wire n1010 = n852 ? n1009 : n849;  // putSchedReq
+  wire n1011 = n864 ? n867 : n849;  // putSchedReq
+  wire n1012 = n861 ? n1011 : n849;  // putSchedReq
+  wire n1013 = n1010 ? n1012 : n849;  // putSchedReq
+  wire n1014 = n882 ? n917 : n849;  // putSchedReq
+  wire n1015 = n870 ? n1014 : n849;  // putSchedReq
+  wire n1016 = n989 ? n991 : n849;  // putSchedReq
+  wire n1017 = n956 ? n1016 : n849;  // putSchedReq
+  wire n1018 = n1015 ? n1017 : n849;  // putSchedReq
+  wire n1019 = n1013 ? n1018 : n849;  // putSchedReq
+  wire n1021 = c_splitReqs_enq_rdy;  // putSchedReq
+  wire n1024 = n991 ? n1021 : n850;  // putSchedReq
+  wire n1025 = n852 ? n893 : n849;  // putSchedReq
+  wire n1026 = ~n893;  // putSchedReq
+  wire n1027 = n852 ? n1026 : n849;  // putSchedReq
+  wire [2:0] n1028 = n886[2:0];  // putSchedReq
+  wire [34:0] n1029 = {n885, n1028};  // putSchedReq
+  wire [38:0] n1030 = n851[38:0];  // putSchedReq
+  wire [73:0] n1031 = {n1029, n1030};  // putSchedReq fields
+  wire [73:0] n1033 = n1031;  // putSchedReq
+  wire [73:0] n1034 = n1033;  // putSchedReq
+  wire [73:0] n1036 = n1034;  // putSchedReq
+  wire n1037 = n855 ? n858 : n849;  // putSchedReq
+  wire n1038 = n852 ? n1037 : n849;  // putSchedReq
+  wire n1039 = n864 ? n867 : n849;  // putSchedReq
+  wire n1040 = n861 ? n1039 : n849;  // putSchedReq
+  wire n1041 = n1038 ? n1040 : n849;  // putSchedReq
+  wire n1042 = n882 ? n917 : n849;  // putSchedReq
+  wire n1043 = n870 ? n1042 : n849;  // putSchedReq
+  wire n1044 = n956 ? n989 : n849;  // putSchedReq
+  wire n1045 = n1024 ? n893 : n849;  // putSchedReq
+  wire n1046 = n1044 ? n1045 : n849;  // putSchedReq
+  wire n1047 = n1043 ? n1046 : n849;  // putSchedReq
+  wire n1048 = n1041 ? n1047 : n849;  // putSchedReq
+  wire n1050 = c_joinReqs_enq_rdy;  // putSchedReq
+  wire n1053 = n893 ? n1050 : n850;  // putSchedReq
+  wire [2:0] n1054 = 3'h4;  // putSchedReq
+  wire n1055 = n884 == n1054;  // putSchedReq
+  wire n1056 = n852 ? n1055 : n849;  // putSchedReq
+  wire n1057 = ~n1055;  // putSchedReq
+  wire n1058 = n852 ? n1057 : n849;  // putSchedReq
+  wire [3:0] n1059 = n886[3:0];  // putSchedReq
+  wire [1:0] n1060 = n885[1:0];  // putSchedReq
+  wire [5:0] n1061 = {n1059, n1060};  // putSchedReq
+  wire [38:0] n1062 = n851[38:0];  // putSchedReq
+  wire [44:0] n1063 = {n1061, n1062};  // putSchedReq fields
+  wire [44:0] n1065 = n1063;  // putSchedReq
+  wire [44:0] n1066 = n1065;  // putSchedReq
+  wire [44:0] n1068 = n1066;  // putSchedReq
+  wire n1069 = n855 ? n858 : n849;  // putSchedReq
+  wire n1070 = n852 ? n1069 : n849;  // putSchedReq
+  wire n1071 = n861 ? n864 : n849;  // putSchedReq
+  wire n1072 = n867 ? n870 : n849;  // putSchedReq
+  wire n1073 = n1071 ? n1072 : n849;  // putSchedReq
+  wire n1074 = n1070 ? n1073 : n849;  // putSchedReq
+  wire n1075 = n917 ? n956 : n849;  // putSchedReq
+  wire n1076 = n882 ? n1075 : n849;  // putSchedReq
+  wire n1077 = n989 ? n1024 : n849;  // putSchedReq
+  wire n1078 = n1053 ? n1055 : n849;  // putSchedReq
+  wire n1079 = n1077 ? n1078 : n849;  // putSchedReq
+  wire n1080 = n1076 ? n1079 : n849;  // putSchedReq
+  wire n1081 = n1074 ? n1080 : n849;  // putSchedReq
+  wire n1083 = c_barReqs_enq_rdy;  // putSchedReq
+  wire n1086 = n1055 ? n1083 : n850;  // putSchedReq
+  wire n1087 = n858 ? n861 : n849;  // putSchedReq
+  wire n1088 = n855 ? n1087 : n849;  // putSchedReq
+  wire n1089 = n867 ? n870 : n849;  // putSchedReq
+  wire n1090 = n864 ? n1089 : n849;  // putSchedReq
+  wire n1091 = n1088 ? n1090 : n849;  // putSchedReq
+  wire n1092 = n917 ? n956 : n849;  // putSchedReq
+  wire n1093 = n882 ? n1092 : n849;  // putSchedReq
+  wire n1094 = n989 ? n1024 : n849;  // putSchedReq
+  wire n1095 = n1053 ? n1086 : n849;  // putSchedReq
+  wire n1096 = n1094 ? n1095 : n849;  // putSchedReq
+  wire n1097 = n1093 ? n1096 : n849;  // putSchedReq
+  wire n1098 = n1091 ? n1097 : n849;  // putSchedReq
+  wire n1099 = putSchedReq_en;  // putSchedReq
+  wire n1100 = n1099 ? n915 : n849;  // putSchedReq
+  wire n1101 = n1099 ? n951 : n849;  // putSchedReq
+  wire n1102 = n1099 ? n984 : n849;  // putSchedReq
+  wire n1103 = n1099 ? n1019 : n849;  // putSchedReq
+  wire n1104 = n1099 ? n1048 : n849;  // putSchedReq
+  wire n1105 = n1099 ? n1081 : n849;  // putSchedReq
+  wire n1106 = 1'h0;  // getDone
+  wire n1107 = 1'h1;  // getDone
+  wire n1109 = getDone_req;  // getDone
+  wire n1112 = c_done_deq_rdy;  // getDone
+  wire n1113 = getDone_en;  // getDone
+  wire n1114 = n1113 ? n1109 : n1106;  // getDone
+  wire n1115 = 1'h0;  // getSchedResp
+  wire n1116 = 1'h1;  // getSchedResp
+  wire n1118 = getSchedResp_req;  // getSchedResp
+  wire [72:0] n1120 = c_resps_first_ret;  // getSchedResp r
+  wire n1121 = c_resps_first_rdy;  // getSchedResp
+  wire n1124 = c_resps_deq_rdy;  // getSchedResp
+  wire [71:0] n1125 = n1120[72:1];  // getSchedResp
+  wire n1126 = n1121 ? n1124 : n1115;  // getSchedResp
+  wire n1127 = getSchedResp_en;  // getSchedResp
+  wire n1128 = n1127 ? n1118 : n1115;  // getSchedResp
+  wire n1129 = 1'h0;  // doBar
+  wire n1130 = 1'h1;  // doBar
+  wire [2:0] n1132 = c_barDone_read_ret;  // doBar bd
+  wire n1133 = c_barDone_read_rdy;  // doBar
+  wire n1134 = n1132[2];  // doBar
+  wire n1135 = ~n1134;  // doBar
+  wire n1136 = ~n1135;  // doBar
+  wire n1140 = n1135 ? n1130 : n1129;  // doBar
+  wire [44:0] n1142 = c_barReqs_first_ret;  // doBar br
+  wire n1143 = c_barReqs_first_rdy;  // doBar
+  wire [38:0] n1144 = n1142[38:0];  // doBar warp
+  wire [1:0] n1145 = n1142[40:39];  // doBar b
+  wire [2:0] n1146 = n1144[6:4];  // doBar wid
+  wire [38:0] n1147 = n1142[38:0];  // doBar
+  wire [4:0] n1148 = {n1145, n1146};  // doBar
+  wire [43:0] n1149 = {n1147, n1148};  // doBar
+  wire n1150 = 1'h0;  // doBar
+  wire [44:0] n1151 = {n1149, n1150};  // doBar
+  wire n1152 = 1'h1;  // doBar
+  wire [45:0] n1153 = {n1151, n1152};  // doBar fields
+  wire [45:0] n1155 = n1153;  // doBar
+  wire [45:0] n1156 = n1155;  // doBar
+  wire [45:0] n1158 = n1156;  // doBar
+  wire n1159 = n1140 ? n1143 : n1129;  // doBar
+  wire n1160 = n1133 ? n1159 : n1129;  // doBar
+  wire n1162 = c_bars_put_rdy;  // doBar
+  wire n1163 = n1133 ? n1140 : n1129;  // doBar
+  wire n1164 = n1143 ? n1162 : n1129;  // doBar
+  wire n1165 = n1163 ? n1164 : n1129;  // doBar
+  wire [2:0] n1166 = c_barCount_read_ret;  // doBar c
+  wire n1167 = c_barCount_read_rdy;  // doBar
+  wire [2:0] n1168 = 3'h1;  // doBar
+  wire n1169 = n1166 == n1168;  // doBar
+  wire [2:0] n1170 = {n1169, n1145};  // doBar fields
+  wire [2:0] n1172 = n1170;  // doBar
+  wire [2:0] n1173 = n1172;  // doBar
+  wire [2:0] n1175 = n1173;  // doBar
+  wire n1176 = n1133 ? n1140 : n1129;  // doBar
+  wire n1177 = n1162 ? n1167 : n1129;  // doBar
+  wire n1178 = n1143 ? n1177 : n1129;  // doBar
+  wire n1179 = n1176 ? n1178 : n1129;  // doBar
+  wire n1181 = c_barDone_write_rdy;  // doBar
+  wire n1182 = n1140 ? n1143 : n1129;  // doBar
+  wire n1183 = n1133 ? n1182 : n1129;  // doBar
+  wire n1184 = n1167 ? n1181 : n1129;  // doBar
+  wire n1185 = n1162 ? n1184 : n1129;  // doBar
+  wire n1186 = n1183 ? n1185 : n1129;  // doBar
+  wire [7:0] n1187 = c_barAlloc_read_ret;  // doBar ba
+  wire n1188 = c_barAlloc_read_rdy;  // doBar
+  wire [7:0] n1189 = 8'h1;  // doBar
+  wire [7:0] n1190 = n1189 << n1146;  // doBar
+  wire [7:0] n1191 = n1187 | n1190;  // doBar
+  wire [9:0] n1192 = {n1191, n1145};  // doBar fields
+  wire [9:0] n1194 = n1192;  // doBar
+  wire [9:0] n1195 = n1194;  // doBar
+  wire [9:0] n1197 = n1195;  // doBar
+  wire n1198 = n1140 ? n1143 : n1129;  // doBar
+  wire n1199 = n1133 ? n1198 : n1129;  // doBar
+  wire n1200 = n1162 ? n1167 : n1129;  // doBar
+  wire n1201 = n1181 ? n1188 : n1129;  // doBar
+  wire n1202 = n1200 ? n1201 : n1129;  // doBar
+  wire n1203 = n1199 ? n1202 : n1129;  // doBar
+  wire n1205 = c_barAlloc_write_rdy;  // doBar
+  wire [2:0] n1206 = 3'h0;  // doBar
+  wire n1207 = n1166 == n1206;  // doBar
+  wire n1208 = ~n1207;  // doBar
+  wire [3:0] n1209 = n1142[44:41];  // doBar
+  wire [2:0] n1210 = n1209[2:0];  // doBar
+  wire [2:0] n1211 = n1207 ? n1210 : n1166;  // doBar
+  wire [2:0] n1212 = 3'h1;  // doBar
+  wire [2:0] n1213 = n1211 - n1212;  // doBar
+  wire [4:0] n1214 = {n1213, n1145};  // doBar fields
+  wire [4:0] n1216 = n1214;  // doBar
+  wire [4:0] n1217 = n1216;  // doBar
+  wire [4:0] n1219 = n1217;  // doBar
+  wire n1220 = n1133 ? n1140 : n1129;  // doBar
+  wire n1221 = n1143 ? n1162 : n1129;  // doBar
+  wire n1222 = n1220 ? n1221 : n1129;  // doBar
+  wire n1223 = n1167 ? n1181 : n1129;  // doBar
+  wire n1224 = n1188 ? n1205 : n1129;  // doBar
+  wire n1225 = n1223 ? n1224 : n1129;  // doBar
+  wire n1226 = n1222 ? n1225 : n1129;  // doBar
+  wire n1228 = c_barCount_write_rdy;  // doBar
+  wire n1230 = n1133 ? n1140 : n1129;  // doBar
+  wire n1231 = n1143 ? n1162 : n1129;  // doBar
+  wire n1232 = n1230 ? n1231 : n1129;  // doBar
+  wire n1233 = n1167 ? n1181 : n1129;  // doBar
+  wire n1234 = n1205 ? n1228 : n1129;  // doBar
+  wire n1235 = n1188 ? n1234 : n1129;  // doBar
+  wire n1236 = n1233 ? n1235 : n1129;  // doBar
+  wire n1237 = n1232 ? n1236 : n1129;  // doBar
+  wire n1239 = c_barReqs_deq_rdy;  // doBar
+  wire n1240 = n1133 ? n1140 : n1129;  // doBar
+  wire n1241 = n1162 ? n1167 : n1129;  // doBar
+  wire n1242 = n1143 ? n1241 : n1129;  // doBar
+  wire n1243 = n1240 ? n1242 : n1129;  // doBar
+  wire n1244 = n1181 ? n1188 : n1129;  // doBar
+  wire n1245 = n1228 ? n1239 : n1129;  // doBar
+  wire n1246 = n1205 ? n1245 : n1129;  // doBar
+  wire n1247 = n1244 ? n1246 : n1129;  // doBar
+  wire n1248 = n1243 ? n1247 : n1129;  // doBar
+  wire n1249 = n1248 ? n1160 : n1129;  // doBar
+  wire n1250 = n1248 ? n1179 : n1129;  // doBar
+  wire n1251 = n1248 ? n1203 : n1129;  // doBar
+  wire n1252 = n1248 ? n1226 : n1129;  // doBar
+  wire n1253 = n1248 ? n1237 : n1129;  // doBar
+  wire n1254 = 1'h0;  // processBar
+  wire n1255 = 1'h1;  // processBar
+  wire [2:0] n1257 = c_barDone_read_ret;  // processBar bd
+  wire n1258 = c_barDone_read_rdy;  // processBar
+  wire n1259 = n1257[2];  // processBar
+  wire n1260 = ~n1259;  // processBar
+  wire n1264 = n1259 ? n1255 : n1254;  // processBar
+  wire [1:0] n1265 = n1257[1:0];  // processBar b
+  wire n1266 = n1258 ? n1264 : n1254;  // processBar
+  wire [7:0] n1267 = c_barAlloc_read_ret;  // processBar ba
+  wire n1268 = c_barAlloc_read_rdy;  // processBar
+  wire n1269 = n1267[0];  // processBar
+  wire n1270 = ~n1269;  // processBar
+  wire [3:0] n1271 = 4'h1;  // processBar
+  wire [3:0] n1272 = 4'h0;  // processBar
+  wire [3:0] n1273 = n1269 ? n1271 : n1272;  // processBar l
+  wire n1274 = n1267[1];  // processBar
+  wire n1275 = ~n1274;  // processBar
+  wire [3:0] n1276 = 4'h3;  // processBar
+  wire [3:0] n1277 = 4'h0;  // processBar
+  wire [3:0] n1278 = n1274 ? n1276 : n1277;  // processBar r
+  wire n1279 = n1273[0];  // processBar
   wire n1280 = ~n1279;  // processBar
-  wire [3:0] n1281 = n1279 ? n1265 : n1278;  // processBar l
-  wire n1282 = n1251[4];  // processBar
+  wire [3:0] n1281 = n1279 ? n1273 : n1278;  // processBar l
+  wire n1282 = n1267[2];  // processBar
   wire n1283 = ~n1282;  // processBar
-  wire [3:0] n1284 = 4'h9;  // processBar
+  wire [3:0] n1284 = 4'h5;  // processBar
   wire [3:0] n1285 = 4'h0;  // processBar
   wire [3:0] n1286 = n1282 ? n1284 : n1285;  // processBar l
-  wire n1287 = n1251[5];  // processBar
+  wire n1287 = n1267[3];  // processBar
   wire n1288 = ~n1287;  // processBar
-  wire [3:0] n1289 = 4'hb;  // processBar
+  wire [3:0] n1289 = 4'h7;  // processBar
   wire [3:0] n1290 = 4'h0;  // processBar
   wire [3:0] n1291 = n1287 ? n1289 : n1290;  // processBar r
   wire n1292 = n1286[0];  // processBar
   wire n1293 = ~n1292;  // processBar
-  wire [3:0] n1294 = n1292 ? n1286 : n1291;  // processBar l
-  wire n1295 = n1251[6];  // processBar
+  wire [3:0] n1294 = n1292 ? n1286 : n1291;  // processBar r
+  wire n1295 = n1281[0];  // processBar
   wire n1296 = ~n1295;  // processBar
-  wire [3:0] n1297 = 4'hd;  // processBar
-  wire [3:0] n1298 = 4'h0;  // processBar
-  wire [3:0] n1299 = n1295 ? n1297 : n1298;  // processBar l
-  wire n1300 = n1251[7];  // processBar
-  wire n1301 = ~n1300;  // processBar
-  wire [3:0] n1302 = 4'hf;  // processBar
-  wire [3:0] n1303 = 4'h0;  // processBar
-  wire [3:0] n1304 = n1300 ? n1302 : n1303;  // processBar r
-  wire n1305 = n1299[0];  // processBar
-  wire n1306 = ~n1305;  // processBar
-  wire [3:0] n1307 = n1305 ? n1299 : n1304;  // processBar r
-  wire n1308 = n1294[0];  // processBar
+  wire [3:0] n1297 = n1295 ? n1281 : n1294;  // processBar l
+  wire n1298 = n1267[4];  // processBar
+  wire n1299 = ~n1298;  // processBar
+  wire [3:0] n1300 = 4'h9;  // processBar
+  wire [3:0] n1301 = 4'h0;  // processBar
+  wire [3:0] n1302 = n1298 ? n1300 : n1301;  // processBar l
+  wire n1303 = n1267[5];  // processBar
+  wire n1304 = ~n1303;  // processBar
+  wire [3:0] n1305 = 4'hb;  // processBar
+  wire [3:0] n1306 = 4'h0;  // processBar
+  wire [3:0] n1307 = n1303 ? n1305 : n1306;  // processBar r
+  wire n1308 = n1302[0];  // processBar
   wire n1309 = ~n1308;  // processBar
-  wire [3:0] n1310 = n1308 ? n1294 : n1307;  // processBar r
-  wire n1311 = n1281[0];  // processBar
+  wire [3:0] n1310 = n1308 ? n1302 : n1307;  // processBar l
+  wire n1311 = n1267[6];  // processBar
   wire n1312 = ~n1311;  // processBar
-  wire [3:0] n1313 = n1311 ? n1281 : n1310;  // processBar m
-  wire n1314 = n1313[0];  // processBar
-  wire n1315 = ~n1314;  // processBar
-  wire [2:0] n1316 = n1313[3:1];  // processBar wid
-  wire [38:0] n1317 = 39'h0;  // processBar
-  wire [4:0] n1318 = {n1249, n1316};  // processBar
-  wire [43:0] n1319 = {n1317, n1318};  // processBar
-  wire n1320 = 1'h0;  // processBar
-  wire [44:0] n1321 = {n1319, n1320};  // processBar
-  wire n1322 = 1'h0;  // processBar
-  wire [45:0] n1323 = {n1321, n1322};  // processBar fields
-  wire [45:0] n1325 = n1323;  // processBar
-  wire [45:0] n1326 = n1325;  // processBar
-  wire [45:0] n1328 = n1326;  // processBar
-  wire n1329 = n1242 ? n1248 : n1238;  // processBar
-  wire n1330 = n1252 ? n1314 : n1238;  // processBar
-  wire n1331 = n1329 ? n1330 : n1238;  // processBar
-  wire n1333 = c_bars_put_rdy;  // processBar
-  wire [7:0] n1334 = 8'h1;  // processBar
-  wire [7:0] n1335 = n1334 << n1316;  // processBar
-  wire [7:0] n1336 = ~n1335;  // processBar
-  wire [7:0] n1337 = n1251 & n1336;  // processBar
-  wire [9:0] n1338 = {n1337, n1249};  // processBar fields
-  wire [9:0] n1340 = n1338;  // processBar
-  wire [9:0] n1341 = n1340;  // processBar
-  wire [9:0] n1343 = n1341;  // processBar
-  wire n1344 = n1242 ? n1248 : n1238;  // processBar
-  wire n1345 = n1314 ? n1333 : n1238;  // processBar
-  wire n1346 = n1252 ? n1345 : n1238;  // processBar
-  wire n1347 = n1344 ? n1346 : n1238;  // processBar
-  wire n1349 = c_barAlloc_write_rdy;  // processBar
-  wire [2:0] n1350 = 3'h0;  // processBar
-  wire n1351 = n1242 ? n1248 : n1238;  // processBar
-  wire n1352 = n1252 ? n1315 : n1238;  // processBar
-  wire n1353 = n1351 ? n1352 : n1238;  // processBar
-  wire n1355 = c_barDone_write_rdy;  // processBar
-  wire n1357 = n1333 ? n1349 : n1238;  // processBar
-  wire n1358 = n1314 ? n1357 : n1355;  // processBar
-  wire n1359 = n1242 ? n1248 : n1238;  // processBar
-  wire n1360 = n1252 ? n1358 : n1238;  // processBar
-  wire n1361 = n1359 ? n1360 : n1238;  // processBar
-  wire n1362 = n1361 ? n1331 : n1238;  // processBar
-  wire n1363 = n1361 ? n1347 : n1238;  // processBar
-  wire n1364 = n1361 ? n1353 : n1238;  // processBar
-  wire n1365 = 1'h0;  // finishBar
-  wire n1366 = 1'h1;  // finishBar
-  wire [38:0] n1368 = c_bars_get_ret;  // finishBar warp
-  wire n1369 = c_bars_get_rdy;  // finishBar
-  wire [31:0] n1370 = 32'h0;  // finishBar
-  wire n1371 = 1'h0;  // finishBar
-  wire [32:0] n1372 = {n1370, n1371};  // finishBar
-  wire [71:0] n1373 = {n1372, n1368};  // finishBar fields
-  wire [71:0] n1375 = n1373;  // finishBar
-  wire [71:0] n1376 = n1375;  // finishBar
-  wire [71:0] n1378 = n1376;  // finishBar
-  wire n1380 = c_resps_put3_rdy;  // finishBar
-  wire n1381 = n1369 ? n1380 : n1365;  // finishBar
-  wire n1382 = 1'h1;  // doTmc
-  wire n1383 = n61 ? n1382 : n238;  // doTmc
-  wire n1385 = n1 ? n1382 : n1383;  // doTmc
-  wire n1387 = 1'h1;  // doTmc
-  wire n1388 = n212 ? n1387 : n317;  // doTmc
-  wire [7:0] n1389 = n212 ? n155 : n245;  // doTmc
-  wire n1390 = n58 ? n1387 : n1388;  // doTmc
-  wire [7:0] n1391 = n58 ? n29 : n1389;  // doTmc
-  wire n1392 = 1'h1;  // doTmc
-  wire n1393 = n212 ? n1392 : n317;  // doTmc
-  wire n1394 = n58 ? n1392 : n1393;  // doTmc
-  wire n1395 = 1'h1;  // doWspawn
-  wire n1396 = n61 ? n1395 : n216;  // doWspawn
-  wire n1398 = 1'h1;  // doWspawn
-  wire n1399 = n61 ? n1398 : n216;  // doWspawn
-  wire n1401 = 1'h1;  // doWspawn
-  wire n1402 = n149 ? n1401 : n277;  // doWspawn
-  wire [71:0] n1403 = n149 ? n144 : n271;  // doWspawn
-  wire n1404 = 1'h1;  // doWspawn
-  wire n1405 = n211 ? n1404 : n318;  // doWspawn
-  wire n1406 = 1'h1;  // doWspawn
-  wire n1407 = n214 ? n1406 : n320;  // doWspawn
-  wire [35:0] n1408 = n214 ? n189 : n305;  // doWspawn
-  wire n1409 = 1'h1;  // doWspawn
-  wire n1410 = n214 ? n1409 : n320;  // doWspawn
-  wire n1411 = 1'h1;  // doSplit
-  wire n1412 = n322 ? n1411 : n550;  // doSplit
-  wire n1414 = n801 ? n1411 : n881;  // doSplit
-  wire n1416 = n1412 ? n1411 : n1414;  // doSplit
-  wire n1418 = 1'h1;  // doSplit
-  wire n1419 = n322 ? n1418 : n550;  // doSplit
-  wire n1421 = 1'h1;  // doSplit
-  wire n1422 = n344 ? n1421 : n578;  // doSplit
-  wire [2:0] n1423 = n344 ? n340 : n569;  // doSplit
-  wire n1424 = 1'h1;  // doSplit
-  wire n1425 = n464 ? n1424 : n683;  // doSplit
-  wire [81:0] n1426 = n464 ? n459 : n636;  // doSplit
-  wire n1427 = n757 ? n1424 : n848;  // doSplit
-  wire [81:0] n1428 = n757 ? n636 : n845;  // doSplit
-  wire n1429 = n1425 ? n1424 : n1427;  // doSplit
-  wire [81:0] n1430 = n1425 ? n1426 : n1428;  // doSplit
-  wire n1431 = 1'h1;  // doSplit
-  wire n1432 = n544 ? n1431 : n792;  // doSplit
-  wire n1433 = n797 ? n1431 : n875;  // doSplit
-  wire n1434 = n1432 ? n1431 : n1433;  // doSplit
-  wire n1435 = 1'h1;  // doSplit
-  wire n1436 = n482 ? n1435 : n705;  // doSplit
-  wire [6:0] n1437 = n482 ? n476 : n696;  // doSplit
-  wire n1438 = 1'h1;  // doSplit
-  wire n1439 = n545 ? n1438 : n793;  // doSplit
-  wire n1440 = 1'h1;  // doSplit
-  wire n1441 = n523 ? n1440 : n717;  // doSplit
-  wire [71:0] n1442 = n523 ? n518 : n658;  // doSplit
-  wire n1443 = n507 ? n1440 : n1441;  // doSplit
-  wire [71:0] n1444 = n507 ? n500 : n1442;  // doSplit
-  wire n1445 = n746 ? n1440 : n771;  // doSplit
-  wire [71:0] n1446 = n746 ? n658 : n668;  // doSplit
-  wire n1447 = n736 ? n1440 : n1445;  // doSplit
-  wire [71:0] n1448 = n736 ? n668 : n1446;  // doSplit
-  wire n1449 = n1443 ? n1440 : n1447;  // doSplit
-  wire [71:0] n1450 = n1443 ? n1444 : n1448;  // doSplit
-  wire n1451 = 1'h1;  // doSplit
-  wire n1452 = n547 ? n1451 : n794;  // doSplit
-  wire n1453 = n546 ? n1451 : n1452;  // doSplit
-  wire n1454 = n796 ? n1451 : n798;  // doSplit
-  wire n1455 = n795 ? n1451 : n1454;  // doSplit
-  wire n1456 = n1453 ? n1451 : n1455;  // doSplit
-  wire n1457 = 1'h1;  // initStacks
-  wire n1458 = n829 ? n1457 : n990;  // initStacks
-  wire [81:0] n1459 = n829 ? n827 : n984;  // initStacks
-  wire n1460 = 1'h1;  // initStacks
-  wire n1461 = n874 ? n1460 : n1087;  // initStacks
-  wire n1462 = 1'h1;  // putSchedReq
-  wire n1463 = n914 ? n1462 : n1064;  // putSchedReq
-  wire [38:0] n1464 = n914 ? n911 : n1056;  // putSchedReq
-  wire n1465 = 1'h1;  // putSchedReq
-  wire n1466 = n1084 ? n1465 : n1090;  // putSchedReq
-  wire n1467 = 1'h1;  // doBar
-  wire n1468 = n1114 ? n1467 : n1239;  // doBar
+  wire [3:0] n1313 = 4'hd;  // processBar
+  wire [3:0] n1314 = 4'h0;  // processBar
+  wire [3:0] n1315 = n1311 ? n1313 : n1314;  // processBar l
+  wire n1316 = n1267[7];  // processBar
+  wire n1317 = ~n1316;  // processBar
+  wire [3:0] n1318 = 4'hf;  // processBar
+  wire [3:0] n1319 = 4'h0;  // processBar
+  wire [3:0] n1320 = n1316 ? n1318 : n1319;  // processBar r
+  wire n1321 = n1315[0];  // processBar
+  wire n1322 = ~n1321;  // processBar
+  wire [3:0] n1323 = n1321 ? n1315 : n1320;  // processBar r
+  wire n1324 = n1310[0];  // processBar
+  wire n1325 = ~n1324;  // processBar
+  wire [3:0] n1326 = n1324 ? n1310 : n1323;  // processBar r
+  wire n1327 = n1297[0];  // processBar
+  wire n1328 = ~n1327;  // processBar
+  wire [3:0] n1329 = n1327 ? n1297 : n1326;  // processBar m
+  wire n1330 = n1329[0];  // processBar
+  wire n1331 = ~n1330;  // processBar
+  wire [2:0] n1332 = n1329[3:1];  // processBar wid
+  wire [38:0] n1333 = 39'h0;  // processBar
+  wire [4:0] n1334 = {n1265, n1332};  // processBar
+  wire [43:0] n1335 = {n1333, n1334};  // processBar
+  wire n1336 = 1'h0;  // processBar
+  wire [44:0] n1337 = {n1335, n1336};  // processBar
+  wire n1338 = 1'h0;  // processBar
+  wire [45:0] n1339 = {n1337, n1338};  // processBar fields
+  wire [45:0] n1341 = n1339;  // processBar
+  wire [45:0] n1342 = n1341;  // processBar
+  wire [45:0] n1344 = n1342;  // processBar
+  wire n1345 = n1258 ? n1264 : n1254;  // processBar
+  wire n1346 = n1268 ? n1330 : n1254;  // processBar
+  wire n1347 = n1345 ? n1346 : n1254;  // processBar
+  wire n1349 = c_bars_put_rdy;  // processBar
+  wire [7:0] n1350 = 8'h1;  // processBar
+  wire [7:0] n1351 = n1350 << n1332;  // processBar
+  wire [7:0] n1352 = ~n1351;  // processBar
+  wire [7:0] n1353 = n1267 & n1352;  // processBar
+  wire [9:0] n1354 = {n1353, n1265};  // processBar fields
+  wire [9:0] n1356 = n1354;  // processBar
+  wire [9:0] n1357 = n1356;  // processBar
+  wire [9:0] n1359 = n1357;  // processBar
+  wire n1360 = n1258 ? n1264 : n1254;  // processBar
+  wire n1361 = n1330 ? n1349 : n1254;  // processBar
+  wire n1362 = n1268 ? n1361 : n1254;  // processBar
+  wire n1363 = n1360 ? n1362 : n1254;  // processBar
+  wire n1365 = c_barAlloc_write_rdy;  // processBar
+  wire [2:0] n1366 = 3'h0;  // processBar
+  wire n1367 = n1258 ? n1264 : n1254;  // processBar
+  wire n1368 = n1268 ? n1331 : n1254;  // processBar
+  wire n1369 = n1367 ? n1368 : n1254;  // processBar
+  wire n1371 = c_barDone_write_rdy;  // processBar
+  wire n1373 = n1349 ? n1365 : n1254;  // processBar
+  wire n1374 = n1330 ? n1373 : n1371;  // processBar
+  wire n1375 = n1258 ? n1264 : n1254;  // processBar
+  wire n1376 = n1268 ? n1374 : n1254;  // processBar
+  wire n1377 = n1375 ? n1376 : n1254;  // processBar
+  wire n1378 = n1377 ? n1347 : n1254;  // processBar
+  wire n1379 = n1377 ? n1363 : n1254;  // processBar
+  wire n1380 = n1377 ? n1369 : n1254;  // processBar
+  wire n1381 = 1'h0;  // finishBar
+  wire n1382 = 1'h1;  // finishBar
+  wire [38:0] n1384 = c_bars_get_ret;  // finishBar warp
+  wire n1385 = c_bars_get_rdy;  // finishBar
+  wire [31:0] n1386 = 32'h0;  // finishBar
+  wire n1387 = 1'h0;  // finishBar
+  wire [32:0] n1388 = {n1386, n1387};  // finishBar
+  wire [71:0] n1389 = {n1388, n1384};  // finishBar fields
+  wire [71:0] n1391 = n1389;  // finishBar
+  wire [71:0] n1392 = n1391;  // finishBar
+  wire [71:0] n1394 = n1392;  // finishBar
+  wire n1395 = 1'h1;  // finishBar
+  wire [72:0] n1396 = {n1394, n1395};  // finishBar fields
+  wire [72:0] n1398 = n1396;  // finishBar
+  wire [72:0] n1399 = n1398;  // finishBar
+  wire [72:0] n1401 = n1399;  // finishBar
+  wire n1403 = c_resps_put3_rdy;  // finishBar
+  wire n1404 = n1385 ? n1403 : n1381;  // finishBar
+  wire n1405 = 1'h1;  // doTmc
+  wire n1406 = n68 ? n1405 : n252;  // doTmc
+  wire n1408 = n1 ? n1405 : n1406;  // doTmc
+  wire n1410 = 1'h1;  // doTmc
+  wire n1411 = n226 ? n1410 : n338;  // doTmc
+  wire [7:0] n1412 = n226 ? n169 : n259;  // doTmc
+  wire n1413 = n65 ? n1410 : n1411;  // doTmc
+  wire [7:0] n1414 = n65 ? n36 : n1412;  // doTmc
+  wire n1415 = 1'h1;  // doTmc
+  wire n1416 = n226 ? n1415 : n338;  // doTmc
+  wire n1417 = n65 ? n1415 : n1416;  // doTmc
+  wire n1418 = 1'h1;  // doWspawn
+  wire n1419 = n68 ? n1418 : n230;  // doWspawn
+  wire n1421 = 1'h1;  // doWspawn
+  wire n1422 = n68 ? n1421 : n230;  // doWspawn
+  wire n1424 = 1'h1;  // doWspawn
+  wire n1425 = n163 ? n1424 : n298;  // doWspawn
+  wire [72:0] n1426 = n163 ? n158 : n292;  // doWspawn
+  wire n1427 = 1'h1;  // doWspawn
+  wire n1428 = n225 ? n1427 : n339;  // doWspawn
+  wire n1429 = 1'h1;  // doWspawn
+  wire n1430 = n228 ? n1429 : n341;  // doWspawn
+  wire [35:0] n1431 = n228 ? n203 : n326;  // doWspawn
+  wire n1432 = 1'h1;  // doWspawn
+  wire n1433 = n228 ? n1432 : n341;  // doWspawn
+  wire n1434 = 1'h1;  // doSplit
+  wire n1435 = n343 ? n1434 : n563;  // doSplit
+  wire n1437 = n772 ? n1434 : n852;  // doSplit
+  wire n1439 = n1435 ? n1434 : n1437;  // doSplit
+  wire n1441 = 1'h1;  // doSplit
+  wire n1442 = n343 ? n1441 : n563;  // doSplit
+  wire n1444 = 1'h1;  // doSplit
+  wire n1445 = n365 ? n1444 : n591;  // doSplit
+  wire [2:0] n1446 = n365 ? n361 : n582;  // doSplit
+  wire n1447 = 1'h1;  // doSplit
+  wire n1448 = n722 ? n1447 : n819;  // doSplit
+  wire [81:0] n1449 = n722 ? n691 : n816;  // doSplit
+  wire n1450 = n482 ? n1447 : n1448;  // doSplit
+  wire [81:0] n1451 = n482 ? n478 : n1449;  // doSplit
+  wire n1452 = 1'h1;  // doSplit
+  wire n1453 = n767 ? n1452 : n846;  // doSplit
+  wire n1454 = n558 ? n1452 : n1453;  // doSplit
+  wire n1455 = 1'h1;  // doSplit
+  wire n1456 = n501 ? n1455 : n732;  // doSplit
+  wire [6:0] n1457 = n501 ? n495 : n717;  // doSplit
+  wire n1458 = 1'h1;  // doSplit
+  wire n1459 = n559 ? n1458 : n768;  // doSplit
+  wire n1460 = 1'h1;  // doSplit
+  wire n1461 = n537 ? n1460 : n744;  // doSplit
+  wire [72:0] n1462 = n537 ? n531 : n709;  // doSplit
+  wire n1463 = 1'h1;  // doSplit
+  wire n1464 = n560 ? n1463 : n769;  // doSplit
+  wire n1465 = 1'h1;  // initStacks
+  wire n1466 = n800 ? n1465 : n915;  // initStacks
+  wire [81:0] n1467 = n800 ? n798 : n908;  // initStacks
+  wire n1468 = 1'h1;  // initStacks
+  wire n1469 = n845 ? n1468 : n1100;  // initStacks
   wire n1470 = 1'h1;  // doBar
-  wire n1471 = n1170 ? n1470 : n1250;  // doBar
-  wire [1:0] n1472 = n1170 ? n1129 : n1249;  // doBar
+  wire n1471 = n1130 ? n1470 : n1255;  // doBar
   wire n1473 = 1'h1;  // doBar
-  wire n1474 = n1144 ? n1473 : n1331;  // doBar
-  wire [45:0] n1475 = n1144 ? n1142 : n1328;  // doBar
+  wire n1474 = n1186 ? n1473 : n1266;  // doBar
+  wire [1:0] n1475 = n1186 ? n1145 : n1265;  // doBar
   wire n1476 = 1'h1;  // doBar
-  wire n1477 = n1233 ? n1476 : n1362;  // doBar
-  wire n1478 = 1'h1;  // doBar
-  wire n1479 = n1234 ? n1478 : n1364;  // doBar
-  wire [2:0] n1480 = n1234 ? n1159 : n1350;  // doBar
+  wire n1477 = n1160 ? n1476 : n1347;  // doBar
+  wire [45:0] n1478 = n1160 ? n1158 : n1344;  // doBar
+  wire n1479 = 1'h1;  // doBar
+  wire n1480 = n1249 ? n1479 : n1378;  // doBar
   wire n1481 = 1'h1;  // doBar
-  wire n1482 = n1234 ? n1481 : n1364;  // doBar
-  wire n1483 = 1'h1;  // doBar
-  wire n1484 = n1187 ? n1483 : n1347;  // doBar
-  wire [9:0] n1485 = n1187 ? n1181 : n1343;  // doBar
+  wire n1482 = n1250 ? n1481 : n1380;  // doBar
+  wire [2:0] n1483 = n1250 ? n1175 : n1366;  // doBar
+  wire n1484 = 1'h1;  // doBar
+  wire n1485 = n1250 ? n1484 : n1380;  // doBar
   wire n1486 = 1'h1;  // doBar
-  wire n1487 = n1235 ? n1486 : n1363;  // doBar
+  wire n1487 = n1203 ? n1486 : n1363;  // doBar
+  wire [9:0] n1488 = n1203 ? n1197 : n1359;  // doBar
+  wire n1489 = 1'h1;  // doBar
+  wire n1490 = n1251 ? n1489 : n1379;  // doBar
   // The inputs of the children.
-  wire c_widAlloc_read_req = n1385;
-  wire c_widAlloc_write_req = n1390;
-  wire [7:0] c_widAlloc_write_arg = n1391;
-  wire c_widAlloc_write_en = n1394;
-  wire c_widPtr_read_req = n61;
-  wire c_widPtr_write_req = n213;
-  wire [2:0] c_widPtr_write_arg = n172;
-  wire c_widPtr_write_en = n213;
-  wire c_stacks_putA_req = n1458;
-  wire [81:0] c_stacks_putA_arg = n1459;
-  wire c_stacks_putA_en = n1461;
-  wire c_stacks_getA_req = n550;
-  wire c_stacks_getA_en = n791;
-  wire c_stacks_putB_req = n1429;
-  wire [81:0] c_stacks_putB_arg = n1430;
-  wire c_stacks_putB_en = n1434;
+  wire c_widAlloc_read_req = n1408;
+  wire c_widAlloc_write_req = n1413;
+  wire [7:0] c_widAlloc_write_arg = n1414;
+  wire c_widAlloc_write_en = n1417;
+  wire c_widPtr_read_req = n68;
+  wire c_widPtr_write_req = n227;
+  wire [2:0] c_widPtr_write_arg = n186;
+  wire c_widPtr_write_en = n227;
+  wire c_stacks_putA_req = n1466;
+  wire [81:0] c_stacks_putA_arg = n1467;
+  wire c_stacks_putA_en = n1469;
+  wire c_stacks_getA_req = n563;
+  wire c_stacks_getA_en = n766;
+  wire c_stacks_putB_req = n1450;
+  wire [81:0] c_stacks_putB_arg = n1451;
+  wire c_stacks_putB_en = n1454;
   wire c_stacks_getB_req = 1'h0;  // no drive
   wire c_stacks_getB_en = 1'h0;  // no drive
-  wire c_stackInitPtr_read_req = n801;
-  wire c_stackInitPtr_write_req = n876;
-  wire [3:0] c_stackInitPtr_write_arg = n852;
-  wire c_stackInitPtr_write_en = n876;
-  wire c_stackInit_read_req = n1416;
-  wire c_stackInit_write_req = n877;
-  wire c_stackInit_write_arg = n860;
-  wire c_stackInit_write_en = n877;
-  wire c_stackAlloc_read_req = n1422;
-  wire [2:0] c_stackAlloc_read_arg = n1423;
-  wire c_stackAlloc_write_req = n1436;
-  wire [6:0] c_stackAlloc_write_arg = n1437;
-  wire c_stackAlloc_write_en = n1439;
-  wire c_bars_put_req = n1474;
-  wire [45:0] c_bars_put_arg = n1475;
-  wire c_bars_put_en = n1477;
-  wire c_bars_get_req = n1366;
-  wire c_bars_get_en = n1381;
-  wire c_barDone_read_req = n1468;
-  wire c_barDone_write_req = n1479;
-  wire [2:0] c_barDone_write_arg = n1480;
-  wire c_barDone_write_en = n1482;
-  wire c_barAlloc_read_req = n1471;
-  wire [1:0] c_barAlloc_read_arg = n1472;
-  wire c_barAlloc_write_req = n1484;
-  wire [9:0] c_barAlloc_write_arg = n1485;
-  wire c_barAlloc_write_en = n1487;
-  wire c_barCount_read_req = n1149;
-  wire [1:0] c_barCount_read_arg = n1129;
-  wire c_barCount_write_req = n1210;
-  wire [4:0] c_barCount_write_arg = n1203;
-  wire c_barCount_write_en = n1236;
-  wire c_tmcReqs_notFull_req = 1'h0;  // no drive
-  wire c_tmcReqs_notEmpty_req = n1396;
+  wire c_stackInitPtr_read_req = n772;
+  wire c_stackInitPtr_write_req = n847;
+  wire [3:0] c_stackInitPtr_write_arg = n823;
+  wire c_stackInitPtr_write_en = n847;
+  wire c_stackInit_read_req = n1439;
+  wire c_stackInit_write_req = n848;
+  wire c_stackInit_write_arg = n831;
+  wire c_stackInit_write_en = n848;
+  wire c_stackAlloc_read_req = n1445;
+  wire [2:0] c_stackAlloc_read_arg = n1446;
+  wire c_stackAlloc_write_req = n1456;
+  wire [6:0] c_stackAlloc_write_arg = n1457;
+  wire c_stackAlloc_write_en = n1459;
+  wire c_bars_put_req = n1477;
+  wire [45:0] c_bars_put_arg = n1478;
+  wire c_bars_put_en = n1480;
+  wire c_bars_get_req = n1382;
+  wire c_bars_get_en = n1404;
+  wire c_barDone_read_req = n1471;
+  wire c_barDone_write_req = n1482;
+  wire [2:0] c_barDone_write_arg = n1483;
+  wire c_barDone_write_en = n1485;
+  wire c_barAlloc_read_req = n1474;
+  wire [1:0] c_barAlloc_read_arg = n1475;
+  wire c_barAlloc_write_req = n1487;
+  wire [9:0] c_barAlloc_write_arg = n1488;
+  wire c_barAlloc_write_en = n1490;
+  wire c_barCount_read_req = n1165;
+  wire [1:0] c_barCount_read_arg = n1145;
+  wire c_barCount_write_req = n1226;
+  wire [4:0] c_barCount_write_arg = n1219;
+  wire c_barCount_write_en = n1252;
+  wire c_tmcReqs_notFull_req = n852;
+  wire c_tmcReqs_notEmpty_req = n1419;
   wire c_tmcReqs_first_req = n1;
-  wire c_tmcReqs_enq_req = n1463;
-  wire [38:0] c_tmcReqs_enq_arg = n1464;
-  wire c_tmcReqs_enq_en = n1466;
+  wire c_tmcReqs_enq_req = n951;
+  wire [38:0] c_tmcReqs_enq_arg = n942;
+  wire c_tmcReqs_enq_en = n1101;
   wire c_tmcReqs_deq_req = n1;
-  wire c_tmcReqs_deq_en = n56;
-  wire c_wspawnReqs_notFull_req = 1'h0;  // no drive
+  wire c_tmcReqs_deq_en = n63;
+  wire c_wspawnReqs_notFull_req = n852;
   wire c_wspawnReqs_notEmpty_req = 1'h0;  // no drive
-  wire c_wspawnReqs_first_req = n216;
-  wire c_wspawnReqs_enq_req = n938;
-  wire [67:0] c_wspawnReqs_enq_arg = n934;
-  wire c_wspawnReqs_enq_en = n1085;
-  wire c_wspawnReqs_deq_req = n287;
-  wire c_wspawnReqs_deq_en = n319;
-  wire c_curSpawn_read_req = n1399;
-  wire c_curSpawn_write_req = n1407;
-  wire [35:0] c_curSpawn_write_arg = n1408;
-  wire c_curSpawn_write_en = n1410;
-  wire c_joinReqs_notFull_req = 1'h0;  // no drive
-  wire c_joinReqs_notEmpty_req = n1419;
-  wire c_joinReqs_first_req = n550;
-  wire c_joinReqs_enq_req = n1008;
-  wire [73:0] c_joinReqs_enq_arg = n1001;
-  wire c_joinReqs_enq_en = n1088;
-  wire c_joinReqs_deq_req = n782;
-  wire c_joinReqs_deq_en = n799;
-  wire c_splitReqs_notFull_req = 1'h0;  // no drive
+  wire c_wspawnReqs_first_req = n230;
+  wire c_wspawnReqs_enq_req = n984;
+  wire [67:0] c_wspawnReqs_enq_arg = n974;
+  wire c_wspawnReqs_enq_en = n1102;
+  wire c_wspawnReqs_deq_req = n308;
+  wire c_wspawnReqs_deq_en = n340;
+  wire c_curSpawn_read_req = n1422;
+  wire c_curSpawn_write_req = n1430;
+  wire [35:0] c_curSpawn_write_arg = n1431;
+  wire c_curSpawn_write_en = n1433;
+  wire c_joinReqs_notFull_req = n852;
+  wire c_joinReqs_notEmpty_req = n1442;
+  wire c_joinReqs_first_req = n563;
+  wire c_joinReqs_enq_req = n1048;
+  wire [73:0] c_joinReqs_enq_arg = n1036;
+  wire c_joinReqs_enq_en = n1104;
+  wire c_joinReqs_deq_req = n755;
+  wire c_joinReqs_deq_en = n770;
+  wire c_splitReqs_notFull_req = n852;
   wire c_splitReqs_notEmpty_req = 1'h0;  // no drive
-  wire c_splitReqs_first_req = n322;
-  wire c_splitReqs_enq_req = n964;
-  wire [74:0] c_splitReqs_enq_arg = n959;
-  wire c_splitReqs_enq_en = n1086;
-  wire c_splitReqs_deq_req = n535;
-  wire c_splitReqs_deq_en = n548;
-  wire c_barReqs_notFull_req = 1'h0;  // no drive
+  wire c_splitReqs_first_req = n343;
+  wire c_splitReqs_enq_req = n1019;
+  wire [74:0] c_splitReqs_enq_arg = n1008;
+  wire c_splitReqs_enq_en = n1103;
+  wire c_splitReqs_deq_req = n547;
+  wire c_splitReqs_deq_en = n561;
+  wire c_barReqs_notFull_req = n852;
   wire c_barReqs_notEmpty_req = 1'h0;  // no drive
-  wire c_barReqs_first_req = n1114;
-  wire c_barReqs_enq_req = n1032;
-  wire [44:0] c_barReqs_enq_arg = n1025;
-  wire c_barReqs_enq_en = n1089;
-  wire c_barReqs_deq_req = n1221;
-  wire c_barReqs_deq_en = n1237;
+  wire c_barReqs_first_req = n1130;
+  wire c_barReqs_enq_req = n1081;
+  wire [44:0] c_barReqs_enq_arg = n1068;
+  wire c_barReqs_enq_en = n1105;
+  wire c_barReqs_deq_req = n1237;
+  wire c_barReqs_deq_en = n1253;
   wire c_done_notFull_req = 1'h0;  // no drive
   wire c_done_notEmpty_req = 1'h0;  // no drive
   wire c_done_first_req = 1'h0;  // no drive
-  wire c_done_enq_req = n45;
-  wire c_done_enq_en = n59;
-  wire c_done_deq_req = n1094;
-  wire c_done_deq_en = n1099;
-  wire c_resps_first_req = n1103;
+  wire c_done_enq_req = n52;
+  wire c_done_enq_en = n66;
+  wire c_done_deq_req = n1109;
+  wire c_done_deq_en = n1114;
+  wire c_resps_first_req = n1118;
   wire c_resps_notEmpty_req = 1'h0;  // no drive
   wire c_resps_put0_req = n16;
-  wire [71:0] c_resps_put0_arg = n26;
-  wire c_resps_put0_en = n57;
-  wire c_resps_put1_req = n1402;
-  wire [71:0] c_resps_put1_arg = n1403;
-  wire c_resps_put1_en = n1405;
-  wire c_resps_put2_req = n1449;
-  wire [71:0] c_resps_put2_arg = n1450;
-  wire c_resps_put2_en = n1456;
-  wire c_resps_put3_req = n1366;
-  wire [71:0] c_resps_put3_arg = n1378;
-  wire c_resps_put3_en = n1381;
-  wire c_resps_deq_req = n1103;
-  wire c_resps_deq_en = n1112;
+  wire [72:0] c_resps_put0_arg = n33;
+  wire c_resps_put0_en = n64;
+  wire c_resps_put1_req = n1425;
+  wire [72:0] c_resps_put1_arg = n1426;
+  wire c_resps_put1_en = n1428;
+  wire c_resps_put2_req = n1461;
+  wire [72:0] c_resps_put2_arg = n1462;
+  wire c_resps_put2_en = n1464;
+  wire c_resps_put3_req = n1382;
+  wire [72:0] c_resps_put3_arg = n1401;
+  wire c_resps_put3_en = n1404;
+  wire c_resps_deq_req = n1118;
+  wire c_resps_deq_en = n1128;
   // The children.
   LeafReg #(.W(8), .INIT(8'hff)) i_widAlloc (
     .CLK(CLK),
@@ -63346,7 +64164,7 @@ module mangrove__sched (
     .write_en(c_barCount_write_en),
     .write_rdy(c_barCount_write_rdy)
   );
-  mangrove__core__warpIn0__frontReg i_tmcReqs (
+  mangrove__sched__tmcReqs i_tmcReqs (
     .CLK(CLK),
     .RST_N(RST_N),
     .notFull_req(c_tmcReqs_notFull_req),
@@ -63417,7 +64235,7 @@ module mangrove__sched (
     .deq_en(c_joinReqs_deq_en),
     .deq_rdy(c_joinReqs_deq_rdy)
   );
-  mangrove__sched__stacks__resp i_splitReqs (
+  mangrove__sched__splitReqs i_splitReqs (
     .CLK(CLK),
     .RST_N(RST_N),
     .notFull_req(c_splitReqs_notFull_req),
@@ -63437,7 +64255,7 @@ module mangrove__sched (
     .deq_en(c_splitReqs_deq_en),
     .deq_rdy(c_splitReqs_deq_rdy)
   );
-  mangrove__core__fpus__mulAdd0__rest__rest__rest__rest__rest__rest__front i_barReqs (
+  mangrove__sched__barReqs i_barReqs (
     .CLK(CLK),
     .RST_N(RST_N),
     .notFull_req(c_barReqs_notFull_req),
@@ -63505,10 +64323,10 @@ module mangrove__sched (
     .deq_rdy(c_resps_deq_rdy)
   );
   // The outputs.
-  assign putSchedReq_rdy = n1082;
-  assign getDone_rdy = n1097;
-  assign getSchedResp_rdy = n1110;
-  assign getSchedResp_ret = n1105;
+  assign putSchedReq_rdy = n1098;
+  assign getDone_rdy = n1112;
+  assign getSchedResp_rdy = n1126;
+  assign getSchedResp_ret = n1125;
 endmodule
 
 // mangrove/csrf
@@ -90886,6 +91704,377 @@ module mangrove__router (
   assign putRawMemResp_rdy = n44;
 endmodule
 
+// mangrove/dmemBuf/data
+module mangrove__dmemBuf__data (
+  input  wire CLK,
+  input  wire RST_N,
+  input  wire read_req,
+  output wire read_rdy,
+  output wire [260:0] read_ret,
+  input  wire write_req,
+  input  wire [260:0] write_arg,
+  input  wire write_en,
+  output wire write_rdy
+);
+  // The outputs of the children.
+  wire c_0_read_rdy;
+  wire [260:0] c_0_read_ret;
+  wire c_0_write_rdy;
+  // The nodes.
+  wire n0 = 1'h0;  // read
+  wire n1 = 1'h1;  // read
+  wire n3 = read_req;  // read
+  wire [260:0] n5 = c_0_read_ret;  // read
+  wire n6 = c_0_read_rdy;  // read
+  wire n7 = 1'h0;  // write
+  wire n8 = 1'h1;  // write
+  wire [260:0] n9 = write_arg;  // write
+  wire n10 = write_req;  // write
+  wire [260:0] n12 = n9;  // write data
+  wire n14 = 1'h1;  // write
+  wire n15 = n10 ? n14 : n7;  // write
+  wire n16 = ~n14;  // write
+  wire n17 = n10 ? n16 : n7;  // write
+  wire n19 = c_0_write_rdy;  // write
+  wire n22 = n14 ? n19 : n8;  // write
+  wire n24 = write_en;  // write
+  wire n25 = n24 ? n15 : n7;  // write
+  // The inputs of the children.
+  wire c_0_read_req = n3;
+  wire c_0_write_req = n25;
+  wire [260:0] c_0_write_arg = n12;
+  wire c_0_write_en = n25;
+  // The children.
+  LeafRegU #(.W(261)) i_0 (
+    .CLK(CLK),
+    .read_req(c_0_read_req),
+    .read_rdy(c_0_read_rdy),
+    .read_ret(c_0_read_ret),
+    .write_req(c_0_write_req),
+    .write_arg(c_0_write_arg),
+    .write_en(c_0_write_en),
+    .write_rdy(c_0_write_rdy)
+  );
+  // The outputs.
+  assign read_rdy = n6;
+  assign read_ret = n5;
+  assign write_rdy = n22;
+endmodule
+
+// mangrove/dmemBuf
+module mangrove__dmemBuf (
+  input  wire CLK,
+  input  wire RST_N,
+  input  wire notFull_req,
+  output wire notFull_rdy,
+  output wire notFull_ret,
+  input  wire notEmpty_req,
+  output wire notEmpty_rdy,
+  output wire notEmpty_ret,
+  input  wire first_req,
+  output wire first_rdy,
+  output wire [260:0] first_ret,
+  input  wire enq_req,
+  input  wire [260:0] enq_arg,
+  input  wire enq_en,
+  output wire enq_rdy,
+  input  wire deq_req,
+  input  wire deq_en,
+  output wire deq_rdy
+);
+  // The outputs of the children.
+  wire c_data_read_rdy;
+  wire [260:0] c_data_read_ret;
+  wire c_data_write_rdy;
+  wire c_enqW_wget_rdy;
+  wire [261:0] c_enqW_wget_ret;
+  wire c_enqW_wset_rdy;
+  wire c_deqW_wget_rdy;
+  wire c_deqW_wget_ret;
+  wire c_deqW_wset_rdy;
+  wire c_enqP_read_rdy;
+  wire c_enqP_write_rdy;
+  wire c_deqP_read_rdy;
+  wire c_deqP_write_rdy;
+  wire c_ne_read_rdy;
+  wire c_ne_read_ret;
+  wire c_ne_write_rdy;
+  wire c_nf_read_rdy;
+  wire c_nf_read_ret;
+  wire c_nf_write_rdy;
+  // The nodes.
+  wire n0 = 1'h0;  // notFull
+  wire n1 = 1'h1;  // notFull
+  wire n3 = notFull_req;  // notFull
+  wire n5 = c_nf_read_ret;  // notFull
+  wire n6 = c_nf_read_rdy;  // notFull
+  wire n7 = 1'h0;  // enq
+  wire n8 = 1'h1;  // enq
+  wire [260:0] n9 = enq_arg;  // enq
+  wire n10 = enq_req;  // enq
+  wire n12 = c_nf_read_ret;  // enq
+  wire n13 = c_nf_read_rdy;  // enq
+  wire n14 = 1'h1;  // enq
+  wire n15 = n12 == n14;  // enq
+  wire n16 = n10 ? n15 : n7;  // enq
+  wire n17 = ~n15;  // enq
+  wire n18 = n10 ? n17 : n7;  // enq
+  wire n22 = n15 ? n8 : n7;  // enq
+  wire n24 = c_enqW_wset_rdy;  // enq
+  wire n25 = n22 ? n24 : n7;  // enq
+  wire n26 = n13 ? n25 : n7;  // enq
+  wire n27 = enq_en;  // enq
+  wire n28 = n27 ? n10 : n7;  // enq
+  wire n29 = 1'h0;  // notEmpty
+  wire n30 = 1'h1;  // notEmpty
+  wire n32 = notEmpty_req;  // notEmpty
+  wire [261:0] n34 = c_enqW_wget_ret;  // notEmpty
+  wire n35 = c_enqW_wget_rdy;  // notEmpty
+  wire n36 = n34[0];  // notEmpty
+  wire n38 = c_ne_read_ret;  // notEmpty
+  wire n39 = c_ne_read_rdy;  // notEmpty
+  wire n40 = n36 | n38;  // notEmpty
+  wire n41 = n35 ? n39 : n29;  // notEmpty
+  wire n42 = 1'h0;  // first
+  wire n43 = 1'h1;  // first
+  wire n45 = first_req;  // first
+  wire [261:0] n47 = c_enqW_wget_ret;  // first
+  wire n48 = c_enqW_wget_rdy;  // first
+  wire n49 = n47[0];  // first
+  wire n51 = c_ne_read_ret;  // first
+  wire n52 = c_ne_read_rdy;  // first
+  wire n53 = n49 | n51;  // first
+  wire n54 = n45 ? n53 : n42;  // first
+  wire n55 = ~n53;  // first
+  wire n56 = n45 ? n55 : n42;  // first
+  wire n60 = n53 ? n43 : n42;  // first
+  wire [261:0] n62 = c_enqW_wget_ret;  // first we
+  wire n63 = c_enqW_wget_rdy;  // first
+  wire n65 = c_ne_read_ret;  // first
+  wire n66 = c_ne_read_rdy;  // first
+  wire n67 = 1'h1;  // first
+  wire n68 = n65 == n67;  // first
+  wire n69 = n45 ? n68 : n42;  // first
+  wire n70 = ~n68;  // first
+  wire n71 = n45 ? n70 : n42;  // first
+  wire n74 = c_deqP_read_rdy;  // first
+  wire [260:0] n75 = c_data_read_ret;  // first
+  wire n76 = c_data_read_rdy;  // first
+  wire [260:0] n77 = n62[261:1];  // first
+  wire [260:0] n78 = n68 ? n75 : n77;  // first
+  wire n79 = n74 ? n76 : n42;  // first
+  wire n80 = n68 ? n79 : n43;  // first
+  wire n81 = n52 ? n60 : n42;  // first
+  wire n82 = n48 ? n81 : n42;  // first
+  wire n83 = n66 ? n80 : n42;  // first
+  wire n84 = n63 ? n83 : n42;  // first
+  wire n85 = n82 ? n84 : n42;  // first
+  wire n86 = 1'h0;  // deq
+  wire n87 = 1'h1;  // deq
+  wire n89 = deq_req;  // deq
+  wire [261:0] n91 = c_enqW_wget_ret;  // deq
+  wire n92 = c_enqW_wget_rdy;  // deq
+  wire n93 = n91[0];  // deq
+  wire n95 = c_ne_read_ret;  // deq
+  wire n96 = c_ne_read_rdy;  // deq
+  wire n97 = n93 | n95;  // deq
+  wire n98 = n89 ? n97 : n86;  // deq
+  wire n99 = ~n97;  // deq
+  wire n100 = n89 ? n99 : n86;  // deq
+  wire n104 = n97 ? n87 : n86;  // deq
+  wire n107 = c_deqW_wset_rdy;  // deq
+  wire n108 = n92 ? n96 : n86;  // deq
+  wire n109 = n104 ? n107 : n86;  // deq
+  wire n110 = n108 ? n109 : n86;  // deq
+  wire n111 = deq_en;  // deq
+  wire n112 = n111 ? n89 : n86;  // deq
+  wire n113 = 1'h0;  // unit
+  wire n114 = 1'h1;  // unit
+  wire [261:0] n116 = c_enqW_wget_ret;  // unit we
+  wire n117 = c_enqW_wget_rdy;  // unit
+  wire n119 = c_deqW_wget_ret;  // unit wd
+  wire n120 = c_deqW_wget_rdy;  // unit
+  wire n121 = n116[0];  // unit e
+  wire [260:0] n122 = n116[261:1];  // unit x
+  wire n123 = n119;  // unit d
+  wire n126 = c_enqP_read_rdy;  // unit
+  wire n129 = c_deqP_read_rdy;  // unit
+  wire n131 = 1'h1;  // unit
+  wire n132 = ~n131;  // unit
+  wire n138 = 1'h1;  // unit
+  wire n139 = ~n138;  // unit
+  wire n144 = ~n121;  // unit
+  wire [260:0] n145 = n122;  // unit fields
+  wire [260:0] n147 = n145;  // unit
+  wire [260:0] n148 = n147;  // unit
+  wire [260:0] n150 = n148;  // unit
+  wire n152 = c_data_write_rdy;  // unit
+  wire n154 = c_enqP_write_rdy;  // unit
+  wire n155 = n121 ? n123 : n113;  // unit
+  wire n156 = ~n123;  // unit
+  wire n157 = n121 ? n156 : n113;  // unit
+  wire n159 = c_deqP_write_rdy;  // unit
+  wire n160 = 1'h1;  // unit
+  wire n162 = c_ne_write_rdy;  // unit
+  wire n163 = 1'h0;  // unit
+  wire n165 = c_nf_write_rdy;  // unit
+  wire n167 = n162 ? n165 : n113;  // unit
+  wire n168 = n123 ? n159 : n167;  // unit
+  wire n169 = n144 ? n123 : n113;  // unit
+  wire n170 = ~n123;  // unit
+  wire n171 = n144 ? n170 : n113;  // unit
+  wire n173 = c_deqP_write_rdy;  // unit
+  wire n174 = 1'h0;  // unit
+  wire n176 = c_ne_write_rdy;  // unit
+  wire n177 = 1'h1;  // unit
+  wire n179 = c_nf_write_rdy;  // unit
+  wire n182 = n176 ? n179 : n113;  // unit
+  wire n183 = n173 ? n182 : n113;  // unit
+  wire n184 = n123 ? n183 : n114;  // unit
+  wire n186 = n154 ? n168 : n113;  // unit
+  wire n187 = n152 ? n186 : n113;  // unit
+  wire n188 = n121 ? n187 : n184;  // unit
+  wire n189 = n117 ? n120 : n113;  // unit
+  wire n190 = n129 ? n188 : n113;  // unit
+  wire n191 = n126 ? n190 : n113;  // unit
+  wire n192 = n189 ? n191 : n113;  // unit
+  wire n193 = n192 ? n121 : n113;  // unit
+  wire n194 = n192 ? n121 : n113;  // unit
+  wire n195 = n192 ? n155 : n113;  // unit
+  wire n196 = n192 ? n157 : n113;  // unit
+  wire n197 = n192 ? n157 : n113;  // unit
+  wire n198 = n192 ? n169 : n113;  // unit
+  wire n199 = n192 ? n169 : n113;  // unit
+  wire n200 = n192 ? n169 : n113;  // unit
+  wire n201 = 1'h1;  // notFull
+  wire n202 = n3 ? n201 : n10;  // notFull
+  wire n204 = 1'h1;  // notEmpty
+  wire n205 = n32 ? n204 : n45;  // notEmpty
+  wire n207 = n89 ? n204 : n114;  // notEmpty
+  wire n209 = n45 ? n204 : n207;  // notEmpty
+  wire n211 = n205 ? n204 : n209;  // notEmpty
+  wire n213 = 1'h1;  // notEmpty
+  wire n214 = n32 ? n213 : n45;  // notEmpty
+  wire n216 = n45 ? n213 : n89;  // notEmpty
+  wire n218 = n214 ? n213 : n216;  // notEmpty
+  wire n220 = 1'h1;  // first
+  wire n221 = n69 ? n220 : n114;  // first
+  wire n223 = 1'h1;  // unit
+  wire n224 = n195 ? n223 : n198;  // unit
+  wire n226 = 1'h1;  // unit
+  wire n227 = n195 ? n226 : n198;  // unit
+  wire n228 = 1'h1;  // unit
+  wire n229 = n196 ? n228 : n199;  // unit
+  wire n230 = n196 ? n160 : n174;  // unit
+  wire n231 = 1'h1;  // unit
+  wire n232 = n196 ? n231 : n199;  // unit
+  wire n233 = 1'h1;  // unit
+  wire n234 = n197 ? n233 : n200;  // unit
+  wire n235 = n197 ? n163 : n177;  // unit
+  wire n236 = 1'h1;  // unit
+  wire n237 = n197 ? n236 : n200;  // unit
+  // The inputs of the children.
+  wire c_data_read_req = n69;
+  wire c_data_write_req = n121;
+  wire [260:0] c_data_write_arg = n150;
+  wire c_data_write_en = n193;
+  wire c_enqW_wget_req = n211;
+  wire c_enqW_wset_req = n28;
+  wire [260:0] c_enqW_wset_arg = n9;
+  wire c_enqW_wset_en = n28;
+  wire c_deqW_wget_req = n114;
+  wire c_deqW_wset_req = n112;
+  wire c_deqW_wset_en = n112;
+  wire c_enqP_read_req = n114;
+  wire c_enqP_write_req = n194;
+  wire c_enqP_write_en = n194;
+  wire c_deqP_read_req = n221;
+  wire c_deqP_write_req = n224;
+  wire c_deqP_write_en = n227;
+  wire c_ne_read_req = n218;
+  wire c_ne_write_req = n229;
+  wire c_ne_write_arg = n230;
+  wire c_ne_write_en = n232;
+  wire c_nf_read_req = n202;
+  wire c_nf_write_req = n234;
+  wire c_nf_write_arg = n235;
+  wire c_nf_write_en = n237;
+  // The children.
+  mangrove__dmemBuf__data i_data (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_data_read_req),
+    .read_rdy(c_data_read_rdy),
+    .read_ret(c_data_read_ret),
+    .write_req(c_data_write_req),
+    .write_arg(c_data_write_arg),
+    .write_en(c_data_write_en),
+    .write_rdy(c_data_write_rdy)
+  );
+  LeafRWire #(.W(261)) i_enqW (
+    .wget_req(c_enqW_wget_req),
+    .wget_rdy(c_enqW_wget_rdy),
+    .wget_ret(c_enqW_wget_ret),
+    .wset_req(c_enqW_wset_req),
+    .wset_arg(c_enqW_wset_arg),
+    .wset_en(c_enqW_wset_en),
+    .wset_rdy(c_enqW_wset_rdy)
+  );
+  LeafRWire0 i_deqW (
+    .wget_req(c_deqW_wget_req),
+    .wget_rdy(c_deqW_wget_rdy),
+    .wget_ret(c_deqW_wget_ret),
+    .wset_req(c_deqW_wset_req),
+    .wset_en(c_deqW_wset_en),
+    .wset_rdy(c_deqW_wset_rdy)
+  );
+  LeafReg0 i_enqP (
+    .read_req(c_enqP_read_req),
+    .read_rdy(c_enqP_read_rdy),
+    .write_req(c_enqP_write_req),
+    .write_en(c_enqP_write_en),
+    .write_rdy(c_enqP_write_rdy)
+  );
+  LeafReg0 i_deqP (
+    .read_req(c_deqP_read_req),
+    .read_rdy(c_deqP_read_rdy),
+    .write_req(c_deqP_write_req),
+    .write_en(c_deqP_write_en),
+    .write_rdy(c_deqP_write_rdy)
+  );
+  LeafReg #(.W(1), .INIT(1'h0)) i_ne (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_ne_read_req),
+    .read_rdy(c_ne_read_rdy),
+    .read_ret(c_ne_read_ret),
+    .write_req(c_ne_write_req),
+    .write_arg(c_ne_write_arg),
+    .write_en(c_ne_write_en),
+    .write_rdy(c_ne_write_rdy)
+  );
+  LeafReg #(.W(1), .INIT(1'h1)) i_nf (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .read_req(c_nf_read_req),
+    .read_rdy(c_nf_read_rdy),
+    .read_ret(c_nf_read_ret),
+    .write_req(c_nf_write_req),
+    .write_arg(c_nf_write_arg),
+    .write_en(c_nf_write_en),
+    .write_rdy(c_nf_write_rdy)
+  );
+  // The outputs.
+  assign notFull_rdy = n6;
+  assign notFull_ret = n5;
+  assign notEmpty_rdy = n41;
+  assign notEmpty_ret = n40;
+  assign first_rdy = n85;
+  assign first_ret = n78;
+  assign enq_rdy = n26;
+  assign deq_rdy = n110;
+endmodule
+
 // mangrove/imem/serverAdapter/outData/ff/arr
 module mangrove__imem__serverAdapter__outData__ff__arr (
   input  wire CLK,
@@ -92664,6 +93853,14 @@ module mangrove (
   wire c_router_getVecMemResp_rdy;
   wire [127:0] c_router_getVecMemResp_ret;
   wire c_router_putRawMemResp_rdy;
+  wire c_dmemBuf_notFull_rdy;
+  wire c_dmemBuf_notFull_ret;
+  wire c_dmemBuf_notEmpty_rdy;
+  wire c_dmemBuf_notEmpty_ret;
+  wire c_dmemBuf_first_rdy;
+  wire [260:0] c_dmemBuf_first_ret;
+  wire c_dmemBuf_enq_rdy;
+  wire c_dmemBuf_deq_rdy;
   wire c_imem_write_rdy;
   wire c_imem_put_rdy;
   wire c_imem_get_rdy;
@@ -92730,621 +93927,657 @@ module mangrove (
   wire n22 = 1'h1;  // getDone
   wire [1:0] n24 = c_stage_read_ret;  // getDone c
   wire n25 = c_stage_read_rdy;  // getDone
-  wire n27 = c_router_notDone_ret;  // getDone b
+  wire n27 = c_router_notDone_ret;  // getDone
   wire n28 = c_router_notDone_rdy;  // getDone
-  wire n30 = c_finished_read_ret;  // getDone f
-  wire n31 = c_finished_read_rdy;  // getDone
-  wire [1:0] n32 = 2'h3;  // getDone
-  wire n33 = n24 == n32;  // getDone
-  wire n34 = ~n27;  // getDone
-  wire n35 = n33 & n34;  // getDone
-  wire n36 = ~n30;  // getDone
-  wire n37 = n35 & n36;  // getDone
-  wire n38 = ~n37;  // getDone
-  wire n42 = n37 ? n22 : n21;  // getDone
-  wire n44 = n25 ? n28 : n21;  // getDone
-  wire n45 = n31 ? n42 : n21;  // getDone
-  wire n46 = n44 ? n45 : n21;  // getDone
-  wire n48 = c_sched_getDone_rdy;  // getDone
-  wire n50 = n25 ? n28 : n21;  // getDone
-  wire n51 = n42 ? n48 : n21;  // getDone
-  wire n52 = n31 ? n51 : n21;  // getDone
-  wire n53 = n50 ? n52 : n21;  // getDone
-  wire [63:0] n54 = c_csrf_stop_ret;  // getDone r
-  wire n55 = c_csrf_stop_rdy;  // getDone
-  wire [31:0] n56 = n54[31:0];  // getDone
-  wire n57 = n28 ? n31 : n21;  // getDone
-  wire n58 = n25 ? n57 : n21;  // getDone
-  wire n59 = n48 ? n55 : n21;  // getDone
-  wire n60 = n42 ? n59 : n21;  // getDone
-  wire n61 = n58 ? n60 : n21;  // getDone
-  wire n63 = c_hostResps_enq_rdy;  // getDone
-  wire [31:0] n64 = n54[63:32];  // getDone
-  wire n65 = n28 ? n31 : n21;  // getDone
-  wire n66 = n25 ? n65 : n21;  // getDone
-  wire n67 = n42 ? n48 : n21;  // getDone
-  wire n68 = n55 ? n63 : n21;  // getDone
-  wire n69 = n67 ? n68 : n21;  // getDone
-  wire n70 = n66 ? n69 : n21;  // getDone
-  wire n72 = c_insts_write_rdy;  // getDone
-  wire n73 = 1'h1;  // getDone
-  wire n74 = n25 ? n28 : n21;  // getDone
-  wire n75 = n31 ? n42 : n21;  // getDone
-  wire n76 = n74 ? n75 : n21;  // getDone
-  wire n77 = n48 ? n55 : n21;  // getDone
-  wire n78 = n63 ? n72 : n21;  // getDone
-  wire n79 = n77 ? n78 : n21;  // getDone
-  wire n80 = n76 ? n79 : n21;  // getDone
-  wire n82 = c_instsWait_write_rdy;  // getDone
-  wire n83 = 1'h1;  // getDone
-  wire n84 = n25 ? n28 : n21;  // getDone
-  wire n85 = n31 ? n42 : n21;  // getDone
-  wire n86 = n84 ? n85 : n21;  // getDone
-  wire n87 = n48 ? n55 : n21;  // getDone
-  wire n88 = n72 ? n82 : n21;  // getDone
-  wire n89 = n63 ? n88 : n21;  // getDone
-  wire n90 = n87 ? n89 : n21;  // getDone
-  wire n91 = n86 ? n90 : n21;  // getDone
-  wire n93 = c_finished_write_rdy;  // getDone
+  wire n30 = c_dmemBuf_notFull_ret;  // getDone
+  wire n31 = c_dmemBuf_notFull_rdy;  // getDone
+  wire n32 = ~n30;  // getDone
+  wire n33 = n27 | n32;  // getDone b
+  wire n35 = c_finished_read_ret;  // getDone f
+  wire n36 = c_finished_read_rdy;  // getDone
+  wire [1:0] n37 = 2'h3;  // getDone
+  wire n38 = n24 == n37;  // getDone
+  wire n39 = ~n33;  // getDone
+  wire n40 = n38 & n39;  // getDone
+  wire n41 = ~n35;  // getDone
+  wire n42 = n40 & n41;  // getDone
+  wire n43 = ~n42;  // getDone
+  wire n47 = n42 ? n22 : n21;  // getDone
+  wire n49 = n25 ? n28 : n21;  // getDone
+  wire n50 = n36 ? n47 : n21;  // getDone
+  wire n51 = n31 ? n50 : n21;  // getDone
+  wire n52 = n49 ? n51 : n21;  // getDone
+  wire n54 = c_sched_getDone_rdy;  // getDone
+  wire n56 = n28 ? n31 : n21;  // getDone
+  wire n57 = n25 ? n56 : n21;  // getDone
+  wire n58 = n47 ? n54 : n21;  // getDone
+  wire n59 = n36 ? n58 : n21;  // getDone
+  wire n60 = n57 ? n59 : n21;  // getDone
+  wire [63:0] n61 = c_csrf_stop_ret;  // getDone r
+  wire n62 = c_csrf_stop_rdy;  // getDone
+  wire [31:0] n63 = n61[31:0];  // getDone
+  wire n64 = n28 ? n31 : n21;  // getDone
+  wire n65 = n25 ? n64 : n21;  // getDone
+  wire n66 = n36 ? n47 : n21;  // getDone
+  wire n67 = n54 ? n62 : n21;  // getDone
+  wire n68 = n66 ? n67 : n21;  // getDone
+  wire n69 = n65 ? n68 : n21;  // getDone
+  wire n71 = c_hostResps_enq_rdy;  // getDone
+  wire [31:0] n72 = n61[63:32];  // getDone
+  wire n73 = n25 ? n28 : n21;  // getDone
+  wire n74 = n31 ? n36 : n21;  // getDone
+  wire n75 = n73 ? n74 : n21;  // getDone
+  wire n76 = n47 ? n54 : n21;  // getDone
+  wire n77 = n62 ? n71 : n21;  // getDone
+  wire n78 = n76 ? n77 : n21;  // getDone
+  wire n79 = n75 ? n78 : n21;  // getDone
+  wire n81 = c_insts_write_rdy;  // getDone
+  wire n82 = 1'h1;  // getDone
+  wire n83 = n25 ? n28 : n21;  // getDone
+  wire n84 = n31 ? n36 : n21;  // getDone
+  wire n85 = n83 ? n84 : n21;  // getDone
+  wire n86 = n47 ? n54 : n21;  // getDone
+  wire n87 = n71 ? n81 : n21;  // getDone
+  wire n88 = n62 ? n87 : n21;  // getDone
+  wire n89 = n86 ? n88 : n21;  // getDone
+  wire n90 = n85 ? n89 : n21;  // getDone
+  wire n92 = c_instsWait_write_rdy;  // getDone
+  wire n93 = 1'h1;  // getDone
   wire n94 = n25 ? n28 : n21;  // getDone
-  wire n95 = n42 ? n48 : n21;  // getDone
+  wire n95 = n36 ? n47 : n21;  // getDone
   wire n96 = n31 ? n95 : n21;  // getDone
   wire n97 = n94 ? n96 : n21;  // getDone
-  wire n98 = n55 ? n63 : n21;  // getDone
-  wire n99 = n82 ? n93 : n21;  // getDone
-  wire n100 = n72 ? n99 : n21;  // getDone
+  wire n98 = n54 ? n62 : n21;  // getDone
+  wire n99 = n81 ? n92 : n21;  // getDone
+  wire n100 = n71 ? n99 : n21;  // getDone
   wire n101 = n98 ? n100 : n21;  // getDone
   wire n102 = n97 ? n101 : n21;  // getDone
-  wire n103 = n102 ? n46 : n21;  // getDone
-  wire n104 = n102 ? n53 : n21;  // getDone
-  wire n105 = n102 ? n61 : n21;  // getDone
-  wire n106 = n102 ? n70 : n21;  // getDone
-  wire n107 = n102 ? n80 : n21;  // getDone
-  wire n108 = n102 ? n91 : n21;  // getDone
-  wire n109 = 1'h0;  // giveInsts
-  wire n110 = 1'h1;  // giveInsts
-  wire [1:0] n112 = c_stage_read_ret;  // giveInsts c
-  wire n113 = c_stage_read_rdy;  // giveInsts
-  wire n115 = c_finished_read_ret;  // giveInsts f
-  wire n116 = c_finished_read_rdy;  // giveInsts
-  wire n118 = c_instsWait_read_ret;  // giveInsts n
-  wire n119 = c_instsWait_read_rdy;  // giveInsts
-  wire [1:0] n120 = 2'h3;  // giveInsts
-  wire n121 = n112 == n120;  // giveInsts
-  wire n122 = n121 & n115;  // giveInsts
-  wire n123 = n122 & n118;  // giveInsts
-  wire n124 = ~n123;  // giveInsts
-  wire n128 = n123 ? n110 : n109;  // giveInsts
-  wire [31:0] n130 = c_insts_read_ret;  // giveInsts
-  wire n131 = c_insts_read_rdy;  // giveInsts
-  wire n132 = n113 ? n116 : n109;  // giveInsts
-  wire n133 = n128 ? n131 : n109;  // giveInsts
-  wire n134 = n119 ? n133 : n109;  // giveInsts
-  wire n135 = n132 ? n134 : n109;  // giveInsts
-  wire n137 = c_hostResps_enq_rdy;  // giveInsts
-  wire n138 = 1'h0;  // giveInsts
-  wire n139 = n116 ? n119 : n109;  // giveInsts
-  wire n140 = n113 ? n139 : n109;  // giveInsts
-  wire n141 = n131 ? n137 : n109;  // giveInsts
-  wire n142 = n128 ? n141 : n109;  // giveInsts
-  wire n143 = n140 ? n142 : n109;  // giveInsts
-  wire n145 = c_instsWait_write_rdy;  // giveInsts
-  wire n146 = n116 ? n119 : n109;  // giveInsts
-  wire n147 = n113 ? n146 : n109;  // giveInsts
-  wire n148 = n128 ? n131 : n109;  // giveInsts
-  wire n149 = n137 ? n145 : n109;  // giveInsts
-  wire n150 = n148 ? n149 : n109;  // giveInsts
-  wire n151 = n147 ? n150 : n109;  // giveInsts
-  wire n152 = n151 ? n135 : n109;  // giveInsts
-  wire n153 = n151 ? n143 : n109;  // giveInsts
-  wire n154 = 1'h0;  // hostToProc
-  wire n155 = 1'h1;  // hostToProc
-  wire [63:0] n156 = hostToProc_arg;  // hostToProc r
-  wire n157 = hostToProc_req;  // hostToProc
-  wire [1:0] n159 = c_stage_read_ret;  // hostToProc c
-  wire n160 = c_stage_read_rdy;  // hostToProc
-  wire [31:0] n161 = n156[31:0];  // hostToProc a
-  wire [31:0] n162 = n156[63:32];  // hostToProc d
-  wire [1:0] n163 = 2'h2;  // hostToProc
-  wire n164 = n159 == n163;  // hostToProc
-  wire n165 = n157 ? n164 : n154;  // hostToProc
-  wire n166 = ~n164;  // hostToProc
-  wire n167 = n157 ? n166 : n154;  // hostToProc
-  wire [15:0] n168 = n161[17:2];  // hostToProc
-  wire [47:0] n169 = {n162, n168};  // hostToProc fields
-  wire [47:0] n171 = n169;  // hostToProc
-  wire [47:0] n172 = n171;  // hostToProc
-  wire [47:0] n174 = n172;  // hostToProc
-  wire n176 = c_imem_write_rdy;  // hostToProc
-  wire [1:0] n177 = 2'h1;  // hostToProc
-  wire n178 = n159 == n177;  // hostToProc wr
-  wire [1:0] n179 = 2'h0;  // hostToProc
-  wire n180 = n159 == n179;  // hostToProc rd
-  wire n181 = n178 | n180;  // hostToProc
-  wire n182 = n167 ? n181 : n154;  // hostToProc
-  wire n183 = ~n181;  // hostToProc
-  wire n184 = n167 ? n183 : n154;  // hostToProc
-  wire [28:0] n185 = n161[30:2];  // hostToProc w
-  wire [60:0] n186 = {n162, n185};  // hostToProc
-  wire [61:0] n187 = {n186, n178};  // hostToProc fields
-  wire [61:0] n189 = n187;  // hostToProc
-  wire [61:0] n190 = n189;  // hostToProc
-  wire [61:0] n192 = n190;  // hostToProc
-  wire n194 = c_hostReq_enq_rdy;  // hostToProc
-  wire n195 = n182 ? n180 : n154;  // hostToProc
-  wire n196 = ~n180;  // hostToProc
-  wire n197 = n182 ? n196 : n154;  // hostToProc
-  wire [3:0] n198 = n185[3:0];  // hostToProc
-  wire [1:0] n199 = 2'h0;  // hostToProc
-  wire [5:0] n200 = {n198, n199};  // hostToProc
-  wire n202 = c_hostRdOff_enq_rdy;  // hostToProc
-  wire n205 = n180 ? n202 : n155;  // hostToProc
-  wire n207 = c_csrf_started_ret;  // hostToProc s
-  wire n208 = c_csrf_started_rdy;  // hostToProc
-  wire n210 = c_finished_read_ret;  // hostToProc f
-  wire n211 = c_finished_read_rdy;  // hostToProc
-  wire n212 = n207 | n210;  // hostToProc
-  wire n213 = ~n212;  // hostToProc
-  wire n214 = n184 ? n213 : n154;  // hostToProc
-  wire n215 = ~n213;  // hostToProc
-  wire n216 = n184 ? n215 : n154;  // hostToProc
-  wire n220 = n213 ? n155 : n154;  // hostToProc
-  wire n222 = c_csrf_start_rdy;  // hostToProc
-  wire [2:0] n223 = 3'h0;  // hostToProc
-  wire [34:0] n224 = {n161, n223};  // hostToProc
-  wire [3:0] n225 = 4'h0;  // hostToProc
-  wire [38:0] n226 = {n224, n225};  // hostToProc fields
-  wire [38:0] n228 = n226;  // hostToProc
-  wire [38:0] n229 = n228;  // hostToProc
-  wire [38:0] n231 = n229;  // hostToProc w
-  wire [31:0] n232 = 32'h0;  // hostToProc
-  wire [31:0] n233 = 32'h1;  // hostToProc
-  wire [63:0] n234 = {n232, n233};  // hostToProc
-  wire [2:0] n235 = 3'h1;  // hostToProc
-  wire [66:0] n236 = {n234, n235};  // hostToProc
-  wire [105:0] n237 = {n236, n231};  // hostToProc fields
-  wire [105:0] n239 = n237;  // hostToProc
-  wire [105:0] n240 = n239;  // hostToProc
-  wire [105:0] n242 = n240;  // hostToProc
-  wire n243 = n157 ? n160 : n154;  // hostToProc
-  wire n244 = n166 ? n183 : n154;  // hostToProc
-  wire n245 = n243 ? n244 : n154;  // hostToProc
-  wire n246 = n208 ? n211 : n154;  // hostToProc
-  wire n247 = n220 ? n222 : n154;  // hostToProc
-  wire n248 = n246 ? n247 : n154;  // hostToProc
-  wire n249 = n245 ? n248 : n154;  // hostToProc
-  wire n251 = c_sched_putSchedReq_rdy;  // hostToProc
-  wire n253 = n194 ? n205 : n154;  // hostToProc
-  wire n254 = n208 ? n211 : n154;  // hostToProc
-  wire n255 = n222 ? n251 : n154;  // hostToProc
-  wire n256 = n220 ? n255 : n154;  // hostToProc
-  wire n257 = n254 ? n256 : n154;  // hostToProc
-  wire n258 = n181 ? n253 : n257;  // hostToProc
-  wire n260 = n164 ? n176 : n258;  // hostToProc
-  wire n261 = n160 ? n260 : n154;  // hostToProc
-  wire n262 = hostToProc_en;  // hostToProc
-  wire n263 = n262 ? n165 : n154;  // hostToProc
-  wire n264 = n262 ? n182 : n154;  // hostToProc
-  wire n265 = n262 ? n195 : n154;  // hostToProc
-  wire n266 = n262 ? n184 : n154;  // hostToProc
-  wire n267 = n262 ? n249 : n154;  // hostToProc
-  wire n268 = 1'h0;  // procToHost
-  wire n269 = 1'h1;  // procToHost
-  wire n271 = procToHost_req;  // procToHost
-  wire [31:0] n273 = c_hostResps_first_ret;  // procToHost w
-  wire n274 = c_hostResps_first_rdy;  // procToHost
-  wire n277 = c_hostResps_deq_rdy;  // procToHost
-  wire n278 = n274 ? n277 : n268;  // procToHost
-  wire n279 = procToHost_en;  // procToHost
-  wire n280 = n279 ? n271 : n268;  // procToHost
-  wire n281 = 1'h0;  // nextStage
-  wire n282 = 1'h1;  // nextStage
-  wire [1:0] n283 = nextStage_arg;  // nextStage
-  wire n284 = nextStage_req;  // nextStage
-  wire [1:0] n286 = c_stage_read_ret;  // nextStage c
-  wire n287 = c_stage_read_rdy;  // nextStage
-  wire n288 = n283 == n286;  // nextStage
-  wire n289 = n284 ? n288 : n281;  // nextStage
-  wire n290 = ~n288;  // nextStage
-  wire n291 = n284 ? n290 : n281;  // nextStage
-  wire [1:0] n292 = 2'h3;  // nextStage
-  wire n293 = n286 == n292;  // nextStage e
-  wire n295 = c_hostReq_notEmpty_ret;  // nextStage
-  wire n296 = c_hostReq_notEmpty_rdy;  // nextStage
-  wire n298 = c_hostRdOff_notEmpty_ret;  // nextStage
-  wire n299 = c_hostRdOff_notEmpty_rdy;  // nextStage
-  wire n300 = n295 | n298;  // nextStage h
-  wire n302 = c_finished_read_ret;  // nextStage f
-  wire n303 = c_finished_read_rdy;  // nextStage
-  wire n305 = c_instsWait_read_ret;  // nextStage n
-  wire n306 = c_instsWait_read_rdy;  // nextStage
-  wire n307 = n293 & n302;  // nextStage
-  wire n308 = ~n305;  // nextStage
-  wire n309 = n307 & n308;  // nextStage
-  wire n310 = ~n293;  // nextStage
-  wire n311 = ~n300;  // nextStage
-  wire n312 = n310 & n311;  // nextStage
-  wire n313 = n309 | n312;  // nextStage
-  wire n314 = n289 ? n313 : n281;  // nextStage
-  wire n315 = ~n313;  // nextStage
-  wire n316 = n289 ? n315 : n281;  // nextStage
-  wire [1:0] n317 = 2'h1;  // nextStage
-  wire [1:0] n318 = n286 + n317;  // nextStage
-  wire n320 = c_stage_write_rdy;  // nextStage
-  wire n321 = 1'h0;  // nextStage
-  wire n322 = n284 ? n287 : n281;  // nextStage
-  wire n323 = n288 ? n296 : n281;  // nextStage
-  wire n324 = n322 ? n323 : n281;  // nextStage
-  wire n325 = n299 ? n303 : n281;  // nextStage
-  wire n326 = n313 ? n320 : n281;  // nextStage
-  wire n327 = n306 ? n326 : n281;  // nextStage
-  wire n328 = n325 ? n327 : n281;  // nextStage
-  wire n329 = n324 ? n328 : n281;  // nextStage
-  wire n331 = c_finished_write_rdy;  // nextStage
-  wire n332 = 1'h1;  // nextStage
+  wire n104 = c_finished_write_rdy;  // getDone
+  wire n105 = n25 ? n28 : n21;  // getDone
+  wire n106 = n36 ? n47 : n21;  // getDone
+  wire n107 = n31 ? n106 : n21;  // getDone
+  wire n108 = n105 ? n107 : n21;  // getDone
+  wire n109 = n62 ? n71 : n21;  // getDone
+  wire n110 = n54 ? n109 : n21;  // getDone
+  wire n111 = n92 ? n104 : n21;  // getDone
+  wire n112 = n81 ? n111 : n21;  // getDone
+  wire n113 = n110 ? n112 : n21;  // getDone
+  wire n114 = n108 ? n113 : n21;  // getDone
+  wire n115 = n114 ? n52 : n21;  // getDone
+  wire n116 = n114 ? n60 : n21;  // getDone
+  wire n117 = n114 ? n69 : n21;  // getDone
+  wire n118 = n114 ? n79 : n21;  // getDone
+  wire n119 = n114 ? n90 : n21;  // getDone
+  wire n120 = n114 ? n102 : n21;  // getDone
+  wire n121 = 1'h0;  // giveInsts
+  wire n122 = 1'h1;  // giveInsts
+  wire [1:0] n124 = c_stage_read_ret;  // giveInsts c
+  wire n125 = c_stage_read_rdy;  // giveInsts
+  wire n127 = c_finished_read_ret;  // giveInsts f
+  wire n128 = c_finished_read_rdy;  // giveInsts
+  wire n130 = c_instsWait_read_ret;  // giveInsts n
+  wire n131 = c_instsWait_read_rdy;  // giveInsts
+  wire [1:0] n132 = 2'h3;  // giveInsts
+  wire n133 = n124 == n132;  // giveInsts
+  wire n134 = n133 & n127;  // giveInsts
+  wire n135 = n134 & n130;  // giveInsts
+  wire n136 = ~n135;  // giveInsts
+  wire n140 = n135 ? n122 : n121;  // giveInsts
+  wire [31:0] n142 = c_insts_read_ret;  // giveInsts
+  wire n143 = c_insts_read_rdy;  // giveInsts
+  wire n144 = n125 ? n128 : n121;  // giveInsts
+  wire n145 = n140 ? n143 : n121;  // giveInsts
+  wire n146 = n131 ? n145 : n121;  // giveInsts
+  wire n147 = n144 ? n146 : n121;  // giveInsts
+  wire n149 = c_hostResps_enq_rdy;  // giveInsts
+  wire n150 = 1'h0;  // giveInsts
+  wire n151 = n128 ? n131 : n121;  // giveInsts
+  wire n152 = n125 ? n151 : n121;  // giveInsts
+  wire n153 = n143 ? n149 : n121;  // giveInsts
+  wire n154 = n140 ? n153 : n121;  // giveInsts
+  wire n155 = n152 ? n154 : n121;  // giveInsts
+  wire n157 = c_instsWait_write_rdy;  // giveInsts
+  wire n158 = n128 ? n131 : n121;  // giveInsts
+  wire n159 = n125 ? n158 : n121;  // giveInsts
+  wire n160 = n140 ? n143 : n121;  // giveInsts
+  wire n161 = n149 ? n157 : n121;  // giveInsts
+  wire n162 = n160 ? n161 : n121;  // giveInsts
+  wire n163 = n159 ? n162 : n121;  // giveInsts
+  wire n164 = n163 ? n147 : n121;  // giveInsts
+  wire n165 = n163 ? n155 : n121;  // giveInsts
+  wire n166 = 1'h0;  // hostToProc
+  wire n167 = 1'h1;  // hostToProc
+  wire [63:0] n168 = hostToProc_arg;  // hostToProc r
+  wire n169 = hostToProc_req;  // hostToProc
+  wire [1:0] n171 = c_stage_read_ret;  // hostToProc c
+  wire n172 = c_stage_read_rdy;  // hostToProc
+  wire [31:0] n173 = n168[31:0];  // hostToProc a
+  wire [31:0] n174 = n168[63:32];  // hostToProc d
+  wire [1:0] n175 = 2'h2;  // hostToProc
+  wire n176 = n171 == n175;  // hostToProc
+  wire n177 = n169 ? n176 : n166;  // hostToProc
+  wire n178 = ~n176;  // hostToProc
+  wire n179 = n169 ? n178 : n166;  // hostToProc
+  wire [15:0] n180 = n173[17:2];  // hostToProc
+  wire [47:0] n181 = {n174, n180};  // hostToProc fields
+  wire [47:0] n183 = n181;  // hostToProc
+  wire [47:0] n184 = n183;  // hostToProc
+  wire [47:0] n186 = n184;  // hostToProc
+  wire n188 = c_imem_write_rdy;  // hostToProc
+  wire [1:0] n189 = 2'h1;  // hostToProc
+  wire n190 = n171 == n189;  // hostToProc wr
+  wire [1:0] n191 = 2'h0;  // hostToProc
+  wire n192 = n171 == n191;  // hostToProc rd
+  wire n193 = n190 | n192;  // hostToProc
+  wire n194 = n179 ? n193 : n166;  // hostToProc
+  wire n195 = ~n193;  // hostToProc
+  wire n196 = n179 ? n195 : n166;  // hostToProc
+  wire [28:0] n197 = n173[30:2];  // hostToProc w
+  wire [60:0] n198 = {n174, n197};  // hostToProc
+  wire [61:0] n199 = {n198, n190};  // hostToProc fields
+  wire [61:0] n201 = n199;  // hostToProc
+  wire [61:0] n202 = n201;  // hostToProc
+  wire [61:0] n204 = n202;  // hostToProc
+  wire n206 = c_hostReq_enq_rdy;  // hostToProc
+  wire n207 = n194 ? n192 : n166;  // hostToProc
+  wire n208 = ~n192;  // hostToProc
+  wire n209 = n194 ? n208 : n166;  // hostToProc
+  wire [3:0] n210 = n197[3:0];  // hostToProc
+  wire [1:0] n211 = 2'h0;  // hostToProc
+  wire [5:0] n212 = {n210, n211};  // hostToProc
+  wire n214 = c_hostRdOff_enq_rdy;  // hostToProc
+  wire n217 = n192 ? n214 : n167;  // hostToProc
+  wire n219 = c_csrf_started_ret;  // hostToProc s
+  wire n220 = c_csrf_started_rdy;  // hostToProc
+  wire n222 = c_finished_read_ret;  // hostToProc f
+  wire n223 = c_finished_read_rdy;  // hostToProc
+  wire n224 = n219 | n222;  // hostToProc
+  wire n225 = ~n224;  // hostToProc
+  wire n226 = n196 ? n225 : n166;  // hostToProc
+  wire n227 = ~n225;  // hostToProc
+  wire n228 = n196 ? n227 : n166;  // hostToProc
+  wire n232 = n225 ? n167 : n166;  // hostToProc
+  wire n234 = c_csrf_start_rdy;  // hostToProc
+  wire [2:0] n235 = 3'h0;  // hostToProc
+  wire [34:0] n236 = {n173, n235};  // hostToProc
+  wire [3:0] n237 = 4'h0;  // hostToProc
+  wire [38:0] n238 = {n236, n237};  // hostToProc fields
+  wire [38:0] n240 = n238;  // hostToProc
+  wire [38:0] n241 = n240;  // hostToProc
+  wire [38:0] n243 = n241;  // hostToProc w
+  wire [31:0] n244 = 32'h0;  // hostToProc
+  wire [31:0] n245 = 32'h1;  // hostToProc
+  wire [63:0] n246 = {n244, n245};  // hostToProc
+  wire [2:0] n247 = 3'h1;  // hostToProc
+  wire [66:0] n248 = {n246, n247};  // hostToProc
+  wire [105:0] n249 = {n248, n243};  // hostToProc fields
+  wire [105:0] n251 = n249;  // hostToProc
+  wire [105:0] n252 = n251;  // hostToProc
+  wire [105:0] n254 = n252;  // hostToProc
+  wire n255 = n169 ? n172 : n166;  // hostToProc
+  wire n256 = n178 ? n195 : n166;  // hostToProc
+  wire n257 = n255 ? n256 : n166;  // hostToProc
+  wire n258 = n220 ? n223 : n166;  // hostToProc
+  wire n259 = n232 ? n234 : n166;  // hostToProc
+  wire n260 = n258 ? n259 : n166;  // hostToProc
+  wire n261 = n257 ? n260 : n166;  // hostToProc
+  wire n263 = c_sched_putSchedReq_rdy;  // hostToProc
+  wire n265 = n206 ? n217 : n166;  // hostToProc
+  wire n266 = n220 ? n223 : n166;  // hostToProc
+  wire n267 = n234 ? n263 : n166;  // hostToProc
+  wire n268 = n232 ? n267 : n166;  // hostToProc
+  wire n269 = n266 ? n268 : n166;  // hostToProc
+  wire n270 = n193 ? n265 : n269;  // hostToProc
+  wire n272 = n176 ? n188 : n270;  // hostToProc
+  wire n273 = n172 ? n272 : n166;  // hostToProc
+  wire n274 = hostToProc_en;  // hostToProc
+  wire n275 = n274 ? n177 : n166;  // hostToProc
+  wire n276 = n274 ? n194 : n166;  // hostToProc
+  wire n277 = n274 ? n207 : n166;  // hostToProc
+  wire n278 = n274 ? n196 : n166;  // hostToProc
+  wire n279 = n274 ? n261 : n166;  // hostToProc
+  wire n280 = 1'h0;  // procToHost
+  wire n281 = 1'h1;  // procToHost
+  wire n283 = procToHost_req;  // procToHost
+  wire [31:0] n285 = c_hostResps_first_ret;  // procToHost w
+  wire n286 = c_hostResps_first_rdy;  // procToHost
+  wire n289 = c_hostResps_deq_rdy;  // procToHost
+  wire n290 = n286 ? n289 : n280;  // procToHost
+  wire n291 = procToHost_en;  // procToHost
+  wire n292 = n291 ? n283 : n280;  // procToHost
+  wire n293 = 1'h0;  // nextStage
+  wire n294 = 1'h1;  // nextStage
+  wire [1:0] n295 = nextStage_arg;  // nextStage
+  wire n296 = nextStage_req;  // nextStage
+  wire [1:0] n298 = c_stage_read_ret;  // nextStage c
+  wire n299 = c_stage_read_rdy;  // nextStage
+  wire n300 = n295 == n298;  // nextStage
+  wire n301 = n296 ? n300 : n293;  // nextStage
+  wire n302 = ~n300;  // nextStage
+  wire n303 = n296 ? n302 : n293;  // nextStage
+  wire [1:0] n304 = 2'h3;  // nextStage
+  wire n305 = n298 == n304;  // nextStage e
+  wire n307 = c_hostReq_notEmpty_ret;  // nextStage
+  wire n308 = c_hostReq_notEmpty_rdy;  // nextStage
+  wire n310 = c_hostRdOff_notEmpty_ret;  // nextStage
+  wire n311 = c_hostRdOff_notEmpty_rdy;  // nextStage
+  wire n312 = n307 | n310;  // nextStage h
+  wire n314 = c_finished_read_ret;  // nextStage f
+  wire n315 = c_finished_read_rdy;  // nextStage
+  wire n317 = c_instsWait_read_ret;  // nextStage n
+  wire n318 = c_instsWait_read_rdy;  // nextStage
+  wire n319 = n305 & n314;  // nextStage
+  wire n320 = ~n317;  // nextStage
+  wire n321 = n319 & n320;  // nextStage
+  wire n322 = ~n305;  // nextStage
+  wire n323 = ~n312;  // nextStage
+  wire n324 = n322 & n323;  // nextStage
+  wire n325 = n321 | n324;  // nextStage
+  wire n326 = n301 ? n325 : n293;  // nextStage
+  wire n327 = ~n325;  // nextStage
+  wire n328 = n301 ? n327 : n293;  // nextStage
+  wire [1:0] n329 = 2'h1;  // nextStage
+  wire [1:0] n330 = n298 + n329;  // nextStage
+  wire n332 = c_stage_write_rdy;  // nextStage
   wire n333 = 1'h0;  // nextStage
-  wire n334 = n313 ? n332 : n333;  // nextStage
-  wire n335 = n320 ? n331 : n281;  // nextStage
-  wire n336 = n313 ? n335 : n282;  // nextStage
-  wire n337 = 1'h0;  // nextStage
-  wire n338 = n288 ? n334 : n337;  // nextStage
-  wire n339 = n296 ? n299 : n281;  // nextStage
-  wire n340 = n306 ? n336 : n281;  // nextStage
-  wire n341 = n303 ? n340 : n281;  // nextStage
-  wire n342 = n339 ? n341 : n281;  // nextStage
-  wire n343 = n288 ? n342 : n282;  // nextStage
-  wire n344 = n287 ? n343 : n281;  // nextStage
-  wire n345 = nextStage_en;  // nextStage
-  wire n346 = n345 ? n314 : n281;  // nextStage
-  wire n347 = n345 ? n329 : n281;  // nextStage
-  wire n348 = 1'h0;  // ddrResponse
-  wire n349 = 1'h1;  // ddrResponse
-  wire [511:0] n350 = ddrResponse_arg;  // ddrResponse
-  wire n351 = ddrResponse_req;  // ddrResponse
-  wire [5:0] n353 = c_memPending_v_0_ret;  // ddrResponse p
-  wire n354 = c_memPending_v_0_rdy;  // ddrResponse
-  wire [5:0] n355 = 6'h0;  // ddrResponse
-  wire n356 = n353 == n355;  // ddrResponse
-  wire n357 = n351 ? n356 : n348;  // ddrResponse
-  wire n358 = ~n356;  // ddrResponse
-  wire n359 = n351 ? n358 : n348;  // ddrResponse
-  wire [1:0] n361 = c_stage_read_ret;  // ddrResponse c
-  wire n362 = c_stage_read_rdy;  // ddrResponse
-  wire [1:0] n363 = 2'h3;  // ddrResponse
-  wire n364 = n361 != n363;  // ddrResponse
-  wire n365 = n357 ? n364 : n348;  // ddrResponse
-  wire n366 = ~n364;  // ddrResponse
-  wire n367 = n357 ? n366 : n348;  // ddrResponse
-  wire n371 = n364 ? n349 : n348;  // ddrResponse
-  wire [5:0] n373 = c_hostRdOff_first_ret;  // ddrResponse o
-  wire n374 = c_hostRdOff_first_rdy;  // ddrResponse
-  wire n377 = c_hostRdOff_deq_rdy;  // ddrResponse
-  wire [2:0] n378 = 3'h0;  // ddrResponse
-  wire [8:0] n379 = {n373, n378};  // ddrResponse b
-  wire [511:0] n380 = n350 >> n379;  // ddrResponse l
-  wire [31:0] n381 = n380[31:0];  // ddrResponse
-  wire n382 = n354 ? n356 : n348;  // ddrResponse
-  wire n383 = n351 ? n382 : n348;  // ddrResponse
-  wire n384 = n362 ? n371 : n348;  // ddrResponse
-  wire n385 = n374 ? n377 : n348;  // ddrResponse
-  wire n386 = n384 ? n385 : n348;  // ddrResponse
-  wire n387 = n383 ? n386 : n348;  // ddrResponse
-  wire n389 = c_hostResps_enq_rdy;  // ddrResponse
-  wire n390 = n354 ? n358 : n348;  // ddrResponse
-  wire n391 = n351 ? n390 : n348;  // ddrResponse
-  wire n393 = c_router_putRawMemResp_rdy;  // ddrResponse
-  wire [5:0] n394 = 6'h1;  // ddrResponse
-  wire [5:0] n395 = n353 - n394;  // ddrResponse
-  wire n396 = n351 ? n354 : n348;  // ddrResponse
-  wire n397 = n358 ? n393 : n348;  // ddrResponse
-  wire n398 = n396 ? n397 : n348;  // ddrResponse
-  wire n400 = c_memPending_a_0_rdy;  // ddrResponse
-  wire n402 = n362 ? n371 : n348;  // ddrResponse
-  wire n403 = n377 ? n389 : n348;  // ddrResponse
-  wire n404 = n374 ? n403 : n348;  // ddrResponse
-  wire n405 = n402 ? n404 : n348;  // ddrResponse
-  wire n406 = n393 ? n400 : n348;  // ddrResponse
-  wire n407 = n356 ? n405 : n406;  // ddrResponse
-  wire n408 = n354 ? n407 : n348;  // ddrResponse
-  wire n409 = ddrResponse_en;  // ddrResponse
-  wire n410 = n409 ? n357 : n348;  // ddrResponse
-  wire n411 = n409 ? n387 : n348;  // ddrResponse
-  wire n412 = n409 ? n391 : n348;  // ddrResponse
-  wire n413 = n409 ? n398 : n348;  // ddrResponse
-  wire n414 = 1'h0;  // ddrRequest
-  wire n415 = 1'h1;  // ddrRequest
-  wire n417 = ddrRequest_req;  // ddrRequest
-  wire [1:0] n419 = c_stage_read_ret;  // ddrRequest c
-  wire n420 = c_stage_read_rdy;  // ddrRequest
-  wire [1:0] n421 = 2'h3;  // ddrRequest
-  wire n422 = n419 == n421;  // ddrRequest
-  wire n423 = n417 ? n422 : n414;  // ddrRequest
-  wire n424 = ~n422;  // ddrRequest
-  wire n425 = n417 ? n424 : n414;  // ddrRequest
-  wire [5:0] n427 = c_memPending_v_0_ret;  // ddrRequest p
-  wire n428 = c_memPending_v_0_rdy;  // ddrRequest
-  wire [5:0] n429 = 6'h3f;  // ddrRequest
-  wire n430 = n427 != n429;  // ddrRequest
-  wire n431 = n423 ? n430 : n414;  // ddrRequest
-  wire n432 = ~n430;  // ddrRequest
-  wire n433 = n423 ? n432 : n414;  // ddrRequest
-  wire n437 = n430 ? n415 : n414;  // ddrRequest
-  wire [601:0] n439 = c_router_getRawMemReq_ret;  // ddrRequest q
-  wire n440 = c_router_getRawMemReq_rdy;  // ddrRequest
-  wire n441 = n439[0];  // ddrRequest
-  wire n442 = ~n441;  // ddrRequest
-  wire n443 = n423 ? n442 : n414;  // ddrRequest
+  wire n334 = n296 ? n299 : n293;  // nextStage
+  wire n335 = n300 ? n308 : n293;  // nextStage
+  wire n336 = n334 ? n335 : n293;  // nextStage
+  wire n337 = n311 ? n315 : n293;  // nextStage
+  wire n338 = n325 ? n332 : n293;  // nextStage
+  wire n339 = n318 ? n338 : n293;  // nextStage
+  wire n340 = n337 ? n339 : n293;  // nextStage
+  wire n341 = n336 ? n340 : n293;  // nextStage
+  wire n343 = c_finished_write_rdy;  // nextStage
+  wire n344 = 1'h1;  // nextStage
+  wire n345 = 1'h0;  // nextStage
+  wire n346 = n325 ? n344 : n345;  // nextStage
+  wire n347 = n332 ? n343 : n293;  // nextStage
+  wire n348 = n325 ? n347 : n294;  // nextStage
+  wire n349 = 1'h0;  // nextStage
+  wire n350 = n300 ? n346 : n349;  // nextStage
+  wire n351 = n308 ? n311 : n293;  // nextStage
+  wire n352 = n318 ? n348 : n293;  // nextStage
+  wire n353 = n315 ? n352 : n293;  // nextStage
+  wire n354 = n351 ? n353 : n293;  // nextStage
+  wire n355 = n300 ? n354 : n294;  // nextStage
+  wire n356 = n299 ? n355 : n293;  // nextStage
+  wire n357 = nextStage_en;  // nextStage
+  wire n358 = n357 ? n326 : n293;  // nextStage
+  wire n359 = n357 ? n341 : n293;  // nextStage
+  wire n360 = 1'h0;  // ddrResponse
+  wire n361 = 1'h1;  // ddrResponse
+  wire [511:0] n362 = ddrResponse_arg;  // ddrResponse
+  wire n363 = ddrResponse_req;  // ddrResponse
+  wire [5:0] n365 = c_memPending_v_0_ret;  // ddrResponse p
+  wire n366 = c_memPending_v_0_rdy;  // ddrResponse
+  wire [5:0] n367 = 6'h0;  // ddrResponse
+  wire n368 = n365 == n367;  // ddrResponse
+  wire n369 = n363 ? n368 : n360;  // ddrResponse
+  wire n370 = ~n368;  // ddrResponse
+  wire n371 = n363 ? n370 : n360;  // ddrResponse
+  wire [1:0] n373 = c_stage_read_ret;  // ddrResponse c
+  wire n374 = c_stage_read_rdy;  // ddrResponse
+  wire [1:0] n375 = 2'h3;  // ddrResponse
+  wire n376 = n373 != n375;  // ddrResponse
+  wire n377 = n369 ? n376 : n360;  // ddrResponse
+  wire n378 = ~n376;  // ddrResponse
+  wire n379 = n369 ? n378 : n360;  // ddrResponse
+  wire n383 = n376 ? n361 : n360;  // ddrResponse
+  wire [5:0] n385 = c_hostRdOff_first_ret;  // ddrResponse o
+  wire n386 = c_hostRdOff_first_rdy;  // ddrResponse
+  wire n389 = c_hostRdOff_deq_rdy;  // ddrResponse
+  wire [2:0] n390 = 3'h0;  // ddrResponse
+  wire [8:0] n391 = {n385, n390};  // ddrResponse b
+  wire [511:0] n392 = n362 >> n391;  // ddrResponse l
+  wire [31:0] n393 = n392[31:0];  // ddrResponse
+  wire n394 = n366 ? n368 : n360;  // ddrResponse
+  wire n395 = n363 ? n394 : n360;  // ddrResponse
+  wire n396 = n374 ? n383 : n360;  // ddrResponse
+  wire n397 = n386 ? n389 : n360;  // ddrResponse
+  wire n398 = n396 ? n397 : n360;  // ddrResponse
+  wire n399 = n395 ? n398 : n360;  // ddrResponse
+  wire n401 = c_hostResps_enq_rdy;  // ddrResponse
+  wire n402 = n366 ? n370 : n360;  // ddrResponse
+  wire n403 = n363 ? n402 : n360;  // ddrResponse
+  wire n405 = c_router_putRawMemResp_rdy;  // ddrResponse
+  wire [5:0] n406 = 6'h1;  // ddrResponse
+  wire [5:0] n407 = n365 - n406;  // ddrResponse
+  wire n408 = n363 ? n366 : n360;  // ddrResponse
+  wire n409 = n370 ? n405 : n360;  // ddrResponse
+  wire n410 = n408 ? n409 : n360;  // ddrResponse
+  wire n412 = c_memPending_a_0_rdy;  // ddrResponse
+  wire n414 = n374 ? n383 : n360;  // ddrResponse
+  wire n415 = n389 ? n401 : n360;  // ddrResponse
+  wire n416 = n386 ? n415 : n360;  // ddrResponse
+  wire n417 = n414 ? n416 : n360;  // ddrResponse
+  wire n418 = n405 ? n412 : n360;  // ddrResponse
+  wire n419 = n368 ? n417 : n418;  // ddrResponse
+  wire n420 = n366 ? n419 : n360;  // ddrResponse
+  wire n421 = ddrResponse_en;  // ddrResponse
+  wire n422 = n421 ? n369 : n360;  // ddrResponse
+  wire n423 = n421 ? n399 : n360;  // ddrResponse
+  wire n424 = n421 ? n403 : n360;  // ddrResponse
+  wire n425 = n421 ? n410 : n360;  // ddrResponse
+  wire n426 = 1'h0;  // ddrRequest
+  wire n427 = 1'h1;  // ddrRequest
+  wire n429 = ddrRequest_req;  // ddrRequest
+  wire [1:0] n431 = c_stage_read_ret;  // ddrRequest c
+  wire n432 = c_stage_read_rdy;  // ddrRequest
+  wire [1:0] n433 = 2'h3;  // ddrRequest
+  wire n434 = n431 == n433;  // ddrRequest
+  wire n435 = n429 ? n434 : n426;  // ddrRequest
+  wire n436 = ~n434;  // ddrRequest
+  wire n437 = n429 ? n436 : n426;  // ddrRequest
+  wire [5:0] n439 = c_memPending_v_0_ret;  // ddrRequest p
+  wire n440 = c_memPending_v_0_rdy;  // ddrRequest
+  wire [5:0] n441 = 6'h3f;  // ddrRequest
+  wire n442 = n439 != n441;  // ddrRequest
+  wire n443 = n435 ? n442 : n426;  // ddrRequest
   wire n444 = ~n442;  // ddrRequest
-  wire n445 = n423 ? n444 : n414;  // ddrRequest
-  wire [5:0] n447 = c_memPending_v_1_ret;  // ddrRequest n
-  wire n448 = c_memPending_v_1_rdy;  // ddrRequest
-  wire [5:0] n449 = 6'h1;  // ddrRequest
-  wire [5:0] n450 = n447 + n449;  // ddrRequest
-  wire n452 = c_memPending_a_1_rdy;  // ddrRequest
-  wire n455 = n448 ? n452 : n414;  // ddrRequest
-  wire n456 = n442 ? n455 : n415;  // ddrRequest
-  wire [61:0] n458 = c_hostReq_first_ret;  // ddrRequest h
-  wire n459 = c_hostReq_first_rdy;  // ddrRequest
-  wire n462 = c_hostReq_deq_rdy;  // ddrRequest
-  wire [28:0] n463 = n458[29:1];  // ddrRequest w
-  wire [31:0] n464 = n458[61:30];  // ddrRequest d
-  wire [3:0] n465 = n463[3:0];  // ddrRequest
-  wire [1:0] n466 = 2'h0;  // ddrRequest
-  wire [5:0] n467 = {n465, n466};  // ddrRequest o
-  wire [2:0] n468 = 3'h0;  // ddrRequest
-  wire [8:0] n469 = {n467, n468};  // ddrRequest b
-  wire [63:0] n470 = 64'hf;  // ddrRequest
-  wire [63:0] n471 = n470 << n467;  // ddrRequest
-  wire [511:0] n472 = {480'h0, n464};  // ddrRequest
-  wire [511:0] n473 = n472 << n469;  // ddrRequest
-  wire [575:0] n474 = {n471, n473};  // ddrRequest
-  wire [24:0] n475 = n463[28:4];  // ddrRequest
-  wire [600:0] n476 = {n474, n475};  // ddrRequest
-  wire n477 = n458[0];  // ddrRequest
-  wire [601:0] n478 = {n476, n477};  // ddrRequest fields
-  wire [601:0] n480 = n478;  // ddrRequest
-  wire [601:0] n481 = n480;  // ddrRequest
-  wire [601:0] n483 = n481;  // ddrRequest
-  wire [601:0] n484 = n422 ? n439 : n483;  // ddrRequest
-  wire n485 = n428 ? n437 : n414;  // ddrRequest
-  wire n486 = n440 ? n456 : n414;  // ddrRequest
-  wire n487 = n485 ? n486 : n414;  // ddrRequest
-  wire n488 = n459 ? n462 : n414;  // ddrRequest
-  wire n489 = n422 ? n487 : n488;  // ddrRequest
-  wire n490 = n420 ? n489 : n414;  // ddrRequest
-  wire n491 = ddrRequest_en;  // ddrRequest
-  wire n492 = n491 ? n423 : n414;  // ddrRequest
-  wire n493 = n491 ? n443 : n414;  // ddrRequest
-  wire n494 = n491 ? n425 : n414;  // ddrRequest
-  wire n495 = 1'h0;  // processIMem
-  wire n496 = 1'h1;  // processIMem
-  wire [1:0] n498 = c_stage_read_ret;  // processIMem c
-  wire n499 = c_stage_read_rdy;  // processIMem
-  wire [1:0] n500 = 2'h3;  // processIMem
-  wire n501 = n498 == n500;  // processIMem
-  wire n502 = ~n501;  // processIMem
-  wire n506 = n501 ? n496 : n495;  // processIMem
-  wire [38:0] n508 = c_core_getIMemReq_ret;  // processIMem w
-  wire n509 = c_core_getIMemReq_rdy;  // processIMem
-  wire [3:0] n510 = n508[3:0];  // processIMem m
-  wire [31:0] n511 = n508[38:7];  // processIMem a
-  wire n512 = n510[0];  // processIMem
-  wire [2:0] n513 = {2'h0, n512};  // processIMem l
-  wire n514 = n510[1];  // processIMem
-  wire [2:0] n515 = {2'h0, n514};  // processIMem r
-  wire [2:0] n516 = n513 + n515;  // processIMem l
-  wire n517 = n510[2];  // processIMem
-  wire [2:0] n518 = {2'h0, n517};  // processIMem l
-  wire n519 = n510[3];  // processIMem
-  wire [2:0] n520 = {2'h0, n519};  // processIMem r
-  wire [2:0] n521 = n518 + n520;  // processIMem r
-  wire [2:0] n522 = n516 + n521;  // processIMem
-  wire n524 = c_csrf_newInst_rdy;  // processIMem
-  wire [15:0] n525 = n511[17:2];  // processIMem
-  wire n527 = c_imem_put_rdy;  // processIMem
-  wire n528 = n499 ? n506 : n495;  // processIMem
-  wire n529 = n524 ? n527 : n495;  // processIMem
-  wire n530 = n509 ? n529 : n495;  // processIMem
-  wire n531 = n528 ? n530 : n495;  // processIMem
-  wire n532 = 1'h0;  // answerIMem
-  wire n533 = 1'h1;  // answerIMem
-  wire [1:0] n535 = c_stage_read_ret;  // answerIMem c
-  wire n536 = c_stage_read_rdy;  // answerIMem
-  wire [1:0] n537 = 2'h3;  // answerIMem
-  wire n538 = n535 == n537;  // answerIMem
-  wire n539 = ~n538;  // answerIMem
-  wire n543 = n538 ? n533 : n532;  // answerIMem
-  wire [31:0] n545 = c_imem_get_ret;  // answerIMem d
-  wire n546 = c_imem_get_rdy;  // answerIMem
-  wire n548 = c_core_putIMemResp_rdy;  // answerIMem
-  wire n549 = n536 ? n543 : n532;  // answerIMem
-  wire n550 = n546 ? n548 : n532;  // answerIMem
-  wire n551 = n549 ? n550 : n532;  // answerIMem
-  wire n552 = 1'h0;  // processDMem
-  wire n553 = 1'h1;  // processDMem
-  wire [260:0] n555 = c_core_getDMemReq_ret;  // processDMem q
-  wire n556 = c_core_getDMemReq_rdy;  // processDMem
-  wire [260:0] n557 = n555;  // processDMem
-  wire n559 = c_router_putVecMemReq_rdy;  // processDMem
-  wire n560 = n556 ? n559 : n552;  // processDMem
-  wire n561 = 1'h0;  // answerDMem
-  wire n562 = 1'h1;  // answerDMem
-  wire [127:0] n564 = c_router_getVecMemResp_ret;  // answerDMem r
-  wire n565 = c_router_getVecMemResp_rdy;  // answerDMem
-  wire [127:0] n566 = n564;  // answerDMem
-  wire n568 = c_core_putDMemResp_rdy;  // answerDMem
-  wire n569 = n565 ? n568 : n561;  // answerDMem
-  wire n570 = 1'h0;  // processCsr
-  wire n571 = 1'h1;  // processCsr
-  wire [51:0] n573 = c_core_getCsrReq_ret;  // processCsr q
-  wire n574 = c_core_getCsrReq_rdy;  // processCsr
-  wire n576 = c_csrf_putCsrReq_rdy;  // processCsr
-  wire n577 = n574 ? n576 : n570;  // processCsr
-  wire n578 = 1'h0;  // answerCsr
-  wire n579 = 1'h1;  // answerCsr
-  wire [127:0] n581 = c_csrf_getCsrResp_ret;  // answerCsr r
-  wire n582 = c_csrf_getCsrResp_rdy;  // answerCsr
-  wire n584 = c_core_putCsrResp_rdy;  // answerCsr
-  wire n585 = n582 ? n584 : n578;  // answerCsr
-  wire n586 = 1'h0;  // answerSched
-  wire n587 = 1'h1;  // answerSched
-  wire [71:0] n589 = c_sched_getSchedResp_ret;  // answerSched r
-  wire n590 = c_sched_getSchedResp_rdy;  // answerSched
-  wire n592 = c_core_start_rdy;  // answerSched
-  wire n593 = n590 ? n592 : n586;  // answerSched
-  wire n594 = n593 ? n590 : n586;  // answerSched
-  wire n595 = 1'h1;  // processSched
-  wire n596 = n1 ? n595 : n184;  // processSched
-  wire n598 = 1'h1;  // processSched
-  wire n599 = n14 ? n598 : n249;  // processSched
-  wire [105:0] n600 = n14 ? n11 : n242;  // processSched
-  wire n601 = 1'h1;  // processSched
-  wire n602 = n20 ? n601 : n267;  // processSched
-  wire n603 = 1'h1;  // getDone
-  wire n604 = n22 ? n603 : n110;  // getDone
-  wire n606 = n157 ? n603 : n284;  // getDone
-  wire n608 = n604 ? n603 : n606;  // getDone
-  wire n610 = n357 ? n603 : n417;  // getDone
-  wire n612 = n496 ? n603 : n533;  // getDone
-  wire n614 = n610 ? n603 : n612;  // getDone
-  wire n616 = n608 ? n603 : n614;  // getDone
-  wire n618 = 1'h1;  // getDone
-  wire n619 = n22 ? n618 : n110;  // getDone
-  wire n621 = n184 ? n618 : n289;  // getDone
-  wire n623 = n619 ? n618 : n621;  // getDone
-  wire n625 = 1'h1;  // getDone
-  wire n626 = n135 ? n625 : n387;  // getDone
-  wire [31:0] n627 = n135 ? n130 : n381;  // getDone
-  wire n628 = n61 ? n625 : n626;  // getDone
-  wire [31:0] n629 = n61 ? n56 : n627;  // getDone
-  wire n630 = 1'h1;  // getDone
-  wire n631 = n152 ? n630 : n411;  // getDone
-  wire n632 = n105 ? n630 : n631;  // getDone
-  wire n633 = 1'h1;  // getDone
-  wire n634 = n107 ? n633 : n153;  // getDone
-  wire n635 = n107 ? n73 : n138;  // getDone
-  wire n636 = 1'h1;  // getDone
-  wire n637 = n107 ? n636 : n153;  // getDone
+  wire n445 = n435 ? n444 : n426;  // ddrRequest
+  wire n449 = n442 ? n427 : n426;  // ddrRequest
+  wire [601:0] n451 = c_router_getRawMemReq_ret;  // ddrRequest q
+  wire n452 = c_router_getRawMemReq_rdy;  // ddrRequest
+  wire n453 = n451[0];  // ddrRequest
+  wire n454 = ~n453;  // ddrRequest
+  wire n455 = n435 ? n454 : n426;  // ddrRequest
+  wire n456 = ~n454;  // ddrRequest
+  wire n457 = n435 ? n456 : n426;  // ddrRequest
+  wire [5:0] n459 = c_memPending_v_1_ret;  // ddrRequest n
+  wire n460 = c_memPending_v_1_rdy;  // ddrRequest
+  wire [5:0] n461 = 6'h1;  // ddrRequest
+  wire [5:0] n462 = n459 + n461;  // ddrRequest
+  wire n464 = c_memPending_a_1_rdy;  // ddrRequest
+  wire n467 = n460 ? n464 : n426;  // ddrRequest
+  wire n468 = n454 ? n467 : n427;  // ddrRequest
+  wire [61:0] n470 = c_hostReq_first_ret;  // ddrRequest h
+  wire n471 = c_hostReq_first_rdy;  // ddrRequest
+  wire n474 = c_hostReq_deq_rdy;  // ddrRequest
+  wire [28:0] n475 = n470[29:1];  // ddrRequest w
+  wire [31:0] n476 = n470[61:30];  // ddrRequest d
+  wire [3:0] n477 = n475[3:0];  // ddrRequest
+  wire [1:0] n478 = 2'h0;  // ddrRequest
+  wire [5:0] n479 = {n477, n478};  // ddrRequest o
+  wire [2:0] n480 = 3'h0;  // ddrRequest
+  wire [8:0] n481 = {n479, n480};  // ddrRequest b
+  wire [63:0] n482 = 64'hf;  // ddrRequest
+  wire [63:0] n483 = n482 << n479;  // ddrRequest
+  wire [511:0] n484 = {480'h0, n476};  // ddrRequest
+  wire [511:0] n485 = n484 << n481;  // ddrRequest
+  wire [575:0] n486 = {n483, n485};  // ddrRequest
+  wire [24:0] n487 = n475[28:4];  // ddrRequest
+  wire [600:0] n488 = {n486, n487};  // ddrRequest
+  wire n489 = n470[0];  // ddrRequest
+  wire [601:0] n490 = {n488, n489};  // ddrRequest fields
+  wire [601:0] n492 = n490;  // ddrRequest
+  wire [601:0] n493 = n492;  // ddrRequest
+  wire [601:0] n495 = n493;  // ddrRequest
+  wire [601:0] n496 = n434 ? n451 : n495;  // ddrRequest
+  wire n497 = n440 ? n449 : n426;  // ddrRequest
+  wire n498 = n452 ? n468 : n426;  // ddrRequest
+  wire n499 = n497 ? n498 : n426;  // ddrRequest
+  wire n500 = n471 ? n474 : n426;  // ddrRequest
+  wire n501 = n434 ? n499 : n500;  // ddrRequest
+  wire n502 = n432 ? n501 : n426;  // ddrRequest
+  wire n503 = ddrRequest_en;  // ddrRequest
+  wire n504 = n503 ? n435 : n426;  // ddrRequest
+  wire n505 = n503 ? n455 : n426;  // ddrRequest
+  wire n506 = n503 ? n437 : n426;  // ddrRequest
+  wire n507 = 1'h0;  // processIMem
+  wire n508 = 1'h1;  // processIMem
+  wire [1:0] n510 = c_stage_read_ret;  // processIMem c
+  wire n511 = c_stage_read_rdy;  // processIMem
+  wire [1:0] n512 = 2'h3;  // processIMem
+  wire n513 = n510 == n512;  // processIMem
+  wire n514 = ~n513;  // processIMem
+  wire n518 = n513 ? n508 : n507;  // processIMem
+  wire [38:0] n520 = c_core_getIMemReq_ret;  // processIMem w
+  wire n521 = c_core_getIMemReq_rdy;  // processIMem
+  wire [3:0] n522 = n520[3:0];  // processIMem m
+  wire [31:0] n523 = n520[38:7];  // processIMem a
+  wire n524 = n522[0];  // processIMem
+  wire [2:0] n525 = {2'h0, n524};  // processIMem l
+  wire n526 = n522[1];  // processIMem
+  wire [2:0] n527 = {2'h0, n526};  // processIMem r
+  wire [2:0] n528 = n525 + n527;  // processIMem l
+  wire n529 = n522[2];  // processIMem
+  wire [2:0] n530 = {2'h0, n529};  // processIMem l
+  wire n531 = n522[3];  // processIMem
+  wire [2:0] n532 = {2'h0, n531};  // processIMem r
+  wire [2:0] n533 = n530 + n532;  // processIMem r
+  wire [2:0] n534 = n528 + n533;  // processIMem
+  wire n536 = c_csrf_newInst_rdy;  // processIMem
+  wire [15:0] n537 = n523[17:2];  // processIMem
+  wire n539 = c_imem_put_rdy;  // processIMem
+  wire n540 = n511 ? n518 : n507;  // processIMem
+  wire n541 = n536 ? n539 : n507;  // processIMem
+  wire n542 = n521 ? n541 : n507;  // processIMem
+  wire n543 = n540 ? n542 : n507;  // processIMem
+  wire n544 = 1'h0;  // answerIMem
+  wire n545 = 1'h1;  // answerIMem
+  wire [1:0] n547 = c_stage_read_ret;  // answerIMem c
+  wire n548 = c_stage_read_rdy;  // answerIMem
+  wire [1:0] n549 = 2'h3;  // answerIMem
+  wire n550 = n547 == n549;  // answerIMem
+  wire n551 = ~n550;  // answerIMem
+  wire n555 = n550 ? n545 : n544;  // answerIMem
+  wire [31:0] n557 = c_imem_get_ret;  // answerIMem d
+  wire n558 = c_imem_get_rdy;  // answerIMem
+  wire n560 = c_core_putIMemResp_rdy;  // answerIMem
+  wire n561 = n548 ? n555 : n544;  // answerIMem
+  wire n562 = n558 ? n560 : n544;  // answerIMem
+  wire n563 = n561 ? n562 : n544;  // answerIMem
+  wire n564 = 1'h0;  // processDMem
+  wire n565 = 1'h1;  // processDMem
+  wire [260:0] n567 = c_core_getDMemReq_ret;  // processDMem q
+  wire n568 = c_core_getDMemReq_rdy;  // processDMem
+  wire n569 = n567[0];  // processDMem
+  wire [3:0] n570 = n567[256:253];  // processDMem
+  wire [3:0] n571 = 4'h0;  // processDMem
+  wire n572 = n570 == n571;  // processDMem
+  wire n573 = n569 & n572;  // processDMem
+  wire n574 = ~n573;  // processDMem
+  wire n575 = ~n574;  // processDMem
+  wire n577 = c_dmemBuf_enq_rdy;  // processDMem
+  wire n580 = n574 ? n577 : n565;  // processDMem
+  wire n581 = n568 ? n580 : n564;  // processDMem
+  wire n582 = n581 ? n574 : n564;  // processDMem
+  wire n583 = 1'h0;  // routeDMem
+  wire n584 = 1'h1;  // routeDMem
+  wire [260:0] n586 = c_dmemBuf_first_ret;  // routeDMem q
+  wire n587 = c_dmemBuf_first_rdy;  // routeDMem
+  wire [260:0] n588 = n586;  // routeDMem
+  wire n590 = c_router_putVecMemReq_rdy;  // routeDMem
+  wire n593 = c_dmemBuf_deq_rdy;  // routeDMem
+  wire n594 = n590 ? n593 : n583;  // routeDMem
+  wire n595 = n587 ? n594 : n583;  // routeDMem
+  wire n596 = 1'h0;  // answerDMem
+  wire n597 = 1'h1;  // answerDMem
+  wire [127:0] n599 = c_router_getVecMemResp_ret;  // answerDMem r
+  wire n600 = c_router_getVecMemResp_rdy;  // answerDMem
+  wire [127:0] n601 = n599;  // answerDMem
+  wire n603 = c_core_putDMemResp_rdy;  // answerDMem
+  wire n604 = n600 ? n603 : n596;  // answerDMem
+  wire n605 = 1'h0;  // processCsr
+  wire n606 = 1'h1;  // processCsr
+  wire [51:0] n608 = c_core_getCsrReq_ret;  // processCsr q
+  wire n609 = c_core_getCsrReq_rdy;  // processCsr
+  wire n611 = c_csrf_putCsrReq_rdy;  // processCsr
+  wire n612 = n609 ? n611 : n605;  // processCsr
+  wire n613 = 1'h0;  // answerCsr
+  wire n614 = 1'h1;  // answerCsr
+  wire [127:0] n616 = c_csrf_getCsrResp_ret;  // answerCsr r
+  wire n617 = c_csrf_getCsrResp_rdy;  // answerCsr
+  wire n619 = c_core_putCsrResp_rdy;  // answerCsr
+  wire n620 = n617 ? n619 : n613;  // answerCsr
+  wire n621 = 1'h0;  // answerSched
+  wire n622 = 1'h1;  // answerSched
+  wire [71:0] n624 = c_sched_getSchedResp_ret;  // answerSched r
+  wire n625 = c_sched_getSchedResp_rdy;  // answerSched
+  wire n627 = c_core_start_rdy;  // answerSched
+  wire n628 = n625 ? n627 : n621;  // answerSched
+  wire n629 = n628 ? n625 : n621;  // answerSched
+  wire n630 = 1'h1;  // processSched
+  wire n631 = n1 ? n630 : n196;  // processSched
+  wire n633 = 1'h1;  // processSched
+  wire n634 = n14 ? n633 : n261;  // processSched
+  wire [105:0] n635 = n14 ? n11 : n254;  // processSched
+  wire n636 = 1'h1;  // processSched
+  wire n637 = n20 ? n636 : n279;  // processSched
   wire n638 = 1'h1;  // getDone
-  wire n639 = n108 ? n638 : n347;  // getDone
-  wire n640 = n108 ? n83 : n321;  // getDone
-  wire n641 = 1'h1;  // getDone
-  wire n642 = n108 ? n641 : n347;  // getDone
-  wire n643 = 1'h1;  // giveInsts
-  wire n644 = n110 ? n643 : n289;  // giveInsts
-  wire n646 = 1'h1;  // ddrResponse
-  wire n647 = n351 ? n646 : n423;  // ddrResponse
+  wire n639 = n22 ? n638 : n122;  // getDone
+  wire n641 = n169 ? n638 : n296;  // getDone
+  wire n643 = n639 ? n638 : n641;  // getDone
+  wire n645 = n369 ? n638 : n429;  // getDone
+  wire n647 = n508 ? n638 : n545;  // getDone
+  wire n649 = n645 ? n638 : n647;  // getDone
+  wire n651 = n643 ? n638 : n649;  // getDone
+  wire n653 = 1'h1;  // getDone
+  wire n654 = n22 ? n653 : n122;  // getDone
+  wire n656 = n196 ? n653 : n301;  // getDone
+  wire n658 = n654 ? n653 : n656;  // getDone
+  wire n660 = 1'h1;  // getDone
+  wire n661 = n147 ? n660 : n399;  // getDone
+  wire [31:0] n662 = n147 ? n142 : n393;  // getDone
+  wire n663 = n69 ? n660 : n661;  // getDone
+  wire [31:0] n664 = n69 ? n63 : n662;  // getDone
+  wire n665 = 1'h1;  // getDone
+  wire n666 = n164 ? n665 : n423;  // getDone
+  wire n667 = n117 ? n665 : n666;  // getDone
+  wire n668 = 1'h1;  // getDone
+  wire n669 = n119 ? n668 : n165;  // getDone
+  wire n670 = n119 ? n82 : n150;  // getDone
+  wire n671 = 1'h1;  // getDone
+  wire n672 = n119 ? n671 : n165;  // getDone
+  wire n673 = 1'h1;  // getDone
+  wire n674 = n120 ? n673 : n359;  // getDone
+  wire n675 = n120 ? n93 : n333;  // getDone
+  wire n676 = 1'h1;  // getDone
+  wire n677 = n120 ? n676 : n359;  // getDone
+  wire n678 = 1'h1;  // giveInsts
+  wire n679 = n122 ? n678 : n301;  // giveInsts
+  wire n681 = 1'h1;  // ddrResponse
+  wire n682 = n363 ? n681 : n435;  // ddrResponse
   // The inputs of the children.
-  wire c_core_getDMemReq_req = n553;
-  wire c_core_getDMemReq_en = n560;
-  wire c_core_getIMemReq_req = n496;
-  wire c_core_getIMemReq_en = n531;
-  wire c_core_getCsrReq_req = n571;
-  wire c_core_getCsrReq_en = n577;
+  wire c_core_getDMemReq_req = n565;
+  wire c_core_getDMemReq_en = n581;
+  wire c_core_getIMemReq_req = n508;
+  wire c_core_getIMemReq_en = n543;
+  wire c_core_getCsrReq_req = n606;
+  wire c_core_getCsrReq_en = n612;
   wire c_core_getSchedReq_req = n1;
   wire c_core_getSchedReq_en = n19;
   wire c_core_getError_req = 1'h0;  // no drive
   wire c_core_getError_en = 1'h0;  // no drive
-  wire c_core_putDMemResp_req = n562;
-  wire [127:0] c_core_putDMemResp_arg = n566;
-  wire c_core_putDMemResp_en = n569;
-  wire c_core_putIMemResp_req = n533;
-  wire [31:0] c_core_putIMemResp_arg = n545;
-  wire c_core_putIMemResp_en = n551;
-  wire c_core_putCsrResp_req = n579;
-  wire [127:0] c_core_putCsrResp_arg = n581;
-  wire c_core_putCsrResp_en = n585;
-  wire c_core_start_req = n590;
-  wire [71:0] c_core_start_arg = n589;
-  wire c_core_start_en = n594;
-  wire c_sched_putSchedReq_req = n599;
-  wire [105:0] c_sched_putSchedReq_arg = n600;
-  wire c_sched_putSchedReq_en = n602;
-  wire c_sched_getDone_req = n46;
-  wire c_sched_getDone_en = n103;
-  wire c_sched_getSchedResp_req = n587;
-  wire c_sched_getSchedResp_en = n593;
-  wire c_csrf_started_req = n596;
-  wire c_csrf_start_req = n184;
-  wire [31:0] c_csrf_start_arg = n162;
-  wire c_csrf_start_en = n266;
-  wire c_csrf_stop_req = n53;
-  wire c_csrf_stop_en = n104;
-  wire c_csrf_newInst_req = n496;
-  wire [2:0] c_csrf_newInst_arg = n522;
-  wire c_csrf_newInst_en = n531;
-  wire c_csrf_putCsrReq_req = n571;
-  wire [51:0] c_csrf_putCsrReq_arg = n573;
-  wire c_csrf_putCsrReq_en = n577;
-  wire c_csrf_getCsrResp_req = n579;
-  wire c_csrf_getCsrResp_en = n585;
+  wire c_core_putDMemResp_req = n597;
+  wire [127:0] c_core_putDMemResp_arg = n601;
+  wire c_core_putDMemResp_en = n604;
+  wire c_core_putIMemResp_req = n545;
+  wire [31:0] c_core_putIMemResp_arg = n557;
+  wire c_core_putIMemResp_en = n563;
+  wire c_core_putCsrResp_req = n614;
+  wire [127:0] c_core_putCsrResp_arg = n616;
+  wire c_core_putCsrResp_en = n620;
+  wire c_core_start_req = n625;
+  wire [71:0] c_core_start_arg = n624;
+  wire c_core_start_en = n629;
+  wire c_sched_putSchedReq_req = n634;
+  wire [105:0] c_sched_putSchedReq_arg = n635;
+  wire c_sched_putSchedReq_en = n637;
+  wire c_sched_getDone_req = n52;
+  wire c_sched_getDone_en = n115;
+  wire c_sched_getSchedResp_req = n622;
+  wire c_sched_getSchedResp_en = n628;
+  wire c_csrf_started_req = n631;
+  wire c_csrf_start_req = n196;
+  wire [31:0] c_csrf_start_arg = n174;
+  wire c_csrf_start_en = n278;
+  wire c_csrf_stop_req = n60;
+  wire c_csrf_stop_en = n116;
+  wire c_csrf_newInst_req = n508;
+  wire [2:0] c_csrf_newInst_arg = n534;
+  wire c_csrf_newInst_en = n543;
+  wire c_csrf_putCsrReq_req = n606;
+  wire [51:0] c_csrf_putCsrReq_arg = n608;
+  wire c_csrf_putCsrReq_en = n612;
+  wire c_csrf_getCsrResp_req = n614;
+  wire c_csrf_getCsrResp_en = n620;
   wire c_router_notDone_req = n22;
-  wire c_router_putVecMemReq_req = n553;
-  wire [260:0] c_router_putVecMemReq_arg = n557;
-  wire c_router_putVecMemReq_en = n560;
-  wire c_router_getRawMemReq_req = n423;
-  wire c_router_getRawMemReq_en = n492;
-  wire c_router_getVecMemResp_req = n562;
-  wire c_router_getVecMemResp_en = n569;
-  wire c_router_putRawMemResp_req = n391;
-  wire [511:0] c_router_putRawMemResp_arg = n350;
-  wire c_router_putRawMemResp_en = n412;
-  wire c_imem_write_req = n165;
-  wire [47:0] c_imem_write_arg = n174;
-  wire c_imem_write_en = n263;
-  wire c_imem_put_req = n496;
-  wire [15:0] c_imem_put_arg = n525;
-  wire c_imem_put_en = n531;
-  wire c_imem_get_req = n533;
-  wire c_imem_get_en = n551;
-  wire c_stage_read_req = n616;
-  wire c_stage_write_req = n346;
-  wire [1:0] c_stage_write_arg = n318;
-  wire c_stage_write_en = n346;
-  wire c_finished_read_req = n623;
-  wire c_finished_write_req = n639;
-  wire c_finished_write_arg = n640;
-  wire c_finished_write_en = n642;
+  wire c_router_putVecMemReq_req = n584;
+  wire [260:0] c_router_putVecMemReq_arg = n588;
+  wire c_router_putVecMemReq_en = n595;
+  wire c_router_getRawMemReq_req = n435;
+  wire c_router_getRawMemReq_en = n504;
+  wire c_router_getVecMemResp_req = n597;
+  wire c_router_getVecMemResp_en = n604;
+  wire c_router_putRawMemResp_req = n403;
+  wire [511:0] c_router_putRawMemResp_arg = n362;
+  wire c_router_putRawMemResp_en = n424;
+  wire c_dmemBuf_notFull_req = n22;
+  wire c_dmemBuf_notEmpty_req = 1'h0;  // no drive
+  wire c_dmemBuf_first_req = n584;
+  wire c_dmemBuf_enq_req = n574;
+  wire [260:0] c_dmemBuf_enq_arg = n567;
+  wire c_dmemBuf_enq_en = n582;
+  wire c_dmemBuf_deq_req = n584;
+  wire c_dmemBuf_deq_en = n595;
+  wire c_imem_write_req = n177;
+  wire [47:0] c_imem_write_arg = n186;
+  wire c_imem_write_en = n275;
+  wire c_imem_put_req = n508;
+  wire [15:0] c_imem_put_arg = n537;
+  wire c_imem_put_en = n543;
+  wire c_imem_get_req = n545;
+  wire c_imem_get_en = n563;
+  wire c_stage_read_req = n651;
+  wire c_stage_write_req = n358;
+  wire [1:0] c_stage_write_arg = n330;
+  wire c_stage_write_en = n358;
+  wire c_finished_read_req = n658;
+  wire c_finished_write_req = n674;
+  wire c_finished_write_arg = n675;
+  wire c_finished_write_en = n677;
   wire c_hostReq_notFull_req = 1'h0;  // no drive
-  wire c_hostReq_notEmpty_req = n289;
-  wire c_hostReq_first_req = n425;
-  wire c_hostReq_enq_req = n182;
-  wire [61:0] c_hostReq_enq_arg = n192;
-  wire c_hostReq_enq_en = n264;
-  wire c_hostReq_deq_req = n425;
-  wire c_hostReq_deq_en = n494;
+  wire c_hostReq_notEmpty_req = n301;
+  wire c_hostReq_first_req = n437;
+  wire c_hostReq_enq_req = n194;
+  wire [61:0] c_hostReq_enq_arg = n204;
+  wire c_hostReq_enq_en = n276;
+  wire c_hostReq_deq_req = n437;
+  wire c_hostReq_deq_en = n506;
   wire c_hostRdOff_notFull_req = 1'h0;  // no drive
-  wire c_hostRdOff_notEmpty_req = n289;
-  wire c_hostRdOff_first_req = n357;
-  wire c_hostRdOff_enq_req = n195;
-  wire [5:0] c_hostRdOff_enq_arg = n200;
-  wire c_hostRdOff_enq_en = n265;
-  wire c_hostRdOff_deq_req = n357;
-  wire c_hostRdOff_deq_en = n410;
+  wire c_hostRdOff_notEmpty_req = n301;
+  wire c_hostRdOff_first_req = n369;
+  wire c_hostRdOff_enq_req = n207;
+  wire [5:0] c_hostRdOff_enq_arg = n212;
+  wire c_hostRdOff_enq_en = n277;
+  wire c_hostRdOff_deq_req = n369;
+  wire c_hostRdOff_deq_en = n422;
   wire c_hostResps_notFull_req = 1'h0;  // no drive
   wire c_hostResps_notEmpty_req = 1'h0;  // no drive
-  wire c_hostResps_first_req = n271;
-  wire c_hostResps_enq_req = n628;
-  wire [31:0] c_hostResps_enq_arg = n629;
-  wire c_hostResps_enq_en = n632;
-  wire c_hostResps_deq_req = n271;
-  wire c_hostResps_deq_en = n280;
-  wire c_insts_read_req = n110;
-  wire c_insts_write_req = n106;
-  wire [31:0] c_insts_write_arg = n64;
-  wire c_insts_write_en = n106;
-  wire c_instsWait_read_req = n644;
-  wire c_instsWait_write_req = n634;
-  wire c_instsWait_write_arg = n635;
-  wire c_instsWait_write_en = n637;
-  wire c_memPending_v_0_req = n647;
-  wire c_memPending_v_1_req = n443;
-  wire c_memPending_a_0_req = n398;
-  wire [5:0] c_memPending_a_0_arg = n395;
-  wire c_memPending_a_0_en = n413;
-  wire c_memPending_a_1_req = n443;
-  wire [5:0] c_memPending_a_1_arg = n450;
-  wire c_memPending_a_1_en = n493;
+  wire c_hostResps_first_req = n283;
+  wire c_hostResps_enq_req = n663;
+  wire [31:0] c_hostResps_enq_arg = n664;
+  wire c_hostResps_enq_en = n667;
+  wire c_hostResps_deq_req = n283;
+  wire c_hostResps_deq_en = n292;
+  wire c_insts_read_req = n122;
+  wire c_insts_write_req = n118;
+  wire [31:0] c_insts_write_arg = n72;
+  wire c_insts_write_en = n118;
+  wire c_instsWait_read_req = n679;
+  wire c_instsWait_write_req = n669;
+  wire c_instsWait_write_arg = n670;
+  wire c_instsWait_write_en = n672;
+  wire c_memPending_v_0_req = n682;
+  wire c_memPending_v_1_req = n455;
+  wire c_memPending_a_0_req = n410;
+  wire [5:0] c_memPending_a_0_arg = n407;
+  wire c_memPending_a_0_en = n425;
+  wire c_memPending_a_1_req = n455;
+  wire [5:0] c_memPending_a_1_arg = n462;
+  wire c_memPending_a_1_en = n505;
   // The children.
   mangrove__core i_core (
     .CLK(CLK),
@@ -93449,6 +94682,26 @@ module mangrove (
     .putRawMemResp_arg(c_router_putRawMemResp_arg),
     .putRawMemResp_en(c_router_putRawMemResp_en),
     .putRawMemResp_rdy(c_router_putRawMemResp_rdy)
+  );
+  mangrove__dmemBuf i_dmemBuf (
+    .CLK(CLK),
+    .RST_N(RST_N),
+    .notFull_req(c_dmemBuf_notFull_req),
+    .notFull_rdy(c_dmemBuf_notFull_rdy),
+    .notFull_ret(c_dmemBuf_notFull_ret),
+    .notEmpty_req(c_dmemBuf_notEmpty_req),
+    .notEmpty_rdy(c_dmemBuf_notEmpty_rdy),
+    .notEmpty_ret(c_dmemBuf_notEmpty_ret),
+    .first_req(c_dmemBuf_first_req),
+    .first_rdy(c_dmemBuf_first_rdy),
+    .first_ret(c_dmemBuf_first_ret),
+    .enq_req(c_dmemBuf_enq_req),
+    .enq_arg(c_dmemBuf_enq_arg),
+    .enq_en(c_dmemBuf_enq_en),
+    .enq_rdy(c_dmemBuf_enq_rdy),
+    .deq_req(c_dmemBuf_deq_req),
+    .deq_en(c_dmemBuf_deq_en),
+    .deq_rdy(c_dmemBuf_deq_rdy)
   );
   mangrove__imem i_imem (
     .CLK(CLK),
@@ -93588,13 +94841,13 @@ module mangrove (
     .a_1_rdy(c_memPending_a_1_rdy)
   );
   // The outputs.
-  assign hostToProc_rdy = n261;
-  assign procToHost_rdy = n278;
-  assign procToHost_ret = n273;
-  assign nextStage_rdy = n344;
-  assign nextStage_ret = n338;
-  assign ddrRequest_rdy = n490;
-  assign ddrRequest_ret = n484;
-  assign ddrResponse_rdy = n408;
+  assign hostToProc_rdy = n273;
+  assign procToHost_rdy = n290;
+  assign procToHost_ret = n285;
+  assign nextStage_rdy = n356;
+  assign nextStage_ret = n350;
+  assign ddrRequest_rdy = n502;
+  assign ddrRequest_ret = n496;
+  assign ddrResponse_rdy = n420;
 endmodule
 `default_nettype wire
